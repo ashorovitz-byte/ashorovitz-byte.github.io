@@ -940,20 +940,38 @@ const copyText=async t=>{
   const f=document.createElement("textarea");f.value=t;f.setAttribute("readonly","");f.style.cssText="position:fixed;top:0;left:0;opacity:0";
   document.body.append(f);f.select();let ok=false;try{ok=document.execCommand("copy")}catch{}f.remove();return ok;
 };
+/* y is where the note ends: its bottom edge, or with under its top edge. from is a left edge it may not cross. */
+const note=(text,x,y,ms,under,from)=>{
+  const tip=$("tip");tip.textContent=text;
+  const half=tip.offsetWidth/2+8,tall=tip.offsetHeight;
+  if(from!==undefined)x=Math.max(x,from+half-8);
+  tip.style.left=Math.max(half,Math.min(innerWidth-half,x))+"px";tip.style.top=Math.max(tall+8,Math.min(innerHeight-8,under?y+tall:y))+"px";
+  tip.classList.add("on");clearTimeout(tipTimer);
+  tipTimer=setTimeout(()=>tip.classList.remove("on"),ms);
+};
 $("copy").addEventListener("click",async e=>{
   const b=$("copy"),box=b.getBoundingClientRect(),mouse=e.detail>0&&e.pointerType!=="touch"&&e.pointerType!=="pen";
   const x=e.detail>0?e.clientX:box.left+box.width/2,y=mouse?e.clientY-14:box.top-8;
   const ok=await copyText("ashorovitz@gmail.com");b.focus();
-  clearTimeout(copiedTimer);clearTimeout(tipTimer);
+  clearTimeout(copiedTimer);
   b.classList.toggle("done",ok);$("copied").textContent=ok?"Email address copied":"Copying didn’t work, opening a new email instead";
-  const tip=$("tip");tip.textContent=ok?"Copied":"Couldn’t copy";
-  const half=tip.offsetWidth/2+8;
-  tip.style.left=Math.max(half,Math.min(innerWidth-half,x))+"px";tip.style.top=Math.max(tip.offsetHeight+8,y)+"px";
-  tip.classList.add("on");
-  tipTimer=setTimeout(()=>tip.classList.remove("on"),1400);
+  note(ok?"Copied":"Couldn’t copy",x,y,1400);
   copiedTimer=setTimeout(()=>{b.classList.remove("done");$("copied").textContent=""},2200);
   if(!ok){const a=document.createElement("a");a.href="mailto:ashorovitz@gmail.com";a.hidden=true;document.body.append(a);a.click();a.remove()}
 });
+/* "Email me" opens a new email where the device has a mail app set up. Where it has none, the link would do
+   nothing at all, so the button also copies the address and says so, in a note under its row of buttons
+   (on a phone the buttons stack, and a note right under "Email me" would cover the address). The note never
+   reaches left of the button, where the neighbouring column's text can be. */
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener("click",async e=>{
+  const box=a.getBoundingClientRect(),row=a.parentElement.getBoundingClientRect(),had=document.activeElement===a;
+  const ok=await copyText("ashorovitz@gmail.com");
+  if(had&&document.activeElement!==a)a.focus({preventScroll:true});
+  if(!ok)return;
+  clearTimeout(copiedTimer);$("copied").textContent="Email address copied";
+  note("Email address copied",box.left+box.width/2,row.bottom+8,2600,true,box.left);
+  copiedTimer=setTimeout(()=>{$("copy").classList.remove("done");$("copied").textContent=""},2600);
+}));
 
 /* Measure again now that the gallery exists, then follow a direct link to a chapter */
 measure();
