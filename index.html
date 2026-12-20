@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asaf Horovitz, Agile Delivery and Quality Lead</title>
-<meta name="claude:search" content="Personal portfolio website of Asaf Horovitz, Agile Delivery and Quality Lead. One hand-drawn blue line leads through a plain page that moves sideways, left to right, as you scroll down: it starts as a tangle under the words Life gets messy, straightens, then tangles again before each chapter and forms its drawing: a light bulb, a pita, a book, people at a table, a rocket taking off. The rocket then flies on over the kinds of roles Asaf is open to: delivery and project management, QA leadership, implementation and onboarding, operations and restaurant tech. A Start again button on the last screen sends the rocket back to the first one, where it tumbles, leaves the opening mess and falls apart. Also a gallery of Pita Pocket posters, flyers and social posts, working principles and contact details. Also called a personal site, online CV or resume page.">
+<meta name="claude:search" content="Personal portfolio website of Asaf Horovitz, Agile Delivery and Quality Lead. One hand-drawn blue line leads through a plain page that moves sideways, left to right, as you scroll down: it starts as a tangle under the words Life gets messy, straightens, then tangles again before each chapter and forms its drawing: a light bulb, a book, a pita, people at a table, a rocket taking off. The rocket then flies on over the kinds of roles Asaf is open to: delivery and project management, QA leadership, implementation and onboarding, customer success, operations and restaurant tech, and ends on two buttons: Email me and Download my CV. The CV and a cookie recipe open as pages and download as PDFs. A Start again button on the last screen sends the rocket back to the first one, where it tumbles, leaves the opening mess and falls apart. Also a gallery of Pita Pocket posters, flyers and social posts, working principles and contact details. Also called a personal site, online CV or resume page.">
 <meta name="description" content="Asaf Horovitz, Agile Delivery and Quality Lead. Life gets messy. Let’s work it out.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,8 @@ main{display:flex}
 #ink g path{vector-effect:non-scaling-stroke}
 .slot{display:block;pointer-events:none}
 header{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:.5rem}
-header strong{font-weight:500}
+/* The name leads back to the first screen. The negative margin keeps the header as tall as before while the link stays easy to tap */
+.home{display:inline-flex;align-items:center;min-height:44px;margin:-.5rem;padding-inline:.5rem;font-weight:500;text-decoration:none;outline-offset:-3px}
 nav{display:flex;margin-inline:-.6rem}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6rem;text-decoration:none}
 
@@ -60,13 +61,16 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6re
 .foot p{max-width:38rem}
 .pill{min-height:48px;padding:.5rem 1.3rem;border:2px solid currentColor;border-radius:999px;background:none;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;transition:transform .16s var(--out)}
 .pill:active{transform:scale(.97)}
+/* The three main actions (See my work, Email me, Start again) wear the colour of the line */
+.pill.main,#restart{background:var(--line);color:var(--bg);border-color:var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem}
 
 @media(max-height:30rem){
   h1{font-size:15svh}
   .hero{padding-top:3.25rem}
   .hero .slot{height:24svh}
   .foot{flex-wrap:nowrap;align-items:center;padding-bottom:.75rem;font-size:.95rem}
-  .foot .pill{flex:none}
+  .foot .acts{flex:none}
 }
 
 /* Chapters: the line gets messy in the gap, runs under the text, then becomes the drawing */
@@ -77,16 +81,27 @@ main>*{height:100%;flex:none;font-size:var(--fs);padding-block:4rem calc(var(--g
 .text h2{margin-block:.35em .5em;font-size:clamp(1.7rem,min(5vw,7.5svh),4.25rem)}
 .where{color:var(--soft)}
 .end{font-weight:500;margin-top:.8rem}
+.also{margin-top:.8rem}
 .story .slot{width:min(84vw,34rem,62svh);height:min(62svh,30rem)}
+/* Very narrow phones: the header takes two rows, so the chapter text is set a little smaller to stay clear of it */
+@media(max-width:22rem){.story .text{font-size:.875rem}.story .where{font-size:.8125rem}.story .text h2{font-size:1.55rem}}
 
 /* Gallery */
 .works{margin-left:14vw}
 .works h3{font-weight:500;font-size:1.5rem;margin-bottom:1rem}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.5rem;width:max-content;max-width:calc(100vw - var(--gut)*2);margin-bottom:1rem}
+.head h3{margin-bottom:0}
+.head p{color:var(--soft)}
+@media(max-height:30rem){.works h3{font-size:1.25rem}}
 @media(max-width:22rem){.works h3{font-size:1.25rem}}
 .tiles{display:flex;align-items:flex-end;gap:1.25rem}
 .tiles li{--tall:min(50svh,29rem);flex:none;width:min(var(--tall)*var(--ratio),100vw - var(--gut)*2,40rem);aspect-ratio:var(--ratio)}
-.tiles button,.tiles a{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:var(--pale);overflow:hidden;transition:transform .2s var(--out)}
-.tiles button:active,.tiles a:active{transform:scale(.98)}
+.tile{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:var(--pale);overflow:hidden;transition:transform .2s var(--out)}
+.tile:active{transform:scale(.98)}
+/* The first pieces are shown large; the rest wait behind a button */
+.front li{--tall:min(56svh,34rem,100svh - var(--ground) - 9rem)}
+.front .rest{width:auto;aspect-ratio:auto;align-self:center;display:grid;gap:.75rem;justify-items:start;padding-inline:clamp(.5rem,2vw,2rem)}
+@media(max-width:40rem){.front li{--tall:min(56svh,100svh - var(--ground) - 15rem)}}
 .tiles img{display:block;width:100%;height:100%;object-fit:cover}
 .visit{position:absolute;right:.75rem;bottom:.75rem;padding:.5rem 1.1rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500}
 dialog{width:min(56rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:0;background:var(--bg);color:var(--ink);overscroll-behavior:contain;transition:opacity .25s var(--out),transform .25s var(--out)}
@@ -136,7 +151,7 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 .contact .slot{flex:1;width:100%;margin-top:1.5rem}
 .mail{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center}
 /* The email is one button: a click copies the address, and a small note pops up at the pointer */
-#copy{background:var(--ink);color:var(--bg);border-color:var(--ink);gap:.6rem}
+#copy{gap:.6rem}
 #copy svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #copy .tick,#copy.done .sheets{display:none}
 #copy.done .tick{display:inline}
@@ -149,6 +164,8 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 .sheet-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem clamp(1.25rem,4vw,2.5rem);background:var(--bg);border-bottom:1px solid var(--pale)}
 #cv h2,#cookie h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
 .sheet-top .pill{min-height:44px;padding:.4rem 1rem}
+.sheet-top .acts{flex:none;gap:.5rem}
+.bar a{font-weight:500}
 .sheet{padding:0 clamp(1.25rem,4vw,2.5rem) 2.5rem}
 .sheet h3{font-size:1rem;font-weight:500;color:var(--line);margin:2rem 0 .9rem}
 .sheet>p+p{margin-top:.4rem}
@@ -179,6 +196,9 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 .roles li{flex:none;width:min(100vw - var(--gut)*2,19rem)}
 .roles strong{display:block;font-weight:500;font-size:clamp(1.35rem,min(2.8vw,4.4svh),2.25rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:.45em;text-wrap:balance}
 .roles span{display:block;color:var(--soft)}
+.cta{flex:none;width:min(100vw - var(--gut)*2,21rem)}
+.cta strong{display:block;font-weight:500;font-size:clamp(1.35rem,min(2.8vw,4.4svh),2.25rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:.6em;text-wrap:balance}
+.cta .pill{padding-inline:1.1rem}
 .sign{position:absolute;left:auto;right:0;width:100vw;bottom:0;height:var(--ground);padding-top:.6rem;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:space-between;gap:0 1.5rem;color:var(--soft)}
 /* A thank-you for scrolling to the very end: a cookie. Well, the recipe. */
 .egg button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:.2em}
@@ -186,32 +206,34 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 .egg .chips{stroke-width:2.6}
 .egg button:active svg{transform:scale(.9)}
 .sign .pill{min-height:44px;padding:.4rem 1.1rem;color:var(--ink)}
+/* Placed beside the rocket by the script; without it the button stays in the row */
+#restart.near{position:absolute;margin:0;white-space:nowrap}
 @media(max-width:44rem){.egg{flex-basis:100%}}
 h1:focus-visible{outline:0}
-@media(max-width:26rem){.sign{font-size:.95rem}}
-@media(max-width:22rem){.sign{font-size:.875rem;padding-top:.4rem}.egg svg{width:22px;height:22px}}
-@media(hover:hover) and (pointer:fine){nav a:hover{text-decoration:underline}.egg button:hover svg{transform:rotate(24deg)}:is(.tiles button,.tiles a):hover{transform:translateY(-4px)}:is(.tiles button,.tiles a):active{transform:scale(.98)}}
-@media(prefers-reduced-motion:reduce){*,dialog{transition-property:opacity!important}:is(.tiles button,.tiles a):hover{transform:none}}
+@media(max-width:26rem){.sign{font-size:.95rem}.foot .pill{padding-inline:.9rem}}
+@media(max-width:22rem){.sign{font-size:.875rem;padding-top:.4rem}.egg svg{width:22px;height:22px}.foot .pill,.cta .pill{font-size:.95rem;padding-inline:.85rem}.hero .slot{height:25svh}.contact .text{padding-top:1rem}.mail{gap:.5rem .75rem}.mail .pill{min-height:44px}}
+@media(hover:hover) and (pointer:fine){nav a:hover,.home:hover{text-decoration:underline}.egg button:hover svg{transform:rotate(24deg)}.tile:hover{transform:translateY(-4px)}.tile:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){*,dialog{transition-property:opacity!important}.tile:hover{transform:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#products">Skip to the work</a>
 <div id="road"><div id="stage">
   <header class="pad">
-    <strong>Asaf Horovitz</strong>
+    <a class="home" href="#top" aria-label="Asaf Horovitz, back to the start">Asaf Horovitz</a>
     <nav aria-label="Sections"><a href="#products">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
 <div id="track">
 <svg id="ink" aria-hidden="true"></svg>
-<div class="hero">
+<div class="hero" id="top">
   <h1>
     <span>Life gets messy.</span>
     <span class="slot" data-to="line" aria-hidden="true"></span>
     <span class="second" id="second">Let’s work it out.</span>
   </h1>
   <div class="pad foot">
-    <p>I’m an Agile Delivery and Quality Lead. Available for remote interviews now.</p>
-    <button type="button" class="pill" id="again">Mess it up again</button>
+    <p>I lead delivery, implementation and adoption for digital products. Available for interviews now.</p>
+    <div class="acts"><a class="pill main" href="#products">See my work</a><button type="button" class="pill" id="again">Mess it up again</button></div>
   </div>
 </div>
 
@@ -220,8 +242,8 @@ h1:focus-visible{outline:0}
   <div class="text pad">
     <p class="where">App Tester, then Senior Test Manager at grandcentrix, a Vodafone company. 2019 to 2025.</p>
     <h2>Every part passes its tests. So why doesn’t it work?</h2>
-    <p>The worst bugs live between the parts. I ran user acceptance testing across apps, backend, firmware and hardware as one system, and showed clients the open risks before every go or no-go call.</p>
-    <p class="end">Two Scrum teams, 15+ developers, more than ten client projects.</p>
+    <p>The worst bugs live between the parts. I was part of projects from proof of concept to release and go-live. I ran user acceptance testing across apps, backend, firmware and hardware as one system, and showed clients the open risks before every go or no-go call.</p>
+    <p class="end">More than ten IoT products. I owned QA and release across two Scrum teams.</p>
   </div>
   <span class="slot" data-to="lamp" aria-hidden="true"></span>
 </section>
@@ -237,20 +259,6 @@ h1:focus-visible{outline:0}
   </div>
 </div>
 
-<section class="story" id="pita-pocket">
-  <div class="text pad">
-    <p class="where">Co-Founder and Managing Partner of Pita Pocket, a gastronomy business in Cologne. Since 2025.</p>
-    <h2>1,100+ guests before we had a front door.</h2>
-    <p>We proved the idea at pop-up events before committing to a location. I led the brand, designed the campaign and print materials, and took care of social media management, events and the team.</p>
-    <p class="end">Opened in July 2026 with a team of ten.</p>
-  </div>
-  <span class="slot" data-to="pita" aria-hidden="true"></span>
-</section>
-<div class="works pad">
-  <h3>Design work for Pita Pocket</h3>
-  <ul class="tiles" id="tiles"></ul>
-</div>
-
 <section class="story" id="training">
   <div class="text pad">
     <p class="where">Lead E‑Learning Specialist at HOT, 2014 to 2016. Project Manager at John Bryce Training, 2013 to 2014.</p>
@@ -260,6 +268,32 @@ h1:focus-visible{outline:0}
   </div>
   <span class="slot" data-to="book" aria-hidden="true"></span>
 </section>
+
+<section class="story" id="pita-pocket">
+  <div class="text pad">
+    <p class="where">Co-Founder and Managing Partner of Pita Pocket, a gastronomy business in Cologne. Since 2025.</p>
+    <h2>1,100+ guests before we had a front door.</h2>
+    <p>We proved the idea at pop-up events before committing to a location. Today I take care of the brand, social media management, events and the team.</p>
+    <p class="end">Opened in July 2026 with a team of ten.</p>
+  </div>
+  <span class="slot" data-to="pita" aria-hidden="true"></span>
+</section>
+<div class="more-story two">
+  <div class="text">
+    <h3>Research, not guessing.</h3>
+    <p>Pricing and location came from research: competitor prices, platform commissions, and foot traffic tracked at 5+ competing stores.</p>
+    <p class="also">I also connect content creators, big and micro, with our products, and run the recurring operations with AI agents and n8n.</p>
+  </div>
+  <div class="text">
+    <h3>Bold food needs a voice to match.</h3>
+    <p>Pita Pocket talks the way the food tastes: bold, warm and a little cheeky, with German and English in one sentence. Our Pride poster says “Stuff me Daddy”. Thursdays ask “Wine not hummus?”</p>
+    <p class="end">Come as you are. We don’t put on a show. We make good pitas.</p>
+  </div>
+</div>
+<div class="works pad">
+  <div class="head"><h3>Design work for Pita Pocket</h3><p>I led the brand and designed the campaign and print materials.</p></div>
+  <ul class="tiles front" id="tiles"></ul>
+</div>
 
 <section class="story" id="community">
   <div class="text pad">
@@ -306,7 +340,7 @@ h1:focus-visible{outline:0}
     </div>
     <div>
       <p>I keep finding reasons to get people together: board game nights as a student, online cook-alongs during the pandemic, and now Shabbat dinners and food pop-ups.</p>
-      <p>I’m a gamer too. I studied instructional design, then moved abroad to study how video games are made. Both are about how people find their way through something new.</p>
+      <p>I’m a gamer too. I studied instructional design, then moved abroad to study how video games are made. I care about how people find their way through a new system, whether I’m testing it or teaching them to use it.</p>
     </div>
     <div>
       <p>The rest of the time I’m on a trail with a foraging guide in my hand, or in the kitchen trying out a new flavor.</p>
@@ -321,6 +355,7 @@ h1:focus-visible{outline:0}
   <div class="text pad">
     <h2 id="contact-h">Got something messy? Let’s work it out.</h2>
     <div class="mail">
+      <a class="pill main" href="mailto:ashorovitz@gmail.com">Email me</a>
       <button type="button" class="pill" id="copy" aria-label="Copy email address ashorovitz@gmail.com" title="Copy email address">
         <span>ashorovitz@gmail.com</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sheets"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.500V4.500A1.5 1.5 0 0 1 4.500 3h9A1.5 1.5 0 0 1 15 4.500V5"/></g><path class="tick" d="M5 12.500l4.500 4.500L19 7.500"/></svg>
@@ -340,8 +375,13 @@ h1:focus-visible{outline:0}
       <li><strong>Delivery and project management</strong><span>Agile Delivery Manager, Technical Project Manager, Scrum Master</span></li>
       <li><strong>QA leadership</strong><span>QA Manager, QA Lead, Test Manager</span></li>
       <li><strong>Implementation and onboarding</strong><span>Implementation Manager, Solutions Delivery Manager, Onboarding Manager</span></li>
+      <li><strong>Customer success</strong><span>Customer Success Manager, Adoption and Onboarding Lead</span></li>
       <li><strong>Operations and restaurant tech</strong><span>Operations roles, and technology for restaurants and hospitality</span></li>
     </ul>
+    <div class="cta">
+      <strong>Sounds like your team?</strong>
+      <div class="acts"><a class="pill main" href="mailto:ashorovitz@gmail.com">Email me</a><a class="pill" href="asaf-horovitz-cv.pdf" download>Download my CV</a></div>
+    </div>
   </div>
   <div class="sign pad">
     <p>Asaf Horovitz, 2026</p>
@@ -358,7 +398,7 @@ h1:focus-visible{outline:0}
 </dialog>
 
 <dialog id="cv" aria-labelledby="cv-h">
-  <div class="sheet-top"><h2 id="cv-h">CV</h2><button type="button" class="pill" id="cv-close">Close</button></div>
+  <div class="sheet-top"><h2 id="cv-h">CV</h2><div class="acts"><a class="pill" href="asaf-horovitz-cv.pdf" download>Download PDF</a><button type="button" class="pill" id="cv-close">Close</button></div></div>
   <div class="sheet">
     <h3>Experience</h3>
     <ul class="rows">
@@ -413,7 +453,7 @@ h1:focus-visible{outline:0}
 <span id="tip" aria-hidden="true"></span>
 
 <dialog id="cookie" aria-labelledby="cookie-h">
-  <div class="sheet-top"><h2 id="cookie-h">My oatmeal cookies</h2><button type="button" class="pill" id="cookie-close">Close</button></div>
+  <div class="sheet-top"><h2 id="cookie-h">My oatmeal cookies</h2><div class="acts"><a class="pill" href="oatmeal-cookies.pdf" download>Download PDF</a><button type="button" class="pill" id="cookie-close">Close</button></div></div>
   <div class="sheet">
     <p class="note">Well, the recipe. You scrolled all the way here, so you’ve earned it. Makes 20 cookies.</p>
     <h3>Ingredients</h3>
@@ -446,14 +486,16 @@ h1:focus-visible{outline:0}
 
 <script>
 {
-/* GALLERY: add a piece with its image path, pixel size, name and a short note. With href the tile opens that page instead of the large view. */
+/* GALLERY: add a piece with its image path, pixel size, name and a short note. The first FRONT pieces are shown on the page,
+   the rest open from the "See all" button. A piece with href also gets a link to that page. */
+const FRONT=2;
 const gallery=[
+  {name:"CSD street festival",note:"“Stuff me Daddy”, the post for our stand at Cologne Pride, July 2026",src:"images/pita-csd.webp",w:961,h:1200},
+  {name:"Wine not hummus?",note:"Poster for the Thursday wine evenings",src:"images/pita-wine.webp",w:961,h:1200},
   {name:"Coming soon",note:"Teaser poster before the opening",src:"images/pita-coming-soon.webp",w:850,h:1200},
-  {name:"CSD street festival",note:"Post for our stand at Cologne Pride, July 2026",src:"images/pita-csd.webp",w:961,h:1200},
   {name:"Opening party",note:"Story for the opening on 11 July 2026",src:"images/pita-opening-party.webp",w:676,h:1200},
   {name:"We’re open",note:"Poster for the opening",src:"images/pita-open.webp",w:850,h:1200},
   {name:"Jachnun brunch",note:"Poster for a brunch event",src:"images/pita-jachnun.webp",w:849,h:1200},
-  {name:"Wine not hummus?",note:"Poster for the Thursday wine evenings",src:"images/pita-wine.webp",w:961,h:1200},
   {name:"Delivery flyer",note:"Front of the A5 flyer",src:"images/pita-flyer.webp",w:845,h:1200},
   {name:"Loyalty card",note:"Front of the stamp card",src:"images/pita-card.webp",w:1100,h:713},
   {name:"Loyalty card",note:"Back, with nine stamps and a free tenth pita",src:"images/pita-card-back.webp",w:1100,h:713},
@@ -685,6 +727,24 @@ const lay=()=>{
     was=g;turn.push((g+AIM)*180/Math.PI*Math.min(1,(i-lift)/6));
     zoom.push(1+(fade[2]-1)*Math.max(0,Math.min(1,(pts[i][0]-fade[0])/(fade[1]-fade[0]||1))));
   }
+  /* "Start again" waits beside the rocket where it comes to rest: to its right where there is room, or else right
+     under it. The rocket's box there is worked out from its pen points, turned and scaled as place() does it.
+     This has to happen before slide() moves the track, or the boxes measured here would no longer match. */
+  const again=$("restart"),row=sky&&sky.querySelector(".sign");
+  if(again&&row){
+    let near=false;
+    if(ship&&out){
+      const j=Math.min(turn.length-1,rest-lift),g=turn[j]*Math.PI/180,c=Math.cos(g)*zoom[j],s=Math.sin(g)*zoom[j],at=hand(pts[rest],rest-skip),o0=hand(pts[lift],lift);
+      let l=1e9,t=1e9,r=-1e9,b=-1e9;
+      for(let i=HERO+1+b0;i<=lift;i++){const q=hand(pts[i],i),dx=q[0]-o0[0],dy=q[1]-o0[1],u=at[0]+dx*c-dy*s,v=at[1]+dx*s+dy*c;l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);b=Math.max(b,v)}
+      const m=size*1.5,bw=again.offsetWidth,bh=again.offsetHeight,sg=box(row),edge=long-parseFloat(getComputedStyle(sky).paddingRight);
+      let x=r+m*1.5,y=(t+b)/2-bh/2;
+      if(x+bw>edge){x=Math.min(edge-bw,l+(r-l)*.3);y=b+m}
+      near=y+bh<=box(sky.querySelector(".trip")).top-m*.5;
+      if(near){again.style.left=(x-sg.left).toFixed(1)+"px";again.style.top=(y-sg.top).toFixed(1)+"px"}
+    }
+    again.classList.toggle("near",near);
+  }
   opening();for(let c=Math.ceil(HERO/CHUNK);c<chunks.length;c++)stroke(c,pts.length-1);
   shown=-1;show();slide();if(crash)bare(true);
 };
@@ -820,7 +880,7 @@ const go=(el,smooth)=>{
 };
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
   const el=$(a.hash.slice(1));if(!el)return;
-  e.preventDefault();history.replaceState(null,"",a.hash);go(el,true);
+  e.preventDefault();history.replaceState(null,"",el.id==="top"?location.pathname+location.search:a.hash);go(el,true);
   if(a.className==="skip"){el.tabIndex=-1;el.focus({preventScroll:true})}
 }));
 track.addEventListener("focusin",e=>{
@@ -831,12 +891,16 @@ track.addEventListener("focusin",e=>{
 /* Galleries: the design work and the community photos share the tiles and the larger view */
 let at=0,set=[];
 const picture=(g,alt)=>{const m=new Image(g.w,g.h);m.decoding="async";m.alt=alt;m.src=g.src;return m};
-const view=i=>{at=(i+set.length)%set.length;const g=set[at];$("big").replaceChildren(picture(g,g.alt||g.name));$("cap").textContent=g.name+(/[?!.]$/.test(g.name)?" ":". ")+g.note+"."};
-const hang=(list,ul)=>{
-  const pieces=list.filter(g=>!g.href);
-  list.forEach(g=>{
+const view=i=>{
+  at=(i+set.length)%set.length;const g=set[at],cap=$("cap");
+  $("big").replaceChildren(picture(g,g.alt||g.name));cap.textContent=g.name+(/[?!.”]$/.test(g.name)?" ":". ")+g.note+".";
+  if(g.href){const a=document.createElement("a");a.href=g.href;a.target="_blank";a.rel="noopener";a.textContent="Visit the site";cap.append(" ",a)}
+};
+const hang=(list,ul,front)=>{
+  const pieces=front?list:list.filter(g=>!g.href);
+  (front?list.slice(0,front):list).forEach(g=>{
     const li=document.createElement("li"),b=document.createElement(g.href?"a":"button");
-    li.style.setProperty("--ratio",g.w/g.h);
+    li.style.setProperty("--ratio",g.w/g.h);b.className="tile";
     if(g.href){
       b.href=g.href;b.target="_blank";b.rel="noopener";
       const tag=document.createElement("span");tag.className="visit";tag.textContent="Visit "+g.name;b.append(picture(g,""),tag);
@@ -846,8 +910,14 @@ const hang=(list,ul)=>{
     }
     li.append(b);ul.append(li);
   });
+  if(!front)return;
+  const li=document.createElement("li"),all=document.createElement("button"),site=list.find(g=>g.href);
+  li.className="rest";all.type="button";all.className="pill";all.textContent="See all "+list.length+" pieces";
+  all.addEventListener("click",()=>{set=pieces;view(front);$("box").showModal()});li.append(all);
+  if(site){const a=document.createElement("a");a.className="pill";a.href=site.href;a.target="_blank";a.rel="noopener";a.textContent="Visit "+site.name;li.append(a)}
+  ul.append(li);
 };
-hang(gallery,$("tiles"));hang(moments,$("moments"));
+hang(gallery,$("tiles"),FRONT);hang(moments,$("moments"));
 $("prev").addEventListener("click",()=>view(at-1));
 $("next").addEventListener("click",()=>view(at+1));
 $("close").addEventListener("click",()=>$("box").close());
