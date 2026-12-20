@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asaf Horovitz, Agile Delivery and Quality Lead</title>
+<meta name="claude:search" content="Personal portfolio website of Asaf Horovitz, Agile Delivery and Quality Lead. One hand-drawn blue line leads through a plain page that moves sideways, left to right, as you scroll down: it starts as a tangle under the words Life gets messy, straightens, then tangles again before each chapter and forms its drawing: a light bulb, a pita, a book, people at a table, a rocket taking off. The rocket then flies on over the kinds of roles Asaf is open to: delivery and project management, QA leadership, implementation and onboarding, operations and restaurant tech. A Start again button on the last screen sends the rocket back to the first one, where it tumbles, leaves the opening mess and falls apart. Also a gallery of Pita Pocket posters, flyers and social posts, working principles and contact details. Also called a personal site, online CV or resume page.">
+<meta name="description" content="Asaf Horovitz, Agile Delivery and Quality Lead. Life gets messy. Let’s work it out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* One idea: a tangled line gets worked out. White page, black type, one blue line. Heebo has a Hebrew design for the later version. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#0c0f1f);--ink:light-dark(#111,#f3f4fb);--soft:light-dark(#555a68,#b2b7ca);
+  --line:light-dark(#1f3dff,#8497ff);--pale:light-dark(#e6eaff,#1b2247);
+  --out:cubic-bezier(.23,1,.32,1);--gut:clamp(1.25rem,5vw,5rem)
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.55 Heebo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0;font-weight:inherit}
+ul{list-style:none;padding:0}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.5rem,min(10.5vw,17svh),9rem)}
+h2{font-size:clamp(2.2rem,5.4vw,4.75rem)}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--line);outline-offset:4px}
+.pad{padding-inline:var(--gut)}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--ink);color:var(--bg);padding:.75rem 1rem;z-index:5}
+.skip:focus{top:1rem}
+/* Scrolling down moves the page sideways. #road is as tall as the page is long, #stage stays put, #track slides.
+   --ground is the empty band under the line everything stands on. */
+:root{--ground:18svh;--gap:max(20rem,44vw);--fs:clamp(.95rem,2.25svh,1.125rem)}
+#stage{position:sticky;top:0;height:100svh;overflow:clip}
+#track{position:relative;isolation:isolate;display:flex;width:max-content;height:100%;will-change:transform}
+main{display:flex}
+#ink{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+#ink path{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}
+#ink g path{vector-effect:non-scaling-stroke}
+.slot{display:block;pointer-events:none}
+header{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:.5rem}
+header strong{font-weight:500}
+nav{display:flex;margin-inline:-.6rem}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6rem;text-decoration:none}
+
+/* Opening */
+.hero{width:100vw;height:100%;display:flex;flex-direction:column;padding-top:4rem}
+.hero h1{flex:1;display:flex;flex-direction:column;justify-content:center}
+.hero h1 span{padding-inline:var(--gut)}
+.hero .slot{height:30svh;max-height:20rem}
+.hero .second{transition:opacity .7s var(--out),transform .7s var(--out)}
+.hero .second.wait{opacity:0;transform:translateY(18px)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem;padding-block:0 2rem}
+.foot p{max-width:38rem}
+.pill{min-height:48px;padding:.5rem 1.3rem;border:2px solid currentColor;border-radius:999px;background:none;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;transition:transform .16s var(--out)}
+.pill:active{transform:scale(.97)}
+
+@media(max-height:30rem){
+  h1{font-size:15svh}
+  .hero{padding-top:3.25rem}
+  .hero .slot{height:24svh}
+  .foot{flex-wrap:nowrap;align-items:center;padding-bottom:.75rem;font-size:.95rem}
+  .foot .pill{flex:none}
+}
+
+/* Chapters: the line gets messy in the gap, runs under the text, then becomes the drawing */
+main>*{height:100%;flex:none;font-size:var(--fs);padding-block:4rem calc(var(--ground) + 1.25rem);display:flex;flex-direction:column;justify-content:center}
+.story{flex-direction:row;align-items:center;justify-content:flex-start;padding-left:var(--gap)}
+#products{padding-left:calc(var(--gap)*1.35)}
+.text{box-sizing:border-box;width:min(100vw,38rem + var(--gut)*2)}
+.text h2{margin-block:.35em .5em;font-size:clamp(1.7rem,min(5vw,7.5svh),4.25rem)}
+.where{color:var(--soft)}
+.end{font-weight:500;margin-top:.8rem}
+.story .slot{width:min(84vw,34rem,62svh);height:min(62svh,30rem)}
+
+/* Gallery */
+.works{margin-left:14vw}
+.works h3{font-weight:500;font-size:1.5rem;margin-bottom:1rem}
+@media(max-width:22rem){.works h3{font-size:1.25rem}}
+.tiles{display:flex;align-items:flex-end;gap:1.25rem}
+.tiles li{--tall:min(50svh,29rem);flex:none;width:min(var(--tall)*var(--ratio),100vw - var(--gut)*2,40rem);aspect-ratio:var(--ratio)}
+.tiles button,.tiles a{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:var(--pale);overflow:hidden;transition:transform .2s var(--out)}
+.tiles button:active,.tiles a:active{transform:scale(.98)}
+.tiles img{display:block;width:100%;height:100%;object-fit:cover}
+.visit{position:absolute;right:.75rem;bottom:.75rem;padding:.5rem 1.1rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500}
+dialog{width:min(56rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:0;background:var(--bg);color:var(--ink);overscroll-behavior:contain;transition:opacity .25s var(--out),transform .25s var(--out)}
+@starting-style{dialog[open]{opacity:0;transform:scale(.97)}}
+dialog::backdrop{background:rgb(8 10 24/.8)}
+.big{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:min(62dvh,36rem);padding:1rem;text-align:center;font-size:1.5rem;font-weight:500;background:var(--pale)}
+.big img{width:100%;height:100%;object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:1rem}
+.bar p{flex:1 1 10rem}
+.bar .pill{min-height:44px;padding:.4rem 1rem}
+
+/* More to a chapter, after its drawing. Community: a statement, the photos as a gallery like the one above, then how I do it;
+   the texts start level with the photos. Products (.two): two texts side by side. */
+.more-story{display:grid;grid-template-rows:auto auto;grid-template-columns:repeat(3,max-content);align-content:center;justify-content:start;column-gap:clamp(1.5rem,3.5vw,3.5rem);margin-left:12vw;padding-inline:var(--gut)}
+.more-story .works{display:contents}
+.more-story .works h3{grid-area:1/2}
+.more-story .tiles{grid-area:2/2;align-items:flex-start}
+#moments li{--tall:min(50svh,29rem,(100vw - var(--gut)*2)/1.5);width:calc(var(--tall)*var(--ratio))}
+.more-story .text{grid-row:2;width:min(100vw - var(--gut)*2,32rem)}
+.more-story .text:first-child{grid-column:1}
+.more-story .text:last-child{grid-column:3}
+.more-story.two{grid-template-columns:repeat(2,max-content)}
+.more-story.two .text:last-child{grid-column:2}
+.more-story .text h3{font-weight:500;font-size:clamp(1.5rem,min(3.2vw,5.5svh),2.6rem);line-height:1.1;letter-spacing:-.025em;margin-bottom:.6em;text-wrap:balance}
+@media(max-width:40rem),(max-height:30rem){.more-story .text{grid-row:1/3;align-self:center}}
+@media(max-height:30rem){.more-story .text{width:min(100vw - var(--gut)*2,36rem)}}
+
+/* The short sections */
+.plain{width:min(100vw,60rem);margin-left:14vw}
+.label{font-size:1em;letter-spacing:0;color:var(--soft);font-weight:400}
+.rules{margin-top:1.25rem;display:grid;gap:.8rem}
+.rules li{font-size:clamp(1.6rem,min(4.2vw,6svh),3.5rem);line-height:1.12;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
+.about{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(1.5rem,4vw,4rem);width:auto;margin-left:0}
+/* The pictures sit behind the line (it is on layer -1), so the loop is drawn over them, and they stand on the line itself */
+.about img{position:relative;z-index:-2;flex:none;display:block;height:min(52svh,30rem,(100vw - var(--gut)*2)*.912);width:auto;align-self:flex-end;margin-bottom:-1.25rem}
+.cols{flex:none;display:flex;align-items:flex-start;gap:clamp(1.5rem,4vw,4rem)}
+.cols>div{flex:none;width:min(100vw - var(--gut)*2,40rem)}
+.cols>div+div{width:min(100vw - var(--gut)*2,22rem);padding-top:calc(1.5em + 1.25rem)}
+.about .langs{color:var(--soft)}
+.sprout{flex:none;align-self:flex-end;width:clamp(4.5rem,9vw,6.5rem);height:clamp(4rem,12svh,6rem);pointer-events:none}
+@media(max-height:30rem){.cols{align-items:center}.cols>div+div{width:min(100vw - var(--gut)*2,34rem);padding-top:0}}
+.about p+p{margin-top:1rem}
+.about .lead{font-size:clamp(1.35rem,min(2.8vw,4.4svh),2.25rem);line-height:1.3;letter-spacing:-.015em;margin-top:1.25rem}
+.about .more{max-width:40rem}
+.contact{position:relative;box-sizing:content-box;width:100vw;margin-left:var(--gap);justify-content:flex-start;box-sizing:border-box;padding-bottom:var(--ground)}
+.contact .text{width:100%;flex:none}
+.contact .slot{flex:1;width:100%;margin-top:1.5rem}
+.mail{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center}
+/* The email is one button: a click copies the address, and a small note pops up at the pointer */
+#copy{background:var(--ink);color:var(--bg);border-color:var(--ink);gap:.6rem}
+#copy svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#copy .tick,#copy.done .sheets{display:none}
+#copy.done .tick{display:inline}
+#copied{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;padding:.25rem .7rem;border-radius:999px;background:var(--line);color:var(--bg);font-size:.9rem;font-weight:500;line-height:1.5;white-space:nowrap;opacity:0;transform:translate(-50%,-100%) scale(.94);transform-origin:50% 100%;transition:opacity .15s var(--out),transform .15s var(--out)}
+#tip.on{opacity:1;transform:translate(-50%,-100%)}
+/* CV sheet: a short CV behind one button, so the page itself stays simple */
+#cv,#cookie{width:min(46rem,calc(100vw - 2rem));font-size:1rem;line-height:1.5}
+#cookie{width:min(36rem,calc(100vw - 2rem))}
+.sheet-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem clamp(1.25rem,4vw,2.5rem);background:var(--bg);border-bottom:1px solid var(--pale)}
+#cv h2,#cookie h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
+.sheet-top .pill{min-height:44px;padding:.4rem 1rem}
+.sheet{padding:0 clamp(1.25rem,4vw,2.5rem) 2.5rem}
+.sheet h3{font-size:1rem;font-weight:500;color:var(--line);margin:2rem 0 .9rem}
+.sheet>p+p{margin-top:.4rem}
+.rows{display:grid;gap:1.1rem}
+.rows>li{display:grid;grid-template-columns:10.75rem minmax(0,1fr);gap:.1rem 1.25rem}
+.rows .when{white-space:nowrap}
+.rows .when,.rows p,.did{color:var(--soft)}
+.rows strong{font-weight:500}
+.rows p{font-size:.95rem;margin-top:.15rem}
+.did{display:grid;gap:.3rem;font-size:.95rem;margin-top:.35rem}
+.did li{position:relative;padding-left:.95rem}
+.did li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.3rem;height:.3rem;border-radius:50%;background:var(--line)}
+@media(max-width:34rem){.rows>li{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:1.5rem;color:var(--soft)}
+.needs{columns:2 13rem;column-gap:2rem}
+.needs li{break-inside:avoid;position:relative;padding-left:.95rem;margin-bottom:.35rem}
+.needs li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.3rem;height:.3rem;border-radius:50%;background:var(--line)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:.7rem}
+.steps li{counter-increment:step;display:grid;grid-template-columns:1.5rem minmax(0,1fr)}
+.steps li::before{content:counter(step);color:var(--line);font-weight:500}
+/* After the contact screen the rocket takes off and flies on. Nothing here stands on the line any more:
+   the roles sit low, and the sky above them is kept free for the flight. */
+.open{position:relative;justify-content:flex-end;padding-left:max(18rem,36vw);padding-right:var(--gut)}
+.trip{display:flex;align-items:flex-start;gap:clamp(1.5rem,3.5vw,3.5rem)}
+.trip>div{flex:none;max-width:min(100vw - var(--gut)*2,21rem)}
+.trip h2{font-size:clamp(1.7rem,min(5vw,7.5svh),4.25rem)}
+.roles{display:flex;align-items:flex-start;gap:clamp(1.5rem,3.5vw,3.5rem)}
+.roles li{flex:none;width:min(100vw - var(--gut)*2,19rem)}
+.roles strong{display:block;font-weight:500;font-size:clamp(1.35rem,min(2.8vw,4.4svh),2.25rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:.45em;text-wrap:balance}
+.roles span{display:block;color:var(--soft)}
+.sign{position:absolute;left:auto;right:0;width:100vw;bottom:0;height:var(--ground);padding-top:.6rem;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:space-between;gap:0 1.5rem;color:var(--soft)}
+/* A thank-you for scrolling to the very end: a cookie. Well, the recipe. */
+.egg button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+.egg svg{width:26px;height:26px;fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--out)}
+.egg .chips{stroke-width:2.6}
+.egg button:active svg{transform:scale(.9)}
+.sign .pill{min-height:44px;padding:.4rem 1.1rem;color:var(--ink)}
+@media(max-width:44rem){.egg{flex-basis:100%}}
+h1:focus-visible{outline:0}
+@media(max-width:26rem){.sign{font-size:.95rem}}
+@media(max-width:22rem){.sign{font-size:.875rem;padding-top:.4rem}.egg svg{width:22px;height:22px}}
+@media(hover:hover) and (pointer:fine){nav a:hover{text-decoration:underline}.egg button:hover svg{transform:rotate(24deg)}:is(.tiles button,.tiles a):hover{transform:translateY(-4px)}:is(.tiles button,.tiles a):active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){*,dialog{transition-property:opacity!important}:is(.tiles button,.tiles a):hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#products">Skip to the work</a>
+<div id="road"><div id="stage">
+  <header class="pad">
+    <strong>Asaf Horovitz</strong>
+    <nav aria-label="Sections"><a href="#products">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+<div id="track">
+<svg id="ink" aria-hidden="true"></svg>
+<div class="hero">
+  <h1>
+    <span>Life gets messy.</span>
+    <span class="slot" data-to="line" aria-hidden="true"></span>
+    <span class="second" id="second">Let’s work it out.</span>
+  </h1>
+  <div class="pad foot">
+    <p>I’m an Agile Delivery and Quality Lead. Available for remote interviews now.</p>
+    <button type="button" class="pill" id="again">Mess it up again</button>
+  </div>
+</div>
+
+<main>
+<section class="story" id="products">
+  <div class="text pad">
+    <p class="where">App Tester, then Senior Test Manager at grandcentrix, a Vodafone company. 2019 to 2025.</p>
+    <h2>Every part passes its tests. So why doesn’t it work?</h2>
+    <p>The worst bugs live between the parts. I ran user acceptance testing across apps, backend, firmware and hardware as one system, and showed clients the open risks before every go or no-go call.</p>
+    <p class="end">Two Scrum teams, 15+ developers, more than ten client projects.</p>
+  </div>
+  <span class="slot" data-to="lamp" aria-hidden="true"></span>
+</section>
+<div class="more-story two">
+  <div class="text">
+    <h3>Nobody uses a product one part at a time.</h3>
+    <p>So I built user acceptance testing from the ground up. My test cases start from what people really do: a whole task from start to finish, on iOS, Android and web, with the real hardware in the loop.</p>
+  </div>
+  <div class="text">
+    <h3>Great quality starts long before the first test case.</h3>
+    <p>A good QA process doesn’t just catch bugs. It prevents them. I challenge requirements early and define acceptance criteria with the Product Owner, until “this should work” is something we can check.</p>
+    <p class="end">When the whole team understands the product and its user the same way, most defects never get built.</p>
+  </div>
+</div>
+
+<section class="story" id="pita-pocket">
+  <div class="text pad">
+    <p class="where">Co-Founder and Managing Partner of Pita Pocket, a gastronomy business in Cologne. Since 2025.</p>
+    <h2>1,100+ guests before we had a front door.</h2>
+    <p>We proved the idea at pop-up events before committing to a location. I led the brand, designed the campaign and print materials, and took care of social media management, events and the team.</p>
+    <p class="end">Opened in July 2026 with a team of ten.</p>
+  </div>
+  <span class="slot" data-to="pita" aria-hidden="true"></span>
+</section>
+<div class="works pad">
+  <h3>Design work for Pita Pocket</h3>
+  <ul class="tiles" id="tiles"></ul>
+</div>
+
+<section class="story" id="training">
+  <div class="text pad">
+    <p class="where">Lead E‑Learning Specialist at HOT, 2014 to 2016. Project Manager at John Bryce Training, 2013 to 2014.</p>
+    <h2>How do 3,000 people learn the same thing?</h2>
+    <p>I led e‑learning at HOT and owned its learning platform. Before that, I ran e‑learning projects for clients in banking, healthcare, defense and government.</p>
+    <p class="end">Online and trainer-led training for more than 3,000 employees.</p>
+  </div>
+  <span class="slot" data-to="book" aria-hidden="true"></span>
+</section>
+
+<section class="story" id="community">
+  <div class="text pad">
+    <p class="where">Community founder of a grassroots Israeli &amp; Jewish initiative. Cologne, since 2023.</p>
+    <h2>How do you find your people in darker times?</h2>
+    <p>You set a table. After 7 October 2023, I wanted Jewish life in Cologne to stay visible, safe and alive. So I built a modern community and ran it: the planning, the communication and the evenings.</p>
+    <p class="end">It now connects more than 170 people: Jews, Israelis and friends.</p>
+  </div>
+  <span class="slot" data-to="table" aria-hidden="true"></span>
+</section>
+<div class="more-story">
+  <div class="text">
+    <h3>Good intentions don’t bring people together.</h3>
+    <p>Someone has to start. I did, and it is still my initiative. I organize and host, and others have hosted too. Dozens of events so far: Shabbat dinners at home for 40 people, community picnics, a Passover dinner for more than 50, and activism, putting up posters of the hostages around the city.</p>
+    <p class="end">An inclusive community brings us together and makes us better.</p>
+  </div>
+  <div class="works">
+    <h3>Moments from the community</h3>
+    <ul class="tiles" id="moments"></ul>
+  </div>
+  <div class="text">
+    <h3>A full room starts with one invitation.</h3>
+    <p>People come when they feel they belong. That takes care: an idea worth leaving the house for, a format that fits, and someone at the door who is glad you came. That is how I plan a gathering, and each one teaches me something for the next.</p>
+    <p class="end">When times get darker, you set a bigger table.</p>
+  </div>
+</div>
+
+<section class="plain pad" id="how" aria-labelledby="how-h">
+  <h2 id="how-h" class="label">How I work things out</h2>
+  <ul class="rules">
+    <li>Agree on “done” before anyone builds.</li>
+    <li>Show the risk before the decision.</li>
+    <li>Hand the recurring work to AI.</li>
+  </ul>
+</section>
+
+<section class="plain pad about" id="about" aria-labelledby="about-h">
+  <img class="cut" src="images/asaf.webp" width="500" height="456" alt="Asaf Horovitz, smiling, in a cap and round glasses">
+  <div class="cols">
+    <div>
+      <h2 id="about-h" class="label">About</h2>
+      <p class="lead">I like having people around a table, and being out in the forest looking for mushrooms.</p>
+      <p class="more">Hosting is how I think. You don’t just tidy the living room. You light a candle in the bathroom and make sure the snacks are just right.</p>
+    </div>
+    <div>
+      <p>I keep finding reasons to get people together: board game nights as a student, online cook-alongs during the pandemic, and now Shabbat dinners and food pop-ups.</p>
+      <p>I’m a gamer too. I studied instructional design, then moved abroad to study how video games are made. Both are about how people find their way through something new.</p>
+    </div>
+    <div>
+      <p>The rest of the time I’m on a trail with a foraging guide in my hand, or in the kitchen trying out a new flavor.</p>
+      <p class="langs">I speak Hebrew and English as native languages, and German at B1 level.</p>
+    </div>
+  </div>
+  <img src="images/asaf-mushroom.webp" width="768" height="1024" alt="Asaf in the forest in a cap and rain jacket, smiling and holding up a large mushroom">
+  <span class="sprout" aria-hidden="true"></span>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="text pad">
+    <h2 id="contact-h">Got something messy? Let’s work it out.</h2>
+    <div class="mail">
+      <button type="button" class="pill" id="copy" aria-label="Copy email address ashorovitz@gmail.com" title="Copy email address">
+        <span>ashorovitz@gmail.com</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sheets"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.500V4.500A1.5 1.5 0 0 1 4.500 3h9A1.5 1.5 0 0 1 15 4.500V5"/></g><path class="tick" d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+      </button>
+      <a class="pill" href="https://www.linkedin.com/in/asaf-horovitz-de/" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" class="pill" id="cv-open" aria-haspopup="dialog">CV</button>
+      <span id="copied" role="status"></span>
+    </div>
+  </div>
+  <span class="slot" data-to="rocket" aria-hidden="true"></span>
+</section>
+
+<section class="open" id="open" aria-labelledby="open-h">
+  <div class="trip">
+    <div><h2 id="open-h">Roles I’m open to</h2></div>
+    <ul class="roles">
+      <li><strong>Delivery and project management</strong><span>Agile Delivery Manager, Technical Project Manager, Scrum Master</span></li>
+      <li><strong>QA leadership</strong><span>QA Manager, QA Lead, Test Manager</span></li>
+      <li><strong>Implementation and onboarding</strong><span>Implementation Manager, Solutions Delivery Manager, Onboarding Manager</span></li>
+      <li><strong>Operations and restaurant tech</strong><span>Operations roles, and technology for restaurants and hospitality</span></li>
+    </ul>
+  </div>
+  <div class="sign pad">
+    <p>Asaf Horovitz, 2026</p>
+    <button type="button" class="pill" id="restart">Start again</button>
+    <p class="egg">You made it to the end? <button type="button" id="cookie-open" aria-haspopup="dialog">Here’s a cookie<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200c2.700-.3 5.400.9 7 3.100 1.700 2.300 2.200 5.500 1 8.200-1.100 2.700-3.600 4.700-6.500 5.200-3 .5-6.200-.6-8.100-2.900C3.600 14.600 3 11.500 4 8.800 5.100 5.800 8.200 3.500 12 3.200z"/><path class="chips" d="M9 9.300h.01M14.600 8.400h.01M11.700 13.100h.01M16 13.700h.01M8.500 15.300h.01"/></svg></button></p>
+  </div>
+</section>
+</main>
+</div></div></div>
+
+<dialog id="box" aria-labelledby="cap">
+  <div class="big" id="big"></div>
+  <div class="bar"><p id="cap"></p><button type="button" class="pill" id="prev">Previous</button><button type="button" class="pill" id="next">Next</button><button type="button" class="pill" id="close">Close</button></div>
+</dialog>
+
+<dialog id="cv" aria-labelledby="cv-h">
+  <div class="sheet-top"><h2 id="cv-h">CV</h2><button type="button" class="pill" id="cv-close">Close</button></div>
+  <div class="sheet">
+    <h3>Experience</h3>
+    <ul class="rows">
+      <li><span class="when">2025 to now</span><div><strong>Co-Founder and Managing Partner</strong>, Pita Pocket<p>Took a gastronomy business from idea to opening. 1,100+ guests at pop-up events, then opened in July 2026 with a team of ten. Brand, social media, events and team.</p></div></li>
+      <li><span class="when">2023 to now</span><div><strong>Community founder of a grassroots Israeli &amp; Jewish initiative</strong><p>More than 170 people. Dozens of events, from Shabbat dinners for 40 to a Passover dinner for more than 50. Built the contacts and coordinated with partners and institutions.</p></div></li>
+      <li><span class="when">Jul 2020 to Mar 2025</span><div><strong>Senior Test Manager</strong>, grandcentrix, a Vodafone company
+        <ul class="did">
+          <li>Set up and led quality assurance for connected products that use Wi‑Fi, Zigbee and DALI.</li>
+          <li>Ran end-to-end testing across iOS, Android and web, from hardware and firmware to backend and frontend.</li>
+          <li>Defined test and release strategies with stakeholders. Acceptance testing and requirements validation in Jira and TestRail.</li>
+          <li>Kept QA milestones in step with delivery timelines, together with product managers, developers and clients.</li>
+          <li>Built quality dashboards and reports, so stakeholders could decide faster and on facts.</li>
+          <li>Worked in Scrum and Kanban with two teams and 15+ developers.</li>
+        </ul></div></li>
+      <li><span class="when">Jan 2019 to Jul 2020</span><div><strong>App Tester</strong>, grandcentrix<p>End-to-end acceptance, regression, smoke, exploratory and black-box testing on iOS, Android and web, with the hardware in the loop.</p></div></li>
+      <li><span class="when">Aug 2014 to Aug 2016</span><div><strong>Lead E‑Learning Technologies Specialist</strong>, HOT Telecommunication Systems
+        <ul class="did">
+          <li>Led e‑learning for the group and owned its learning platform.</li>
+          <li>Built and rolled out online and trainer-led training for more than 3,000 employees, with executives, subject experts and development teams.</li>
+          <li>Introduced new learning technologies and delivery methods across the company.</li>
+        </ul></div></li>
+      <li><span class="when">Jan 2013 to Aug 2014</span><div><strong>Project Manager and Instructional Designer</strong>, John Bryce Training (Matrix)
+        <ul class="did">
+          <li>Ran e‑learning projects for clients in high-tech, banking, defense, healthcare and government.</li>
+          <li>Led the full project lifecycle, from scope and budget to delivery, with several projects running at once under tight deadlines.</li>
+          <li>Produced tailored e‑learning content and instructional materials to quality and accessibility standards.</li>
+        </ul></div></li>
+    </ul>
+    <h3>Earlier experience</h3>
+    <ul class="rows">
+      <li><span class="when">May 2012 to Jan 2013</span><div><strong>IT Help Desk</strong>, Ceragon Networks<p>Solved hardware and software problems for internal users, in English and Hebrew. Wrote work processes and technical procedures.</p></div></li>
+      <li><span class="when">Jun 2011 to May 2012</span><div><strong>Technical Support</strong>, 012 Golden Lines<p>Technical support for internet and VoIP services.</p></div></li>
+      <li><span class="when">Dec 2008 to Jan 2010</span><div><strong>Trainer</strong>, Pelephone Academy’s Training and Certification Center<p>Designed and led training for new service representatives, from technical services to communication and negotiation. Coached people one to one and in groups.</p></div></li>
+      <li><span class="when">Dec 2006 to Nov 2008</span><div><strong>Shift Supervisor</strong>, Pelephone<p>Ran the shift for technical, web-browsing and content services. Coached the service representatives, onboarded new employees and used performance data to improve service in real time.</p></div></li>
+    </ul>
+    <h3>Education and certification</h3>
+    <ul class="rows">
+      <li><span class="when">2020</span><div><strong>ISTQB Certified Tester, Foundation Level</strong><p>BCS, The Chartered Institute for IT</p></div></li>
+      <li><span class="when">2016 to 2019</span><div><strong>Video Games Development and Research</strong><p>TH Köln, University of Applied Sciences</p></div></li>
+      <li><span class="when">2014 to 2015</span><div><strong>Video Game Design</strong><p>Shenkar</p></div></li>
+      <li><span class="when">2010 to 2013</span><div><strong>B.A. Instructional Design</strong><p>Holon Institute of Technology</p></div></li>
+    </ul>
+    <h3>Skills and tools</h3>
+    <p>Test management, user acceptance testing, regression and exploratory testing, requirements validation, QA reporting, Scrum and Kanban.</p>
+    <p>Instructional design (ADDIE), e‑learning, training and coaching.</p>
+    <p>Jira, Confluence, TestRail, Notion, Figma, Miro, Google Data Studio, n8n.</p>
+    <h3>Languages</h3>
+    <p>Hebrew and English, native. German, B1.</p>
+  </div>
+</dialog>
+
+<span id="tip" aria-hidden="true"></span>
+
+<dialog id="cookie" aria-labelledby="cookie-h">
+  <div class="sheet-top"><h2 id="cookie-h">My oatmeal cookies</h2><button type="button" class="pill" id="cookie-close">Close</button></div>
+  <div class="sheet">
+    <p class="note">Well, the recipe. You scrolled all the way here, so you’ve earned it. Makes 20 cookies.</p>
+    <h3>Ingredients</h3>
+    <ul class="needs">
+      <li>1 cup all-purpose flour, spooned and leveled</li>
+      <li>½ teaspoon baking soda</li>
+      <li>½ teaspoon baking powder</li>
+      <li>½ teaspoon sea salt</li>
+      <li>½ teaspoon cinnamon</li>
+      <li>115 g unsalted butter, melted</li>
+      <li>¾ cup packed brown sugar</li>
+      <li>1 large egg</li>
+      <li>1 large egg yolk</li>
+      <li>2 teaspoons vanilla</li>
+      <li>1½ cups whole rolled oats</li>
+      <li>¾ cup raisins</li>
+      <li>½ cup chopped walnuts, optional</li>
+    </ul>
+    <h3>Steps</h3>
+    <ol class="steps">
+      <li>Heat the oven to 180°C and line two baking sheets with parchment paper.</li>
+      <li>In a large bowl, mix the flour, baking soda, baking powder, salt and cinnamon.</li>
+      <li>In a second bowl, whisk the melted butter with the sugar, the egg, the yolk and the vanilla. Whisk hard.</li>
+      <li>Stir the wet mix into the dry mix. Fold in the oats, the raisins and, if you like them, the walnuts. Let the dough rest for 20 minutes. Too wet to scoop? Rest it in the fridge. Too crumbly? Add 2 to 3 tablespoons of water.</li>
+      <li>Scoop 20 balls, about a tablespoon each, and roll them round with slightly damp hands.</li>
+      <li>Bake for 10 to 11 minutes, until puffed and golden but still a little soft in the middle. Leave them on the sheet for 5 minutes, then cool them on a rack.</li>
+    </ol>
+  </div>
+</dialog>
+
+<script>
+{
+/* GALLERY: add a piece with its image path, pixel size, name and a short note. With href the tile opens that page instead of the large view. */
+const gallery=[
+  {name:"Coming soon",note:"Teaser poster before the opening",src:"images/pita-coming-soon.webp",w:850,h:1200},
+  {name:"CSD street festival",note:"Post for our stand at Cologne Pride, July 2026",src:"images/pita-csd.webp",w:961,h:1200},
+  {name:"Opening party",note:"Story for the opening on 11 July 2026",src:"images/pita-opening-party.webp",w:676,h:1200},
+  {name:"We’re open",note:"Poster for the opening",src:"images/pita-open.webp",w:850,h:1200},
+  {name:"Jachnun brunch",note:"Poster for a brunch event",src:"images/pita-jachnun.webp",w:849,h:1200},
+  {name:"Wine not hummus?",note:"Poster for the Thursday wine evenings",src:"images/pita-wine.webp",w:961,h:1200},
+  {name:"Delivery flyer",note:"Front of the A5 flyer",src:"images/pita-flyer.webp",w:845,h:1200},
+  {name:"Loyalty card",note:"Front of the stamp card",src:"images/pita-card.webp",w:1100,h:713},
+  {name:"Loyalty card",note:"Back, with nine stamps and a free tenth pita",src:"images/pita-card-back.webp",w:1100,h:713},
+  {name:"pitapocket.de",note:"The website in December 2026",src:"images/pita-website.webp",w:1280,h:800,href:"https://www.pitapocket.de/"}
+];
+const moments=[
+  {name:"In the park",note:"A big group of adults and children. Faces are blurred",src:"images/community-group.webp",w:820,h:547,alt:"A large group of adults and children posing together on the grass in a park. Their faces are blurred."},
+  {name:"Challah",note:"Two fresh loaves, with wine and tulips on the table",src:"images/community-challah.jpg",w:764,h:540,alt:"Two loaves of challah on a wooden board, with wine, tulips and a cake behind them"},
+  {name:"Passover",note:"A long table, set with matzah, wine and the Haggadah",src:"images/community-table.jpg",w:470,h:492,alt:"A long table set for Passover, with matzah, wine and an open Haggadah"}
+];
+/* DRAWINGS: each is drawn without lifting the pen, in a 160 x 120 box, entering and leaving on the ground (y = 112). */
+const shapes={
+  lamp:"M0 112 H70 C73 104 72 97 70 92 C66 78 44 73 44 48 C44 26 61 13 81 14 C103 14 118 30 116 50 C114 74 94 78 91 92 C84 95 76 94 70 92 C76 80 72 66 68 56 C66 47 77 47 76 57 C75 65 83 65 83 56 C83 47 94 47 91 57 C87 68 86 80 91 92 C92 100 72 96 71 101 C78 106 90 100 91 104 C92 108 92 112 98 112 H160",
+  pita:"M0 112 H80 C40 112 20 84 22 54 C60 57 100 52 138 54 C146 38 126 28 115 40 C114 20 90 18 83 36 C78 18 52 20 49 41 C40 28 16 36 22 54 C60 50 100 57 138 54 C138 84 120 112 80 112 H160",
+  book:"M0 112 H80 V34 C62 20 40 18 20 24 V96 C40 90 62 94 80 108 C98 94 120 90 140 96 V58 C130 50 126 64 118 56 C110 49 106 63 96 57 C106 64 110 51 118 58 C126 65 130 52 140 57 V24 C120 18 98 20 80 34 V112 H160",
+  table:"M0 112 H32 C36 98 33 80 34 66 H12 H36 C36 56 42 49 50 48 C36 46 36 26 50 26 C65 26 65 47 51 48 C59 49 64 56 64 66 H80 V56 C71 54 71 46 72 38 H88 C89 46 89 54 80 56 V66 H96 C96 56 101 49 109 48 C95 46 95 26 109 26 C124 26 124 47 110 48 C118 49 124 56 124 66 H148 H126 C127 80 124 98 128 112 H160",
+  rocket:"M0 112 H40 C52 112 56 100 48 96 C40 94 36 104 46 108 C58 113 74 110 72 100 C70 90 58 94 62 102 C68 114 85 82 92.5 64.1 C90.9 54.2 91.5 51.1 93.8 48.9 L92.0 48.0 C87.5 47.9 81.2 49.1 76.7 53.4 C79.6 43.7 87.8 36.7 95.9 34.2 C97.9 28.5 100.2 24.1 102.5 19.6 L108.7 22.9 C112.0 16.7 121.7 21.9 118.4 28.1 C115.2 34.3 105.4 29.1 108.7 22.9 L102.5 19.6 C109.1 9.5 117.3 2.6 127.2 -1.2 C129.6 11.4 127.4 28.3 115.3 44.6 C117.8 52.7 116.7 63.4 110.2 71.3 C111.3 65.0 108.7 59.2 106.1 55.5 L92.0 48.0 L104.4 54.6 C102.9 59.5 97.9 62.5 92.0 65.0",
+  mushroom:"M0 112 H64 C56 100 62 80 70 66 C60 69 48 68 40 62 C30 54 34 38 46 30 C62 16 98 16 114 30 C126 38 130 54 120 62 C112 68 100 69 90 66 C98 80 104 100 96 112 H160"
+};
+const $=id=>document.getElementById(id),still=matchMedia("(prefers-reduced-motion:reduce)").matches,ink=$("ink");
+const STEP=3,CHUNK=12,HERO=420;               /* px between points, points per pen segment, points in the opening line */
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* Hand: a slow drift off the true line, different on every pass, and an uneven pen */
+const hand=(p,i)=>{const s=i*STEP;return[p[0]+1.7*Math.sin(s/43)+1.1*Math.sin(s/19+2),p[1]+1.7*Math.sin(s/51+1)+1.1*Math.sin(s/23+4)]};
+const pressure=i=>1+.2*Math.sin(i/31)+.12*Math.sin(i/11+1);
+
+const trace=d=>{
+  const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);
+  const L=p.getTotalLength(),n=600,a=[];
+  for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);a.push([q.x,q.y])}
+  return a;
+};
+/* The pita leans a little, turned around the point where it touches the ground */
+const lean=a=>a.map(([x,y])=>y>111.9&&Math.abs(x-80)>.5?[x,y]:[80+(x-80)*.98+(y-112)*.2,112-(x-80)*.2+(y-112)*.98]);
+const raw=Object.fromEntries(Object.entries(shapes).map(([k,d])=>[k,k==="pita"?lean(trace(d)):trace(d)]));
+/* The rocket: where its body begins (the tail, at 92.5 64.1), and which way it points */
+const TAIL=raw.rocket.slice(0,-30).reduce((b,p,i,r)=>Math.hypot(p[0]-92.5,p[1]-64.1)<Math.hypot(r[b][0]-92.5,r[b][1]-64.1)?i:b,0),AIM=Math.atan2(65.3,34.7);
+const smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+
+/* Even spacing along the line, then soften every corner the way a moving hand does */
+const even=a=>{
+  const out=[a[0]];let left=STEP;
+  for(let i=1;i<a.length;i++){
+    let[x,y,t]=a[i-1];const[x2,y2,t2]=a[i];let d=Math.hypot(x2-x,y2-y),tt=t;
+    while(d>=left&&d>0){const f=left/d;x+=(x2-x)*f;y+=(y2-y)*f;tt+=(t2-tt)*f;out.push([x,y,tt,a[i][3]]);d-=left;left=STEP}
+    left-=d;
+  }
+  return out;
+};
+const soften=a=>a.map((p,i)=>{
+  let x=0,y=0,n=0;for(let j=Math.max(0,i-2);j<=Math.min(a.length-1,i+2);j++){x+=a[j][0];y+=a[j][1];n++}
+  return[x/n,y/n,p[2],p[3]];
+});
+
+let W=0,H=0,pts=[],when=[],chunks=[],size=8,k=1,tip=0,shown=-1,tangle=[],calm=[];
+let ship=null,lift=-1,skip=0,turn=[],zoom=[];      /* the rocket's body, the point where it lets go, and its turn and size along the flight */
+let rest=0,crash=0,away=false,cz=1,tilt=0,hit=0;   /* where the flight ends, and "Start again": the rocket leaving (away), tumbling (1) and falling apart (2) */
+
+const road=$("road"),stage=$("stage"),track=$("track");
+let X=0,far=0;
+/* Lay the one line from left to right. The third number of a point is how far the page has moved when the pen reaches it. */
+const lay=()=>{
+  W=stage.clientWidth;const hi=stage.clientHeight,long=track.offsetWidth,o=track.getBoundingClientRect();
+  far=long-W;road.style.height=`calc(${far}px + 100lvh)`;
+  const box=el=>{const r=el.getBoundingClientRect();return{left:r.left-o.left,right:r.right-o.left,top:r.top-o.top,width:r.width,height:r.height}};
+  const slots=[...document.querySelectorAll(".slot")],h=box(slots[0]),hb=h.top+h.height/2,base=hi-parseFloat(getComputedStyle($("contact")).paddingBottom);
+  size=W<640?5.5:8;
+  /* a point also says what it belongs to: 0 the line, 1 the rocket's body, 2 its flight */
+  const a=[],pen=.84;let part=0,rs=1,rt=0;const to=(x,y,t)=>a.push([x,y,t??x-W*pen,part]);
+
+  /* opening */
+  const R=h.height*.44,turns=W<640?5:7;
+  calm=[];tangle=[];
+  for(let i=0;i<=HERO;i++){
+    const u=i/HERO,x=-20+(W*.97+20)*u,q=Math.max(0,Math.min(1,(u-.16)/.68)),e=Math.min(1,Math.sin(Math.PI*q)*2.2);
+    const g=q*turns*Math.PI*2-Math.PI/2,r=R*(.72+.28*Math.sin(q*17+1));
+    calm.push([x,hb]);tangle.push([x+Math.cos(g)*r*e,hb+Math.sin(g+Math.sin(q*9)*.5)*r*e]);
+  }
+  to(W*.97,hb);
+
+  /* About: the line circles each picture. It runs under it, climbs the far side, comes back over the top and
+     drops down the near side. Like any circle drawn by hand it overshoots: the closing stroke swings just under
+     the ground line and eases back onto it. Then the line grows a small mushroom. */
+  let last=-1e9;
+  const lasso=(el,round)=>{
+    const b=box(el),m=Math.max(12,Math.min(18,W*.014)),L=b.left-m,R=b.right+m,T=b.top-m,tall=base-T,dip=m*.8;
+    const r=Math.max(10,Math.min(round*tall,round<.3?m*2.2:1e9,(R-L)/2-2,tall/2-2)),c=[];
+    const arc=(cx,cy,a0)=>{for(let i=0;i<=12;i++){const g=a0-Math.PI/2*i/12;c.push([cx+r*Math.cos(g),cy+r*Math.sin(g),0])}};
+    arc(R-r,base-r,Math.PI/2);arc(R-r,T+r,0);arc(L+r,T+r,-Math.PI/2);arc(L+r,base+dip-r,-Math.PI);
+    for(let i=1;i<=20;i++){const u=i/20;c.push([L+r+(R+m-L-r)*u,base+dip*(1-u*u*(3-2*u)),0])}
+    const loop=even(c),n=loop.length,mx=(L+R)/2,my=(T+base)/2,all=n*STEP;
+    /* the pen hurries ahead: it starts once the picture is in view and is done before the picture reaches the left edge */
+    const D=Math.min(W*.2,220),t0=Math.max(L-W*pen+20,last,Math.min(R+8-W,L-8-D));
+    to(L,base);to(R-r,base,t0);
+    loop.forEach((p,i)=>{
+      const f=i/(n-1),q=loop[Math.min(n-1,i+1)],o=loop[Math.max(0,i-1)];
+      let nx=q[1]-o[1],ny=o[0]-q[0];const d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;
+      if(nx*(p[0]-mx)+ny*(p[1]-my)<0){nx=-nx;ny=-ny}
+      const off=Math.min(1,f*7,(1-f)*7)*m*(.3*Math.sin(f*8+1)+.22*Math.sin(f*19+3));
+      to(p[0]+nx*off,p[1]+ny*off,t0+D*i*STEP/all);
+    });
+    to(R+m,base,last=t0+D);
+  };
+  const sprout=el=>{
+    const b=box(el),art=raw.mushroom,up=art.filter(p=>p[1]<111),xs=up.map(p=>p[0]),lo=Math.min(...xs),hx=Math.max(...xs),top=Math.min(...up.map(p=>p[1]));
+    const s=Math.min(b.height/(112-top),b.width/(hx-lo)),x0=b.left+b.width/2-(lo+hx)/2*s;
+    let i0=Math.max(0,art.findIndex(p=>p[1]<111.5)-1),i1=art.length-1;while(art[i1][1]>=111.5)i1--;
+    const l=x0+lo*s,t0=Math.max(l-W*pen,last),t1=t0+Math.max(W*.08,30);
+    to(l,base);
+    for(let i=i0;i<=i1;i++)to(x0+art[i][0]*s,base-(112-art[i][1])*s,t0+(t1-t0)*(i-i0)/(i1-i0));
+    to(x0+art[i1+1][0]*s,base,last=t1);
+  };
+
+  /* chapters */
+  slots.slice(1).forEach((slot,n)=>{
+    const sec=slot.closest("section"),b=box(slot),end=box(sec.querySelector(".text")).left,gap=sec.id==="contact"?parseFloat(getComputedStyle(sec).marginLeft):parseFloat(getComputedStyle(sec).paddingLeft);
+    let from=end-gap;
+    if(sec.id==="contact"){
+      document.querySelectorAll(".about img").forEach(el=>lasso(el,el.classList.contains("cut")?.46:.12));
+      const grow=document.querySelector(".sprout");if(grow)sprout(grow);
+    }
+    if(!n){const x0=W*.97,x1=from+gap*.3;for(let i=1;i<=40;i++){const u=i/40;to(x0+(x1-x0)*u,hb+(base-hb)*(u*u*(3-2*u)))}from=x1}
+    /* messy */
+    const len=end-from,r0=Math.min((hi*.82-70)*.36,len*.3),loops=4+n%2,cx=from+len*.12,cw=len*.8;
+    to(cx,base);
+    for(let i=0;i<=260;i++){
+      const u=i/260,e=Math.min(1,Math.sin(Math.PI*u)*1.9),g=u*loops*Math.PI*2+Math.PI/2,r=r0*(.72+.28*Math.sin(u*15+n*2));
+      const x=cx+cw*(u+(.5-u)*.35*e)+Math.cos(g)*r*e;
+      to(x,base-r0*1.15*e+Math.sin(g+Math.sin(u*8+n)*.5)*r*e,cx+cw*u-W*pen);
+    }
+    /* and into the drawing */
+    const art=raw[slot.dataset.to],up=art.filter(p=>p[1]<111),xs=up.map(p=>p[0]),lo=Math.min(...xs),hx=Math.max(...xs),top=Math.min(...up.map(p=>p[1]));
+    const pad=sec.id==="contact"?parseFloat(getComputedStyle(sec.querySelector(".text")).paddingLeft):0;
+    const s=Math.min((b.height-size*2)/(112-top),(b.width-pad*2)/(hx-lo)),x0=b.left+b.width/2-(lo+hx)/2*s;
+    let i0=art.findIndex(p=>p[1]<111.5)-1,i1=art.length-1;while(art[i1][1]>=111.5)i1--;i0=Math.max(0,i0);
+    const l=x0+lo*s,rr=x0+hx*s;to(Math.min(l,x0+art[i0][0]*s),base);
+    const t0=l-W*pen,t1=Math.max(t0+W*.15,rr-W*.92);
+    const fly=slot.dataset.to==="rocket";
+    for(let i=i0;i<=i1;i++){if(fly&&i>=TAIL)part=1;to(x0+art[i][0]*s,base-(112-art[i][1])*s,t0+(t1-t0)*(i-i0)/(i1-i0))}
+    if(fly){rs=s;rt=t1}else to(x0+art[i1+1][0]*s,base,t1);
+  });
+
+  /* Lift-off. The line does not stop at the rocket, it becomes its trail. The contact text is right above the rocket's
+     nose, so it cannot climb yet: it flies away from us along its own axis, getting smaller, then leans over and leaves
+     the contact screen under the text. Then it climbs, flies on above the roles and stops with its nose up. */
+  const sky=$("open");let fade=[0,1,1],out=null;
+  if(sky&&part){
+    part=2;
+    const[px,py]=a[a.length-1],o2=box(sky),tr=box(sky.querySelector(".trip")),mg=size*1.5;
+    const top=stage.querySelector("header").offsetHeight+mg,bot=tr.top-mg*1.5,band=Math.max(40,bot-top),mid=(top+bot)/2;
+    /* In the air the rocket is smaller, about a third of the sky long, but never too small to read */
+    const L0=74*rs,z=Math.max(.5,Math.min(1,Math.max(70,Math.min(140,band*.3))/L0)),L=L0*z,th=38*rs*z;
+    /* Away: straight on, rising less than the rocket shrinks, so the nose stays under the text.
+       Then lean over in a turn as wide as the room that this has won, and stay low until the contact text is behind */
+    const R0=.6*65*rs*(1-z),xa=px+R0/Math.tan(AIM),ya=py-R0;
+    const R=rs*(14*z+31*(1-z)),Lc=R/Math.tan(AIM),low=ya-R,high=Math.max(0,Math.min(band*.18,(band-th)/2-L*.4));
+    const xs=Math.max(xa+5*Lc,o2.left-30*rs*z),xc=Math.max(tr.left,xs+1.2*(low-mid+high));
+    /* The end: pull up, as steep as the room allows */
+    const rho=1.1*L;let phi=.96;const lifted=g=>rho*(1-Math.cos(g))+L*Math.sin(g);
+    while(phi>.26&&lifted(phi)>band-th-mg)phi-=.087;
+    const xEnd=Math.min(long-W*(W<640?.46:.4),long-parseFloat(getComputedStyle(sky).paddingRight)-L*Math.cos(phi)-th/2-8),xe0=Math.max(xc+L,xEnd-rho*Math.sin(phi));
+    /* In between: cruise in waves from crest to trough; an odd number of them, so the flight ends low before the
+       pull-up. The waves are shallow: a rocket should not point down by much */
+    let n=Math.max(1,Math.round((xe0-xc)/Math.max(W*.5,L*4,300)));if(!(n%2))n++;
+    const wave=Math.min(high,.07*(xe0-xc)/n),crest=mid-wave,yE=Math.max(top+th/2+lifted(phi),Math.min(bot-th/2,mid+wave));
+    const keys=[];for(let i=0;i<=n;i++)keys.push([xc+(xe0-xc)*i/n,i%2?mid+wave:crest]);
+    keys[n][1]=yE;
+    /* Where on the screen the rocket is while it flies: about the middle. Lying flat it is long, so on a narrow
+       screen it waits on the ground until there is room ahead for its nose. */
+    const pc=W<640?.42:.5,p0=Math.max(pc*.5,Math.min((px-rt)/W-.04,(W-Math.max(L,L0*.6)-mg*2)/W)),T0=xc-W*pc;
+    const tx=x=>x-W*(p0+(pc-p0)*(x-px)/(xc-px));
+    const run=(x0,y0,x1,y1,ta,tb)=>{const m=Math.max(2,Math.ceil((x1-x0)/6));for(let i=1;i<=m;i++){const u=i/m;to(x0+(x1-x0)*u,y0+(y1-y0)*smooth(u),ta+(tb-ta)*u)}};
+    for(let x=px+1.5;x<xa;x+=1.5)to(x,py-(x-px)*Math.tan(AIM),tx(x));
+    for(let x=xa;x<xs;x+=x-xa>5*Lc?6:1.5)to(x,ya-R*(1-Math.exp(-(x-xa)/Lc)),tx(x));
+    run(xs,low,xc,crest,tx(xs),T0);
+    let T=T0;const last=far-12;
+    for(let i=1;i<=n;i++){
+      const[x0,y0]=keys[i-1],[x1,y1]=keys[i];
+      const Tb=Math.max(i===n?last-rho*phi*.9:x1-W*pc,T+(x1-x0)*.4);
+      run(x0,y0,x1,y1,T,Tb);T=Tb;
+    }
+    for(let j=1;j<=24;j++){const g=phi*j/24;to(xe0+rho*Math.sin(g),yE-rho*(1-Math.cos(g)),T+Math.max(1,last-T)*j/24)}
+    fade=[px,xa,z];out=[phi,rho,L];
+  }
+
+  const trail=soften(even(a));let m=-1e9;
+  trail.forEach(p=>{m=Math.max(m,p[2]);p[2]=m});
+  /* the last drawing must be finished when the page ends */
+  const s0=far-W*.6;if(m>far-8)trail.forEach(p=>{if(p[2]>s0)p[2]=s0+(p[2]-s0)*(far-8-s0)/(m-s0)});
+  /* The rocket's body is its own group of pen segments, so it can fly. For that the body has to begin and end
+     exactly where a segment does: a few points are repeated in place until it fits. */
+  let b0=trail.findIndex(p=>p[3]===1),b1=trail.findIndex(p=>p[3]===2);lift=-1;
+  if(b0>0&&b1>b0){
+    trail[b1-1][0]=trail[b0][0];trail[b1-1][1]=trail[b0][1];
+    const fill=(at,p)=>{const n=(CHUNK-(HERO+1+at)%CHUNK)%CHUNK;trail.splice(at,0,...Array.from({length:n},()=>[...p]));return n};
+    const n0=fill(b0,[...trail[b0-1].slice(0,3),0]);b0+=n0;b1+=n0;
+    b1+=fill(b1-1,trail[b1-1]);
+    lift=HERO+b1;skip=lift-HERO-1-b0;
+  }
+  const done=tip>HERO?Math.min(1,(tip-HERO)/(rest-HERO||1)):0;
+  rest=HERO+trail.length;cz=fade[2];
+  /* A way out for the rocket, up and off the last page. No scrolling reaches it, only "Start again" does.
+     Back at the opening it is a little smaller on a narrow screen, and it falls apart at the last point of the
+     mess where all of it is still in view. */
+  if(out&&lift>0){
+    let[x,y]=trail[trail.length-1],g=out[0];const up=Math.max(g,1.15),len=Math.min(out[2],Math.max(64,W*.22));
+    for(let i=0;i<900&&y>-out[2]*1.6&&x<long+out[2]*1.6;i++){g=Math.min(up,g+STEP/out[1]);x+=STEP*Math.cos(g);y-=STEP*Math.sin(g);trail.push([x,y,1e9,2])}
+    cz*=len/out[2];
+    for(hit=HERO*.87|0;hit>HERO*.4;hit--){
+      const p=tangle[hit],a=tangle[hit-2],b=tangle[hit+2],nose=p[0]+(b[0]-a[0])/(Math.hypot(b[0]-a[0],b[1]-a[1])||1)*len*1.15;
+      if(Math.max(p[0],nose)<W-40&&Math.min(p[0],nose)>40)break;
+    }
+  }
+  pts=[...calm,...trail];when=pts.map((p,i)=>i<=HERO?-1e9:p[2]);
+  if(tip>HERO)tip=HERO+done*(rest-HERO);
+  ink.replaceChildren();chunks=[];ship=null;
+  for(let i=0;i<pts.length-1;i+=CHUNK){
+    const el=document.createElementNS("http://www.w3.org/2000/svg","path");
+    el.style.strokeWidth=(size*pressure(lift>0&&i>=lift?i-skip:i)).toFixed(2);el.style.display="none";chunks.push(el);
+    if(lift>0&&i>=HERO+1+b0&&i<lift){if(!ship){ship=document.createElementNS("http://www.w3.org/2000/svg","g");ink.append(ship)}ship.append(el)}
+    else ink.append(el);
+  }
+  /* How far the rocket has turned from the way it was drawn, and how small it has become, at every point of the flight */
+  turn=[];zoom=[];
+  if(ship)for(let i=lift,was=-AIM;i<pts.length;i++){
+    const p=pts[Math.max(lift,i-3)],q=pts[Math.min(pts.length-1,i+3)];let g=Math.atan2(q[1]-p[1],q[0]-p[0]);
+    while(g-was>Math.PI)g-=Math.PI*2;while(g-was<-Math.PI)g+=Math.PI*2;
+    was=g;turn.push((g+AIM)*180/Math.PI*Math.min(1,(i-lift)/6));
+    zoom.push(1+(fade[2]-1)*Math.max(0,Math.min(1,(pts[i][0]-fade[0])/(fade[1]-fade[0]||1))));
+  }
+  opening();for(let c=Math.ceil(HERO/CHUNK);c<chunks.length;c++)stroke(c,pts.length-1);
+  shown=-1;show();slide();if(crash)bare(true);
+};
+const slide=()=>{X=Math.max(0,Math.min(far,scrollY));track.style.transform=`translate3d(${-X}px,0,0)`};
+/* The trail carries on from the stroke that climbed to the rocket's tail, as if the body had never been drawn in
+   between: same place, same drift of the hand, same pen. So its points are counted without the body's. */
+const spot=at=>{
+  const i=Math.min(pts.length-2,Math.floor(at)),u=Math.min(1,at-i),off=lift>0&&i>=lift?skip:0,p=hand(pts[i],i-off),q=hand(pts[i+1],i+1-off);
+  return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
+};
+const stroke=(c,end)=>{
+  let d="";const z=Math.min((c+1)*CHUNK,end),n=Math.floor(z),off=lift>0&&c*CHUNK>=lift?skip:0;
+  for(let i=c*CHUNK;i<=n;i++){const p=hand(pts[i],i-off);d+=(d?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}
+  if(z>n&&d){const p=spot(z);d+="L"+p[0].toFixed(1)+" "+p[1].toFixed(1)}
+  chunks[c].setAttribute("d",d+(z===c*CHUNK?"h.1":""));
+};
+/* Once the pen has finished the rocket, the rocket rides on the tip of the pen */
+const place=()=>{
+  if(!ship)return;
+  if(crash){
+    if(crash>1)return;
+    const at=Math.min(tip,HERO-1),p=spot(at),a=spot(Math.max(0,at-2)),b=spot(Math.min(HERO,at+2)),o=hand(pts[lift],lift);
+    tilt=(Math.atan2(b[1]-a[1],b[0]-a[0])+AIM)*180/Math.PI;
+    ship.setAttribute("transform",`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${tilt.toFixed(2)}) scale(${cz.toFixed(3)}) translate(${(-o[0]).toFixed(1)} ${(-o[1]).toFixed(1)})`);
+    return;
+  }
+  if(tip<=lift){ship.removeAttribute("transform");return}
+  const at=Math.min(tip,pts.length-1),j=Math.min(turn.length-2,Math.floor(at)-lift),u=Math.min(1,at-lift-j),p=spot(at),o=hand(pts[lift],lift);
+  ship.setAttribute("transform",`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${(turn[j]+(turn[j+1]-turn[j])*u).toFixed(2)}) scale(${(zoom[j]+(zoom[j+1]-zoom[j])*u).toFixed(3)}) translate(${(-o[0]).toFixed(1)} ${(-o[1]).toFixed(1)})`);
+};
+/* k = 1 is the messy opening, k = 0 is worked out */
+const opening=()=>{
+  for(let i=0;i<=HERO;i++)pts[i]=[calm[i][0]+(tangle[i][0]-calm[i][0])*k,calm[i][1]+(tangle[i][1]-calm[i][1])*k];
+  for(let c=0;c<=HERO/CHUNK;c++)stroke(c,c===shown?Math.floor(tip):pts.length-1);
+};
+const show=()=>{
+  const now=Math.min(chunks.length-1,Math.floor(tip/CHUNK));
+  if(now!==shown){
+    if(shown>=0&&shown<chunks.length)stroke(shown,pts.length-1);
+    for(let c=Math.min(now,Math.max(0,shown));c<=Math.max(now,shown);c++)chunks[c].style.display=c<=now?"":"none";
+    shown=now;
+  }
+  stroke(now,tip);place();
+};
+
+/* The pen follows the scroll. Ink stays on the page once drawn. */
+let free=false,busy=false,prev=0;
+const find=y=>{let a=HERO,b=pts.length-1;while(a<b){const m=(a+b+1)>>1;when[m]<=y?a=m:b=m-1}return a};
+const follow=now=>{
+  const dt=Math.min(250,now-prev);prev=now;
+  const goal=find(X);tip=Math.max(tip,find(X-W*1.2));
+  const gap=goal-tip;
+  if(!free||gap<.5){busy=false;return}
+  tip=Math.min(goal,tip+Math.min(dt*1.8,Math.max(dt*.06,gap*(1-Math.exp(-dt/240)))));show();
+  requestAnimationFrame(follow);
+};
+const wake=()=>{if(free&&!busy){busy=true;prev=performance.now();requestAnimationFrame(follow)}};
+
+/* Start again. The rocket leaves the last page and comes back in at the first one, out of control: the mess it
+   leaves there is the mess everything starts from. It falls apart into pen strokes, and the line gets worked out
+   again. Further along, the pen will build it anew. */
+const bare=on=>{if(ship)for(const el of ship.children){el.style.display=on?"":"none";if(!on){el.removeAttribute("transform");el.style.opacity=""}}};
+const settle=()=>{track.style.opacity="";if(crash){crash=0;bare(false);place()}};
+const burst=()=>{
+  /* every pen segment of the body keeps some of the rocket's speed, gets a push of its own, and falls */
+  const th=-tilt*Math.PI/180,c=Math.cos(th),s=Math.sin(th),way=tilt*Math.PI/180-AIM,f=Math.min(1,.55+W/1600);
+  const bits=[...ship.children].map((el,i)=>{const b=el.getBBox(),g=i*2.4,v=40+i*37%60;return[el,b.x+b.width/2,b.y+b.height/2,(70*Math.cos(way)+Math.cos(g)*v)*f,(70*Math.sin(way)+Math.sin(g)*v-30)*f,(i%2?1:-1)*(60+i*53%200)]});
+  return p=>{
+    const e=1-(1-p)*(1-p);
+    for(const[el,cx,cy,vx,vy,spin]of bits){
+      const dx=vx*e,dy=vy*e+90*p*p;
+      el.setAttribute("transform",`translate(${((dx*c-dy*s)/cz).toFixed(1)} ${((dx*s+dy*c)/cz).toFixed(1)}) rotate(${(spin*e).toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})`);
+      el.style.opacity=Math.max(0,Math.min(1,(1-p)*2.2)).toFixed(2);
+    }
+  };
+};
+
+/* Opening: draw the mess, work it out, then hand the pen to the scroll */
+const second=$("second");let job=0;
+const tween=(ms,fn,done)=>{const id=++job,t0=performance.now(),f=t=>{if(id!==job)return;const p=Math.min(1,Math.max(0,(t-t0)/ms));fn(p);p<1?requestAnimationFrame(f):done?.()};requestAnimationFrame(f)};
+const solve=ms=>{const k0=k;tween(ms,p=>{k=k0*(1-ease(p));opening();if(p>.5)second.classList.remove("wait")},()=>{free=true;wake()})};
+lay();
+if(still){k=0;tip=rest;opening();show()}
+else if(scrollY>60){k=0;tip=HERO;opening();show();free=true;wake()}
+else{
+  second.style.transition="none";second.classList.add("wait");second.offsetWidth;second.style.transition="";
+  tween(1500,p=>{tip=HERO*ease(p);show()},()=>tween(250,()=>{},()=>solve(1600)));
+}
+addEventListener("scroll",()=>{
+  slide();
+  if(!still&&!free&&!away&&scrollY>60){settle();tip=Math.max(tip,HERO);show();free=true;solve(600)}
+  wake();
+},{passive:true});
+$("again").addEventListener("click",()=>{
+  if(still){k=k?0:1;opening();return}
+  if(away)return;
+  settle();free=false;tip=HERO;show();second.classList.add("wait");
+  const k0=k;tween(700,p=>{k=k0+(1-k0)*ease(p);opening()},()=>tween(250,()=>{},()=>solve(1600)));
+});
+$("restart").addEventListener("click",()=>{
+  if(away||crash)return;
+  const top=()=>{
+    scrollTo({top:0,behavior:"instant"});slide();
+    try{history.replaceState(null,"",location.pathname+location.search)}catch{}
+    const h=document.querySelector("h1");h.tabIndex=-1;h.focus({preventScroll:true});
+  };
+  if(still||!ship){top();return}
+  away=true;free=false;
+  const from=tip;
+  tween(650,p=>{tip=from+(pts.length-1-from)*p*p;show()},()=>tween(200,p=>{track.style.opacity=1-p},()=>{
+    top();
+    second.style.transition="none";second.classList.add("wait");second.offsetWidth;second.style.transition="";
+    k=1;tip=0;opening();show();away=false;crash=1;bare(true);place();
+    tween(1500,p=>{track.style.opacity=Math.min(1,p*6);tip=hit*p*(.55+.45*p);show()},()=>{
+      crash=2;const fly=burst();
+      tween(700,p=>{tip=hit+(HERO-hit)*(1-(1-p)*(1-p));show();fly(p)},()=>{settle();tween(250,()=>{},()=>solve(1600))});
+    });
+  }));
+});
+let wait=0;
+const measure=()=>{
+  const now=stage.clientWidth+"/"+stage.clientHeight+"/"+track.offsetWidth;
+  if(now===H)return;
+  H=now;lay();if(still){tip=rest;show()}wake();
+};
+const fit=new ResizeObserver(()=>{cancelAnimationFrame(wait);wait=requestAnimationFrame(measure)});
+fit.observe(stage);fit.observe(track);
+
+/* Links and the Tab key have to move the page sideways too */
+const go=(el,smooth)=>{
+  const t=el.querySelector(".text")||el,x=t.getBoundingClientRect().left+X;
+  scrollTo({top:Math.max(0,Math.min(far,x)),behavior:smooth&&!still?"smooth":"instant"});
+};
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
+  const el=$(a.hash.slice(1));if(!el)return;
+  e.preventDefault();history.replaceState(null,"",a.hash);go(el,true);
+  if(a.className==="skip"){el.tabIndex=-1;el.focus({preventScroll:true})}
+}));
+track.addEventListener("focusin",e=>{
+  const r=e.target.getBoundingClientRect();
+  if(e.target.matches("a,button")&&(r.left<0||r.right>W))scrollTo({top:Math.max(0,Math.min(far,r.left+X-W*.2)),behavior:"instant"});
+});
+
+/* Galleries: the design work and the community photos share the tiles and the larger view */
+let at=0,set=[];
+const picture=(g,alt)=>{const m=new Image(g.w,g.h);m.decoding="async";m.alt=alt;m.src=g.src;return m};
+const view=i=>{at=(i+set.length)%set.length;const g=set[at];$("big").replaceChildren(picture(g,g.alt||g.name));$("cap").textContent=g.name+(/[?!.]$/.test(g.name)?" ":". ")+g.note+"."};
+const hang=(list,ul)=>{
+  const pieces=list.filter(g=>!g.href);
+  list.forEach(g=>{
+    const li=document.createElement("li"),b=document.createElement(g.href?"a":"button");
+    li.style.setProperty("--ratio",g.w/g.h);
+    if(g.href){
+      b.href=g.href;b.target="_blank";b.rel="noopener";
+      const tag=document.createElement("span");tag.className="visit";tag.textContent="Visit "+g.name;b.append(picture(g,""),tag);
+    }else{
+      b.type="button";b.setAttribute("aria-label",g.name+", "+g.note+". Open larger");b.append(picture(g,""));
+      b.addEventListener("click",()=>{set=pieces;view(pieces.indexOf(g));$("box").showModal()});
+    }
+    li.append(b);ul.append(li);
+  });
+};
+hang(gallery,$("tiles"));hang(moments,$("moments"));
+$("prev").addEventListener("click",()=>view(at-1));
+$("next").addEventListener("click",()=>view(at+1));
+$("close").addEventListener("click",()=>$("box").close());
+$("box").addEventListener("click",e=>{if(e.target===$("box"))$("box").close()});
+$("box").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")view(at-1);if(e.key==="ArrowRight")view(at+1)});
+
+/* CV sheet and the cookie recipe */
+["cv","cookie"].forEach(id=>{
+  const d=$(id);
+  $(id+"-open").addEventListener("click",()=>{d.showModal();d.scrollTop=0});
+  $(id+"-close").addEventListener("click",()=>d.close());
+  d.addEventListener("click",e=>{if(e.target===d)d.close()});
+});
+
+/* Copy the email address. The note appears at the pointer; for a key press or a finger, above the button.
+   If the browser refuses to copy, the button falls back to opening a new email. */
+let copiedTimer,tipTimer;
+const copyText=async t=>{
+  try{await navigator.clipboard.writeText(t);return true}catch{}
+  const f=document.createElement("textarea");f.value=t;f.setAttribute("readonly","");f.style.cssText="position:fixed;top:0;left:0;opacity:0";
+  document.body.append(f);f.select();let ok=false;try{ok=document.execCommand("copy")}catch{}f.remove();return ok;
+};
+$("copy").addEventListener("click",async e=>{
+  const b=$("copy"),box=b.getBoundingClientRect(),mouse=e.detail>0&&e.pointerType!=="touch"&&e.pointerType!=="pen";
+  const x=e.detail>0?e.clientX:box.left+box.width/2,y=mouse?e.clientY-14:box.top-8;
+  const ok=await copyText("ashorovitz@gmail.com");b.focus();
+  clearTimeout(copiedTimer);clearTimeout(tipTimer);
+  b.classList.toggle("done",ok);$("copied").textContent=ok?"Email address copied":"Copying didn’t work, opening a new email instead";
+  const tip=$("tip");tip.textContent=ok?"Copied":"Couldn’t copy";
+  const half=tip.offsetWidth/2+8;
+  tip.style.left=Math.max(half,Math.min(innerWidth-half,x))+"px";tip.style.top=Math.max(tip.offsetHeight+8,y)+"px";
+  tip.classList.add("on");
+  tipTimer=setTimeout(()=>tip.classList.remove("on"),1400);
+  copiedTimer=setTimeout(()=>{b.classList.remove("done");$("copied").textContent=""},2200);
+  if(!ok){const a=document.createElement("a");a.href="mailto:ashorovitz@gmail.com";a.hidden=true;document.body.append(a);a.click();a.remove()}
+});
+
+/* Measure again now that the gallery exists, then follow a direct link to a chapter */
+measure();
+const direct=location.hash.length>1&&$(location.hash.slice(1));
+if(direct){history.scrollRestoration="manual";go(direct);addEventListener("load",()=>{measure();go(direct)},{once:true})}
+}
+</script>
+</body>
+</html>
