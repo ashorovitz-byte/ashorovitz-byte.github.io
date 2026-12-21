@@ -140,8 +140,6 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 .cols{flex:none;display:flex;align-items:flex-start;gap:clamp(1.5rem,4vw,4rem)}
 .cols>div{flex:none;width:min(100vw - var(--gut)*2,40rem)}
 .cols>div+div{width:min(100vw - var(--gut)*2,22rem);padding-top:calc(1.5em + 1.25rem)}
-/* the photo ends in a straight edge on the left: round its corner so it stays inside the loop */
-.about img[src*="mushroom"]{border-bottom-left-radius:58% 44%}
 .about .langs{color:var(--soft)}
 .sprout{flex:none;align-self:flex-end;width:clamp(4.5rem,9vw,6.5rem);height:clamp(4rem,12svh,6rem);pointer-events:none}
 @media(max-height:30rem){.cols{align-items:center}.cols>div+div{width:min(100vw - var(--gut)*2,34rem);padding-top:0}}
@@ -289,7 +287,7 @@ h1:focus-visible{outline:0}
   </div>
   <span class="slot" data-to="pita" aria-hidden="true"></span>
 </section>
-<div class="more-story two">
+<div class="more-story">
   <div class="text">
     <h3>Research, not guessing.</h3>
     <p>Pricing and location came from research: competitor prices, platform commissions, and foot traffic tracked at 5+ competing stores.</p>
@@ -297,8 +295,15 @@ h1:focus-visible{outline:0}
   </div>
   <div class="text">
     <h3>Bold food needs a voice to match.</h3>
-    <p>Pita Pocket talks the way the food tastes: bold, warm and a little cheeky, with German and English in one sentence. Our Pride poster says “Stuff me Daddy”. Thursdays ask “Wine not hummus?”</p>
-    <p class="end">Come as you are. We don’t put on a show. We make good pitas.</p>
+    <p>There is always good street food to be found. We wanted to give people an experience they remember. Not to be confused with a kebab shop, a döner place or a frozen falafel.</p>
+    <p class="also">So the voice had to be like the food: bold and loud, cheeky but inviting, with a wink.</p>
+    <p class="end">The hot sauce isn’t just in the pita. It’s the whole language.</p>
+  </div>
+  <div class="text" id="voice">
+    <h3>Strong enough to wear.</h3>
+    <p>I created that voice and I manage it, with German and English in one sentence. It speaks on our posters, on the website and on social media: “Soft on the outside, stuffed on the inside.” “Wine not hummus?” “Stay saucy and proud.”</p>
+    <p class="also">And some lines belong on a T-shirt: “Stuff me Daddy.” “Hummussexual.”</p>
+    <p class="end">Come as you are. We make good pitas.</p>
   </div>
 </div>
 <div class="works pad">
@@ -358,7 +363,7 @@ h1:focus-visible{outline:0}
       <p class="langs">I speak Hebrew and English as native languages, and German at B1 level.</p>
     </div>
   </div>
-  <img class="cut" src="images/asaf-mushroom-cut.webp" width="726" height="963" alt="Asaf in a cap and rain jacket, smiling and holding up a large mushroom">
+  <img class="cut stand" src="images/asaf-mushroom-cut.webp" width="726" height="963" alt="Asaf in a cap and rain jacket, smiling and holding up a large mushroom">
   <span class="sprout" aria-hidden="true"></span>
 </section>
 
@@ -523,7 +528,8 @@ const moments=[
 /* DRAWINGS: each is drawn without lifting the pen, in a 160 x 120 box, entering and leaving on the ground (y = 112). */
 const shapes={
   lamp:"M0 112 H70 C73 104 72 97 70 92 C66 78 44 73 44 48 C44 26 61 13 81 14 C103 14 118 30 116 50 C114 74 94 78 91 92 C84 95 76 94 70 92 C76 80 72 66 68 56 C66 47 77 47 76 57 C75 65 83 65 83 56 C83 47 94 47 91 57 C87 68 86 80 91 92 C92 100 72 96 71 101 C78 106 90 100 91 104 C92 108 92 112 98 112 H160",
-  pita:"M0 112 H80 C40 112 20 84 22 54 C60 57 100 52 138 54 C146 38 126 28 115 40 C114 20 90 18 83 36 C78 18 52 20 49 41 C40 28 16 36 22 54 C60 50 100 57 138 54 C138 84 120 112 80 112 H160",
+  pita:"M0 112 H80 C40 112 20 84 22 54 C60 57 100 52 138 54 C146 38 126 28 115 40 C114 20 90 18 83 36 C78 18 52 20 49 41 C40 28 16 36 22 54 C46 51 66 53 82 54 C85 60 84 70 84 78 C84 88 97 88 97 78 C97 70 96 60 100 55 C103 58 102 62 103 65 C105 71 113 70 113 64 C113 60 113 56 117 54 C124 54 131 54 138 54 C138 84 120 112 80 112 H160",
+  eggplant:"M0 112 H46 C88 112 112 102 130 84 C137 79 139 73 136 68 L154 55 C157 50 151 45 147 49 L129 61 C123 56 117 56 112 59 L93 74 L114 76 L105 96 L130 84 L105 96 L114 76 L93 74 L112 59 C96 62 80 47 52 46 C22 45 6 60 6 80 C6 100 24 112 46 112 H160",
   book:"M0 112 H80 V34 C62 20 40 18 20 24 V96 C40 90 62 94 80 108 C98 94 120 90 140 96 V58 C130 50 126 64 118 56 C110 49 106 63 96 57 C106 64 110 51 118 58 C126 65 130 52 140 57 V24 C120 18 98 20 80 34 V112 H160",
   table:"M0 112 H32 C36 98 33 80 34 66 H12 H36 C36 56 42 49 50 48 C36 46 36 26 50 26 C65 26 65 47 51 48 C59 49 64 56 64 66 H80 V56 C71 54 71 46 72 38 H88 C89 46 89 54 80 56 V66 H96 C96 56 101 49 109 48 C95 46 95 26 109 26 C124 26 124 47 110 48 C118 49 124 56 124 66 H148 H126 C127 80 124 98 128 112 H160",
   rocket:"M0 112 H40 C52 112 56 100 48 96 C40 94 36 104 46 108 C58 113 74 110 72 100 C70 90 58 94 62 102 C68 114 85 82 92.5 64.1 C90.9 54.2 91.5 51.1 93.8 48.9 L92.0 48.0 C87.5 47.9 81.2 49.1 76.7 53.4 C79.6 43.7 87.8 36.7 95.9 34.2 C97.9 28.5 100.2 24.1 102.5 19.6 L108.7 22.9 C112.0 16.7 121.7 21.9 118.4 28.1 C115.2 34.3 105.4 29.1 108.7 22.9 L102.5 19.6 C109.1 9.5 117.3 2.6 127.2 -1.2 C129.6 11.4 127.4 28.3 115.3 44.6 C117.8 52.7 116.7 63.4 110.2 71.3 C111.3 65.0 108.7 59.2 106.1 55.5 L92.0 48.0 L104.4 54.6 C102.9 59.5 97.9 62.5 92.0 65.0",
@@ -593,29 +599,30 @@ const lay=()=>{
 
   /* About: the line circles each picture. It runs under it, climbs the far side, comes back over the top and
      drops down the near side. Like any circle drawn by hand it overshoots: the closing stroke swings just under
-     the ground line and eases back onto it. Then the line grows a small mushroom. */
+     the ground line and eases back onto it. A picture with class "stand" is cut off by the line instead: straight along
+     the ground and up its left edge, with an arch over the top. Then the line grows a small mushroom. */
   let last=-1e9;
   const lasso=(el,round)=>{
-    const b=box(el),m=Math.max(12,Math.min(18,W*.014)),L=b.left-m,R=b.right+m,T=b.top-m,tall=base-T,dip=m*.8;
-    const r=Math.max(10,Math.min(round*tall,round<.3?m*2.2:1e9,(R-L)/2-2,tall/2-2)),c=[];
-    const arc=(cx,cy,a0)=>{for(let i=0;i<=12;i++){const g=a0-Math.PI/2*i/12;c.push([cx+r*Math.cos(g),cy+r*Math.sin(g),0])}};
-    arc(R-r,base-r,Math.PI/2);arc(R-r,T+r,0);arc(L+r,T+r,-Math.PI/2);arc(L+r,base+dip-r,-Math.PI);
-    for(let i=1;i<=20;i++){const u=i/20;c.push([L+r+(R+m-L-r)*u,base+dip*(1-u*u*(3-2*u)),0])}
+    const b=box(el),stand=el.classList.contains("stand"),m=Math.max(12,Math.min(18,W*.014)),L=stand?b.left+1:b.left-m,R=b.right+m,T=b.top-m,tall=base-T,dip=stand?0:m*.8;
+    const r=Math.max(10,Math.min(round*tall,round<.3?m*2.2:1e9,(R-L)/2-2,tall/2-2)),low=stand?m*.6:r,c=[];
+    const arc=(cx,cy,a0,r)=>{for(let i=0;i<=12;i++){const g=a0-Math.PI/2*i/12;c.push([cx+r*Math.cos(g),cy+r*Math.sin(g),0])}};
+    arc(R-low,base-low,Math.PI/2,low);arc(R-r,T+r,0,r);arc(L+r,T+r,-Math.PI/2,r);arc(L+low,base+dip-low,-Math.PI,low);
+    for(let i=1;i<=20;i++){const u=i/20;c.push([L+low+(R+m-L-low)*u,base+dip*(1-u*u*(3-2*u)),0])}
     const loop=even(c),n=loop.length,mx=(L+R)/2,my=(T+base)/2,all=n*STEP;
     /* the pen hurries ahead: it starts once the picture is in view and is done before the picture reaches the left edge */
     const D=Math.min(W*.2,220),t0=Math.max(L-W*pen+20,last,Math.min(R+8-W,L-8-D));
-    to(L,base);to(R-r,base,t0);
+    to(L,base);to(R-low,base,t0);
     loop.forEach((p,i)=>{
       const f=i/(n-1),q=loop[Math.min(n-1,i+1)],o=loop[Math.max(0,i-1)];
       let nx=q[1]-o[1],ny=o[0]-q[0];const d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;
       if(nx*(p[0]-mx)+ny*(p[1]-my)<0){nx=-nx;ny=-ny}
-      const off=Math.min(1,f*7,(1-f)*7)*m*(.3*Math.sin(f*8+1)+.22*Math.sin(f*19+3));
+      const off=Math.min(1,f*7,(1-f)*7)*(stand?Math.max(0,Math.min(1,(base-p[1])/60,(p[0]-L)/40)):1)*m*(.3*Math.sin(f*8+1)+.22*Math.sin(f*19+3));
       to(p[0]+nx*off,p[1]+ny*off,t0+D*i*STEP/all);
     });
     to(R+m,base,last=t0+D);
   };
-  const sprout=el=>{
-    const b=box(el),art=raw.mushroom,up=art.filter(p=>p[1]<111),xs=up.map(p=>p[0]),lo=Math.min(...xs),hx=Math.max(...xs),top=Math.min(...up.map(p=>p[1]));
+  const sprout=(b,name)=>{
+    const art=raw[name],up=art.filter(p=>p[1]<111),xs=up.map(p=>p[0]),lo=Math.min(...xs),hx=Math.max(...xs),top=Math.min(...up.map(p=>p[1]));
     const s=Math.min(b.height/(112-top),b.width/(hx-lo)),x0=b.left+b.width/2-(lo+hx)/2*s;
     let i0=Math.max(0,art.findIndex(p=>p[1]<111.5)-1),i1=art.length-1;while(art[i1][1]>=111.5)i1--;
     const l=x0+lo*s,t0=Math.max(l-W*pen,last),t1=t0+Math.max(W*.08,30);
@@ -630,7 +637,12 @@ const lay=()=>{
     let from=end-gap;
     if(sec.id==="contact"){
       document.querySelectorAll(".about img").forEach(el=>lasso(el,el.classList.contains("cut")?.46:.12));
-      const grow=document.querySelector(".sprout");if(grow)sprout(grow);
+      const grow=document.querySelector(".sprout");if(grow)sprout(box(grow),"mushroom");
+    }
+    /* a small eggplant in the room between the brand voice text and the ground, if there is any */
+    if(sec.id==="community"){
+      const say=$("voice"),t=box(say),e=box(say.lastElementChild),room=base-e.top-e.height-size*1.5-12;
+      if(room>=36)sprout({left:t.left+t.width*.1,width:Math.min(t.width*.6,190),height:Math.min(room,92)},"eggplant");
     }
     if(!n){const x0=W*.97,x1=from+gap*.3;for(let i=1;i<=40;i++){const u=i/40;to(x0+(x1-x0)*u,hb+(base-hb)*(u*u*(3-2*u)))}from=x1}
     /* messy */
