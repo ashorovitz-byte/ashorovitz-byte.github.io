@@ -140,6 +140,8 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 .cols{flex:none;display:flex;align-items:flex-start;gap:clamp(1.5rem,4vw,4rem)}
 .cols>div{flex:none;width:min(100vw - var(--gut)*2,40rem)}
 .cols>div+div{width:min(100vw - var(--gut)*2,22rem);padding-top:calc(1.5em + 1.25rem)}
+/* the photo ends in a straight edge on the left: round its corner so it stays inside the loop */
+.about img[src*="mushroom"]{border-bottom-left-radius:58% 44%}
 .about .langs{color:var(--soft)}
 .sprout{flex:none;align-self:flex-end;width:clamp(4.5rem,9vw,6.5rem);height:clamp(4rem,12svh,6rem);pointer-events:none}
 @media(max-height:30rem){.cols{align-items:center}.cols>div+div{width:min(100vw - var(--gut)*2,34rem);padding-top:0}}
@@ -356,7 +358,7 @@ h1:focus-visible{outline:0}
       <p class="langs">I speak Hebrew and English as native languages, and German at B1 level.</p>
     </div>
   </div>
-  <img src="images/asaf-mushroom.webp" width="768" height="1024" alt="Asaf in the forest in a cap and rain jacket, smiling and holding up a large mushroom">
+  <img class="cut" src="images/asaf-mushroom-cut.webp" width="726" height="963" alt="Asaf in a cap and rain jacket, smiling and holding up a large mushroom">
   <span class="sprout" aria-hidden="true"></span>
 </section>
 
@@ -500,18 +502,18 @@ h1:focus-visible{outline:0}
 {
 /* GALLERY: add a piece with its image path, pixel size, name and a short note. The first FRONT pieces are shown on the page,
    the rest open from the "See all" button. A piece with href also gets a link to that page. */
-const FRONT=2;
+const FRONT=3;
 const gallery=[
   {name:"CSD street festival",note:"“Stuff me Daddy”, the post for our stand at Cologne Pride, July 2026",src:"images/pita-csd.webp",w:961,h:1200},
+  {name:"We’re open",note:"Poster for the opening",src:"images/pita-open.webp",w:850,h:1200},
+  {name:"pitapocket.de",note:"The website in December 2026",src:"images/pita-website.webp",w:1280,h:800,href:"https://www.pitapocket.de/"},
   {name:"Wine not hummus?",note:"Poster for the Thursday wine evenings",src:"images/pita-wine.webp",w:961,h:1200},
   {name:"Coming soon",note:"Teaser poster before the opening",src:"images/pita-coming-soon.webp",w:850,h:1200},
   {name:"Opening party",note:"Story for the opening on 11 July 2026",src:"images/pita-opening-party.webp",w:676,h:1200},
-  {name:"We’re open",note:"Poster for the opening",src:"images/pita-open.webp",w:850,h:1200},
   {name:"Jachnun brunch",note:"Poster for a brunch event",src:"images/pita-jachnun.webp",w:849,h:1200},
   {name:"Delivery flyer",note:"Front of the A5 flyer",src:"images/pita-flyer.webp",w:845,h:1200},
   {name:"Loyalty card",note:"Front of the stamp card",src:"images/pita-card.webp",w:1100,h:713},
-  {name:"Loyalty card",note:"Back, with nine stamps and a free tenth pita",src:"images/pita-card-back.webp",w:1100,h:713},
-  {name:"pitapocket.de",note:"The website in December 2026",src:"images/pita-website.webp",w:1280,h:800,href:"https://www.pitapocket.de/"}
+  {name:"Loyalty card",note:"Back, with nine stamps and a free tenth pita",src:"images/pita-card-back.webp",w:1100,h:713}
 ];
 const moments=[
   {name:"In the park",note:"A big group of adults and children. Faces are blurred",src:"images/community-group.webp",w:820,h:547,alt:"A large group of adults and children posing together on the grass in a park. Their faces are blurred."},
@@ -940,7 +942,7 @@ const hang=(list,ul,front)=>{
     li.append(b);ul.append(li);
   });
   if(!front)return;
-  const li=document.createElement("li"),all=document.createElement("button"),site=list.find(g=>g.href);
+  const li=document.createElement("li"),all=document.createElement("button"),site=list.slice(front).find(g=>g.href);   /* its own tile already links to it when it is up front */
   li.className="rest";all.type="button";all.className="pill";all.textContent="See all "+list.length+" pieces";
   all.addEventListener("click",()=>{set=pieces;view(front);$("box").showModal()});li.append(all);
   if(site){const a=document.createElement("a");a.className="pill";a.href=site.href;a.target="_blank";a.rel="noopener";a.textContent="Visit "+site.name;li.append(a)}
