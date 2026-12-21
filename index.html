@@ -180,6 +180,15 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 #cv h2,#cookie h2,#legal h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
 .sheet-top .pill{min-height:44px;padding:.4rem 1rem}
 .sheet-top .acts{flex:none;gap:.5rem}
+/* Who this is, for people who open the CV from a direct link. The portrait stands on the line, as on the page. */
+.me{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin:1.5rem clamp(1.25rem,4vw,2.5rem) 0}
+.me>div{padding-bottom:1.1rem}
+.me .name{font-size:clamp(1.6rem,6vw,2.25rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-bottom:.3rem}
+.me .reach{color:var(--soft);font-size:.95rem;margin-top:.6rem}
+.me img{flex:none;display:block;width:clamp(7.5rem,34vw,12.5rem);height:auto}
+.me svg{position:absolute;left:0;right:0;bottom:-5px;width:100%;height:10px;overflow:visible}
+.me path{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@media(max-width:22rem){.me{gap:.5rem}.me img{width:5.25rem}.me .reach{font-size:.875rem}.sheet-top .pill{padding-inline:.75rem;font-size:.95rem}}
 .bar a{font-weight:500}
 .sheet{padding:0 clamp(1.25rem,4vw,2.5rem) 2.5rem}
 .sheet h3{font-size:1rem;font-weight:500;color:var(--line);margin:2rem 0 .9rem}
@@ -431,25 +440,41 @@ h1:focus-visible{outline:0}
 
 <dialog id="cv" aria-labelledby="cv-h">
   <div class="sheet-top"><h2 id="cv-h">CV</h2><div class="acts"><a class="pill" href="asaf-horovitz-cv.pdf" download>Download PDF</a><button type="button" class="pill" id="cv-close">Close</button></div></div>
+  <div class="me">
+    <div><p class="name">Asaf Horovitz</p><p>Agile Delivery and Quality Lead</p><p class="reach"><a href="mailto:ashorovitz@gmail.com?subject=Hello%20Asaf">ashorovitz@gmail.com</a><br><a href="https://www.linkedin.com/in/asaf-horovitz-de/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+    <img src="images/asaf.webp" width="500" height="456" alt="Asaf Horovitz, smiling, in a cap and round glasses" loading="lazy">
+    <svg viewBox="0 0 600 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5C60 2 110 7 180 5.500S300 3 370 5.200 500 7 598 4.500"/></svg>
+  </div>
   <div class="sheet">
+    <h3>Profile</h3>
+    <p>More than six years of owning release quality and delivery for complex IoT and SaaS products, and nearly two years of building a business from zero to a team of ten.</p>
+    <p>I turn messy, cross-functional work into predictable releases and give stakeholders clear visibility through data-driven reporting. ISTQB-certified. I use AI agents to turn recurring work in reporting, marketing and operations into repeatable workflows.</p>
     <h3>Experience</h3>
     <ul class="rows">
-      <li><span class="when">2025 to now</span><div><strong>Co-Founder and Managing Partner</strong>, Pita Pocket<p>Took a gastronomy business from idea to opening. 1,100+ guests at pop-up events, then opened in July 2026 with a team of ten. Brand, social media, events and team.</p></div></li>
+      <li><span class="when">Jan 2025 to now</span><div><strong>Co-Founder and Managing Partner</strong>, Pita Pocket
+        <ul class="did">
+          <li>Co-founded a gastronomy business and took it from zero to opening in under two years. Opened in July 2026.</li>
+          <li>Tested the concept with 1,100+ guests at pop-up events. Built the business plan and the financial model behind the funding.</li>
+          <li>Recruited and onboarded a team of ten, and lead it today.</li>
+          <li>Run daily operations and suppliers, with weekly sales and P&amp;L reporting.</li>
+          <li>Built the brand, the website and social media from scratch. 1,400 followers on Instagram and up to 50,000 views a month.</li>
+          <li>Run the marketing channels and work with content creators. Set the pricing, from the in-store menu to Lieferando, Uber Eats and Wolt.</li>
+        </ul></div></li>
       <li><span class="when">Jul 2020 to Mar 2025</span><div><strong>Senior Test Manager</strong>, grandcentrix, a Vodafone company
         <ul class="did">
-          <li>Set up and led quality assurance for connected products that use Wi‑Fi, Zigbee and DALI.</li>
-          <li>Ran end-to-end testing across iOS, Android and web, from hardware and firmware to backend and frontend.</li>
-          <li>Defined test and release strategies with stakeholders. Acceptance testing and requirements validation in Jira and TestRail.</li>
-          <li>Kept QA milestones in step with delivery timelines, together with product managers, developers and clients.</li>
-          <li>Built quality dashboards and reports, so stakeholders could decide faster and on facts.</li>
-          <li>Worked in Scrum and Kanban with two teams and 15+ developers.</li>
+          <li>Led quality and delivery across two Scrum teams with 15+ developers.</li>
+          <li>Set up the QA processes for IoT and SaaS products that use Wi‑Fi, Zigbee and DALI.</li>
+          <li>Ran end-to-end testing across iOS, Android and web, from hardware and firmware to backend and frontend, so everything worked together on each platform.</li>
+          <li>Defined test and release strategies with stakeholders. Ran user acceptance testing and requirements validation in Jira and TestRail, for predictable, high-quality releases.</li>
+          <li>Kept QA milestones in step with delivery timelines, together with product managers, developers and clients. This meant less miscommunication and more satisfied stakeholders.</li>
+          <li>Built quality dashboards and reports in Jira, so stakeholders could decide faster and on facts.</li>
         </ul></div></li>
       <li><span class="when">Jan 2019 to Jul 2020</span><div><strong>App Tester</strong>, grandcentrix<p>End-to-end acceptance, regression, smoke, exploratory and black-box testing on iOS, Android and web, with the hardware in the loop.</p></div></li>
       <li><span class="when">Aug 2014 to Aug 2016</span><div><strong>Lead E‑Learning Technologies Specialist</strong>, HOT Telecommunication Systems
         <ul class="did">
-          <li>Led e‑learning for the group and owned its learning platform.</li>
-          <li>Built and rolled out online and trainer-led training for more than 3,000 employees, with executives, subject experts and development teams.</li>
-          <li>Introduced new learning technologies and delivery methods across the company.</li>
+          <li>Led e‑learning for the group. Owned its learning platform and digital learning end to end, across several departments.</li>
+          <li>Built and rolled out online and trainer-led training for more than 3,000 employees, with executives, subject experts and development teams. It improved engagement, product knowledge and consistency.</li>
+          <li>Introduced new learning technologies and delivery methods that made training more accessible, consistent and easier to scale.</li>
         </ul></div></li>
       <li><span class="when">Jan 2013 to Aug 2014</span><div><strong>Project Manager and Instructional Designer</strong>, John Bryce Training (Matrix)
         <ul class="did">
@@ -467,21 +492,26 @@ h1:focus-visible{outline:0}
     </ul>
     <h3>Community and social involvement</h3>
     <ul class="rows">
-      <li><span class="when">2023 to now</span><div><strong>Community founder of a grassroots Israeli &amp; Jewish initiative</strong><p>More than 170 people. Dozens of events, from Shabbat dinners for 40 to a Passover holiday event for more than 50. Built the contacts and coordinated with partners and institutions.</p></div></li>
+      <li><span class="when">2023 to now</span><div><strong>Community founder of a grassroots Israeli &amp; Jewish initiative</strong><p>Saw a need for cultural connection and grew a community of more than 170 people within one year. Weekly and later monthly events, with full ownership of logistics and communication. Dozens of events, from Shabbat dinners for 40 to a Passover holiday event for more than 50. Built the contacts and coordinated with partners and institutions.</p></div></li>
     </ul>
     <h3>Education and certification</h3>
     <ul class="rows">
-      <li><span class="when">2020</span><div><strong>ISTQB Certified Tester, Foundation Level</strong><p>BCS, The Chartered Institute for IT</p></div></li>
+      <li><span class="when">Feb 2020</span><div><strong>ISTQB Certified Tester, Foundation Level</strong><p>BCS, The Chartered Institute for IT</p></div></li>
       <li><span class="when">2016 to 2019</span><div><strong>Video Games Development and Research</strong><p>TH Köln, University of Applied Sciences</p></div></li>
       <li><span class="when">2014 to 2015</span><div><strong>Video Game Design</strong><p>Shenkar</p></div></li>
       <li><span class="when">2010 to 2013</span><div><strong>B.A. Instructional Design</strong><p>Holon Institute of Technology</p></div></li>
     </ul>
     <h3>Skills and tools</h3>
-    <p>Test management, user acceptance testing, regression and exploratory testing, requirements validation, QA reporting, Scrum and Kanban.</p>
-    <p>Instructional design (ADDIE), e‑learning, training and coaching.</p>
-    <p>Jira, Confluence, TestRail, Notion, Figma, Miro, Google Data Studio, n8n.</p>
+    <ul class="rows">
+      <li><span class="when">Delivery</span><div>Agile delivery, Scrum and Kanban, project and stakeholder management, change management</div></li>
+      <li><span class="when">Quality</span><div>Test management, user acceptance testing, regression and exploratory testing, requirements validation, IoT and cross-platform QA, QA reporting</div></li>
+      <li><span class="when">Learning</span><div>Instructional design (ADDIE), e‑learning, training and coaching</div></li>
+      <li><span class="when">Tools</span><div>Jira, Confluence, TestRail, Notion, Miro, Figma, Google Data Studio, n8n, Apify</div></li>
+    </ul>
     <h3>Languages</h3>
     <p>Hebrew and English, native. German, B1.</p>
+    <h3>Recommendations</h3>
+    <p>Available on request.</p>
   </div>
 </dialog>
 
@@ -1054,7 +1084,10 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener("c
 
 /* Measure again now that the gallery exists, then follow a direct link to a chapter */
 measure();
-const direct=location.hash.length>1&&$(location.hash.slice(1));
+/* asafhorovitz.com/#cv opens the CV straight away, so the link can go into an application */
+const sheet=location.hash==="#cv"&&$("cv");
+const direct=sheet?$("contact"):location.hash.length>1&&$(location.hash.slice(1));
+if(sheet){sheet.showModal();sheet.scrollTop=0}
 if(direct){history.scrollRestoration="manual";go(direct);addEventListener("load",()=>{measure();go(direct)},{once:true})}
 }
 </script>
