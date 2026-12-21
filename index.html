@@ -19,11 +19,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Life gets messy. A tangled blue line above the name Asaf Horovitz, Agile Delivery and Quality Lead">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/heebo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* One idea: a tangled line gets worked out. White page, black type, one blue line. Heebo has a Hebrew design for the later version. */
+/* The font comes with the site, so opening the page sends nothing to a font service */
+@font-face{font-family:Heebo;font-weight:400 500;font-display:swap;src:url(fonts/heebo-latin.woff2) format("woff2")}
 :root{
   color-scheme:light dark;
   --bg:light-dark(#fff,#0c0f1f);--ink:light-dark(#111,#f3f4fb);--soft:light-dark(#555a68,#b2b7ca);
@@ -171,11 +171,13 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 #copied{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;padding:.25rem .7rem;border-radius:999px;background:var(--line);color:var(--bg);font-size:.9rem;font-weight:500;line-height:1.5;white-space:nowrap;opacity:0;transform:translate(-50%,-100%) scale(.94);transform-origin:50% 100%;transition:opacity .15s var(--out),transform .15s var(--out)}
 #tip.on{opacity:1;transform:translate(-50%,-100%)}
+.small{position:absolute;left:var(--gut);bottom:max(.25rem,calc(var(--ground)/2 - 1.6rem));min-height:44px;padding:0;border:0;background:none;color:var(--soft);font-size:.95rem;text-decoration:underline;text-underline-offset:.2em}
+#legal p+p{margin-top:.6rem}
 /* CV sheet: a short CV behind one button, so the page itself stays simple */
-#cv,#cookie{width:min(46rem,calc(100vw - 2rem));font-size:1rem;line-height:1.5}
-#cookie{width:min(36rem,calc(100vw - 2rem))}
+#cv,#cookie,#legal{width:min(46rem,calc(100vw - 2rem));font-size:1rem;line-height:1.5}
+#cookie,#legal{width:min(36rem,calc(100vw - 2rem))}
 .sheet-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem clamp(1.25rem,4vw,2.5rem);background:var(--bg);border-bottom:1px solid var(--pale)}
-#cv h2,#cookie h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
+#cv h2,#cookie h2,#legal h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
 .sheet-top .pill{min-height:44px;padding:.4rem 1rem}
 .sheet-top .acts{flex:none;gap:.5rem}
 .bar a{font-weight:500}
@@ -395,6 +397,7 @@ h1:focus-visible{outline:0}
     </div>
   </div>
   <span class="slot" data-to="rocket" aria-hidden="true"></span>
+  <button type="button" class="small" id="legal-open" aria-haspopup="dialog">Privacy</button>
 </section>
 
 <section class="open" id="open" aria-labelledby="open-h">
@@ -483,6 +486,26 @@ h1:focus-visible{outline:0}
 </dialog>
 
 <span id="tip" aria-hidden="true"></span>
+
+<dialog id="legal" aria-labelledby="legal-h">
+  <div class="sheet-top"><h2 id="legal-h">Privacy</h2><div class="acts"><button type="button" class="pill" id="legal-close">Close</button></div></div>
+  <div class="sheet">
+    <h3>Privacy in short</h3>
+    <p>This site has no tracking, no ads and no contact form, and it sets no cookies. The only cookie here is oatmeal.</p>
+    <h3>Who is responsible</h3>
+    <p>Asaf Horovitz, <a href="mailto:ashorovitz@gmail.com?subject=Hello%20Asaf">ashorovitz@gmail.com</a>.</p>
+    <h3>Opening this site</h3>
+    <p>The site is hosted on GitHub Pages by GitHub B.V. (Netherlands) and GitHub, Inc. (USA). When you open it, GitHub logs your IP address and stores it for security purposes. I don’t see these logs. Without this the site could not be delivered safely, which is my legitimate interest (Art. 6(1)(f) GDPR).</p>
+    <p>Your data may be processed in the USA. GitHub is certified under the EU-U.S. Data Privacy Framework. More in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</p>
+    <h3>Writing to me</h3>
+    <p>If you email me, I use your address and your message to answer you (Art. 6(1)(f) GDPR, or Art. 6(1)(b) if it is about a contract). My mailbox is with Gmail, a Google service. I delete your message when it is no longer needed, unless the law requires me to keep it.</p>
+    <h3>Links</h3>
+    <p>LinkedIn and pitapocket.de are normal links. Nothing is sent to them until you click.</p>
+    <h3>Your rights</h3>
+    <p>You can ask what data I have about you, and ask me to correct it, delete it, limit its use or hand it over. <strong>You can also object to the use of your data based on legitimate interest.</strong> An email is enough. You can complain to a data protection authority as well.</p>
+    <p class="note">December 2026</p>
+  </div>
+</dialog>
 
 <dialog id="cookie" aria-labelledby="cookie-h">
   <div class="sheet-top"><h2 id="cookie-h">My oatmeal cookies</h2><div class="acts"><a class="pill" href="oatmeal-cookies.pdf" download>Download PDF</a><button type="button" class="pill" id="cookie-close">Close</button></div></div>
@@ -981,7 +1004,7 @@ $("box").addEventListener("click",e=>{if(e.target===$("box"))$("box").close()});
 $("box").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")view(at-1);if(e.key==="ArrowRight")view(at+1)});
 
 /* CV sheet and the cookie recipe */
-["cv","cookie"].forEach(id=>{
+["cv","cookie","legal"].forEach(id=>{
   const d=$(id);
   $(id+"-open").addEventListener("click",()=>{d.showModal();d.scrollTop=0});
   $(id+"-close").addEventListener("click",()=>d.close());
