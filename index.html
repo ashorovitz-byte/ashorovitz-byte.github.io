@@ -214,6 +214,15 @@ h1:focus-visible{outline:0}
 @media(max-width:22rem){.sign{font-size:.875rem;padding-top:.4rem}.egg svg{width:22px;height:22px}.foot .pill,.cta .pill{font-size:.95rem;padding-inline:.85rem}.hero .slot{height:25svh}.contact .text{padding-top:1rem}.mail{gap:.5rem .75rem}.mail .pill{min-height:44px}}
 @media(hover:hover) and (pointer:fine){nav a:hover,.home:hover{text-decoration:underline}.egg button:hover svg{transform:rotate(24deg)}.tile:hover{transform:translateY(-4px)}.tile:active{transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){*,dialog{transition-property:opacity!important}.tile:hover{transform:none}}
+/* Phones held upright: both headline lines sit together, the line gets the middle to itself, the buttons share the width */
+@media(max-width:40rem) and (min-height:30rem){
+  .hero{padding-top:5.5rem}
+  .hero h1{justify-content:flex-start;font-size:min(calc((100vw - var(--gut)*2)/6.85),4rem);line-height:1.04}
+  .hero .second{order:1}
+  .hero .slot{order:2;flex:1;height:auto;max-height:none;margin-block:1rem}
+  .hero .acts{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .hero .pill{justify-content:center;padding-inline:.5rem}
+}
 </style>
 </head>
 <body>
@@ -793,15 +802,15 @@ const show=()=>{
   stroke(now,tip);place();
 };
 
-/* The pen follows the scroll. Ink stays on the page once drawn. */
+/* The pen follows the scroll both ways: on the way back the line is pulled in again, to the left. */
 let free=false,busy=false,prev=0;
 const find=y=>{let a=HERO,b=pts.length-1;while(a<b){const m=(a+b+1)>>1;when[m]<=y?a=m:b=m-1}return a};
 const follow=now=>{
   const dt=Math.min(250,now-prev);prev=now;
-  const goal=find(X);tip=Math.max(tip,find(X-W*1.2));
+  const goal=find(X);tip=Math.min(Math.max(tip,find(X-W*1.2)),find(X+W*1.2));
   const gap=goal-tip;
-  if(!free||gap<.5){busy=false;return}
-  tip=Math.min(goal,tip+Math.min(dt*1.8,Math.max(dt*.06,gap*(1-Math.exp(-dt/240)))));show();
+  if(!free||Math.abs(gap)<.5){busy=false;return}
+  const far=Math.abs(gap);tip+=Math.sign(gap)*Math.min(far,dt*1.8,Math.max(dt*.06,far*(1-Math.exp(-dt/240))));show();
   requestAnimationFrame(follow);
 };
 const wake=()=>{if(free&&!busy){busy=true;prev=performance.now();requestAnimationFrame(follow)}};
@@ -826,26 +835,43 @@ const burst=()=>{
 };
 
 /* Opening: draw the mess, work it out, then hand the pen to the scroll */
-const second=$("second");let job=0;
+const second=$("second");let job=0,mess=false;
 const tween=(ms,fn,done)=>{const id=++job,t0=performance.now(),f=t=>{if(id!==job)return;const p=Math.min(1,Math.max(0,(t-t0)/ms));fn(p);p<1?requestAnimationFrame(f):done?.()};requestAnimationFrame(f)};
-const solve=ms=>{const k0=k;tween(ms,p=>{k=k0*(1-ease(p));opening();if(p>.5)second.classList.remove("wait")},()=>{free=true;wake()})};
+const solve=ms=>{const k0=k;mess=false;tween(ms,p=>{k=k0*(1-ease(p));opening();if(p>.5)second.classList.remove("wait")},()=>{free=true;wake()})};
+/* On a phone the mess stays, and breathes, until the first swipe. Elsewhere it is worked out right away. */
+const phone=matchMedia("(max-width:40rem) and (min-height:30rem)");
+const breathe=()=>{
+  mess=true;const id=++job,t0=performance.now();
+  const f=t=>{if(id!==job)return;k=1+.08*Math.sin(Math.max(0,t-t0)/4200*Math.PI*2);opening();requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+};
+const ready=()=>phone.matches?breathe():solve(1600);
 lay();
 if(still){k=0;tip=rest;opening();show()}
 else if(scrollY>60){k=0;tip=HERO;opening();show();free=true;wake()}
 else{
   second.style.transition="none";second.classList.add("wait");second.offsetWidth;second.style.transition="";
-  tween(1500,p=>{tip=HERO*ease(p);show()},()=>tween(250,()=>{},()=>solve(1600)));
+  tween(1500,p=>{tip=HERO*ease(p);show()},()=>tween(250,()=>{},ready));
 }
 addEventListener("scroll",()=>{
   slide();
   if(!still&&!free&&!away&&scrollY>60){settle();tip=Math.max(tip,HERO);show();free=true;solve(600)}
   wake();
 },{passive:true});
+/* On a phone the first swipe works the line out, and the page waits for it. The next swipe moves on.
+   Links, buttons and pinch zoom keep working meanwhile. */
+let from=null;
+document.addEventListener("touchstart",e=>{from=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+document.addEventListener("touchmove",e=>{
+  if(still||free||!phone.matches||scrollY>60||e.touches.length!==1||!e.cancelable||document.querySelector("dialog[open]"))return;
+  e.preventDefault();
+  if(mess&&from&&Math.hypot(e.touches[0].clientX-from[0],e.touches[0].clientY-from[1])>10)solve(1200);
+},{passive:false});
 $("again").addEventListener("click",()=>{
   if(still){k=k?0:1;opening();return}
   if(away)return;
   settle();free=false;tip=HERO;show();second.classList.add("wait");
-  const k0=k;tween(700,p=>{k=k0+(1-k0)*ease(p);opening()},()=>tween(250,()=>{},()=>solve(1600)));
+  const k0=k,puff=mess?.22:0;mess=false;tween(700,p=>{k=k0+(1-k0)*ease(p)+puff*Math.sin(Math.PI*p);opening()},()=>tween(250,()=>{},ready));
 });
 $("restart").addEventListener("click",()=>{
   if(away||crash)return;
@@ -863,7 +889,7 @@ $("restart").addEventListener("click",()=>{
     k=1;tip=0;opening();show();away=false;crash=1;bare(true);place();
     tween(1500,p=>{track.style.opacity=Math.min(1,p*6);tip=hit*p*(.55+.45*p);show()},()=>{
       crash=2;const fly=burst();
-      tween(700,p=>{tip=hit+(HERO-hit)*(1-(1-p)*(1-p));show();fly(p)},()=>{settle();tween(250,()=>{},()=>solve(1600))});
+      tween(700,p=>{tip=hit+(HERO-hit)*(1-(1-p)*(1-p));show();fly(p)},()=>{settle();tween(250,()=>{},ready)});
     });
   }));
 });
