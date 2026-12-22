@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asaf Horovitz, Agile Delivery and Quality Lead</title>
+<meta name="claude:search" content="German version of the personal portfolio website of Asaf Horovitz, Agile Delivery and Quality Lead. One hand-drawn blue line leads through a plain page that moves sideways, left to right, as you scroll down: it starts as a tangle and forms a light bulb, a book, a pita, people at a table and a rocket.">
+<meta name="description" content="Asaf Horovitz, Agile Delivery and Quality Lead. Das Leben ist chaotisch. Wir kriegen das hin.">
+<link rel="canonical" href="https://asafhorovitz.com/de/">
+<link rel="alternate" hreflang="en" href="https://asafhorovitz.com/">
+<link rel="alternate" hreflang="he" href="https://asafhorovitz.com/he/">
+<link rel="alternate" hreflang="de" href="https://asafhorovitz.com/de/">
+<link rel="alternate" hreflang="x-default" href="https://asafhorovitz.com/">
+<link rel="icon" href="../images/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../images/icon-96.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="../images/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://asafhorovitz.com/de/">
+<meta property="og:title" content="Asaf Horovitz, Agile Delivery and Quality Lead">
+<meta property="og:description" content="Das Leben ist chaotisch. Wir kriegen das hin. Ich leite Delivery, Implementierung und Einführung digitaler Produkte.">
+<meta property="og:image" content="https://asafhorovitz.com/images/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/heebo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* One idea: a tangled line gets worked out. White page, black type, one blue line. Heebo has a Hebrew design for the later version. */
+/* The font comes with the site, so opening the page sends nothing to a font service */
+@font-face{font-family:Heebo;font-weight:400 500;font-display:swap;src:url(../fonts/heebo-latin.woff2) format("woff2")}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#0c0f1f);--ink:light-dark(#111,#f3f4fb);--soft:light-dark(#555a68,#b2b7ca);
+  --line:light-dark(#1f3dff,#8497ff);--pale:light-dark(#e6eaff,#1b2247);
+  --out:cubic-bezier(.23,1,.32,1);--gut:clamp(1.25rem,5vw,5rem)
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.55 Heebo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul{margin:0;font-weight:inherit}
+ul{list-style:none;padding:0}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.5rem,min(10.5vw,17svh),9rem)}
+h2{font-size:clamp(2.2rem,5.4vw,4.75rem)}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--line);outline-offset:4px}
+.pad{padding-inline:var(--gut)}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--ink);color:var(--bg);padding:.75rem 1rem;z-index:5}
+.skip:focus{top:1rem}
+/* Scrolling down moves the page sideways. #road is as tall as the page is long, #stage stays put, #track slides.
+   --ground is the empty band under the line everything stands on. */
+:root{--ground:18svh;--gap:max(20rem,44vw);--fs:clamp(.95rem,2.25svh,1.125rem)}
+#stage{position:sticky;top:0;height:100svh;overflow:clip}
+#track{position:relative;isolation:isolate;display:flex;width:max-content;height:100%;will-change:transform}
+main{display:flex}
+#ink{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+#ink path{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}
+#ink g path{vector-effect:non-scaling-stroke}
+.slot{display:block;pointer-events:none}
+header{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:.5rem}
+/* The name leads back to the first screen. The negative margin keeps the header as tall as before while the link stays easy to tap */
+.home{display:inline-flex;align-items:center;min-height:44px;margin:-.5rem;padding-inline:.5rem;font-weight:500;text-decoration:none;outline-offset:-3px}
+nav{display:flex;margin-inline:-.6rem}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6rem;text-decoration:none}
+
+/* Opening */
+.hero{width:100vw;height:100%;display:flex;flex-direction:column;padding-top:4rem}
+.hero h1{flex:1;display:flex;flex-direction:column;justify-content:center}
+.hero h1 span{padding-inline:var(--gut)}
+.hero .slot{height:30svh;max-height:20rem}
+.hero .second{transition:opacity .7s var(--out),transform .7s var(--out)}
+.hero .second.wait{opacity:0;transform:translateY(18px)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem;padding-block:0 2rem}
+.foot p{max-width:38rem}
+.pill{min-height:48px;padding:.5rem 1.3rem;border:2px solid currentColor;border-radius:999px;background:none;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;transition:transform .16s var(--out)}
+.pill:active{transform:scale(.97)}
+/* The three main actions (See my work, Email me, Start again) wear the colour of the line */
+.pill.main,#restart{background:var(--line);color:var(--bg);border-color:var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem}
+
+@media(max-height:30rem){
+  h1{font-size:15svh}
+  .hero{padding-top:3.25rem}
+  .hero .slot{height:24svh}
+  .foot{flex-wrap:nowrap;align-items:center;padding-bottom:.75rem;font-size:.95rem}
+  .foot .acts{flex:none}
+}
+
+/* Chapters: the line gets messy in the gap, runs under the text, then becomes the drawing */
+main>*{height:100%;flex:none;font-size:var(--fs);padding-block:4rem calc(var(--ground) + 1.25rem);display:flex;flex-direction:column;justify-content:center}
+.story{flex-direction:row;align-items:center;justify-content:flex-start;padding-left:var(--gap)}
+#products{padding-left:calc(var(--gap)*1.35)}
+.text{box-sizing:border-box;width:min(100vw,38rem + var(--gut)*2)}
+.text h2{margin-block:.35em .5em;font-size:clamp(1.7rem,min(5vw,7.5svh),4.25rem)}
+.where{color:var(--soft)}
+.end{font-weight:500;margin-top:.8rem}
+.also{margin-top:.8rem}
+.story .slot{width:min(84vw,34rem,62svh);height:min(62svh,30rem)}
+/* Very narrow phones: the header takes two rows, so the chapter text is set a little smaller to stay clear of it */
+@media(max-width:22rem){.story .text{font-size:.875rem}.story .where{font-size:.8125rem}.story .text h2{font-size:1.55rem}}
+
+/* Gallery */
+.works{margin-left:14vw}
+.works h3{font-weight:500;font-size:1.5rem;margin-bottom:1rem}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.5rem;width:max-content;max-width:calc(100vw - var(--gut)*2);margin-bottom:1rem}
+.head h3{margin-bottom:0}
+.head p{color:var(--soft)}
+@media(max-height:30rem){.works h3{font-size:1.25rem}}
+@media(max-width:22rem){.works h3{font-size:1.25rem}}
+.tiles{display:flex;align-items:flex-end;gap:1.25rem}
+.tiles li{--tall:min(50svh,29rem);flex:none;width:min(var(--tall)*var(--ratio),100vw - var(--gut)*2,40rem);aspect-ratio:var(--ratio)}
+.tile{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:var(--pale);overflow:hidden;transition:transform .2s var(--out)}
+.tile:active{transform:scale(.98)}
+/* The first pieces are shown large; the rest wait behind a button */
+.front li{--tall:min(56svh,34rem,100svh - var(--ground) - 9rem)}
+.front .rest{width:auto;aspect-ratio:auto;align-self:center;display:grid;gap:.75rem;justify-items:start;padding-inline:clamp(.5rem,2vw,2rem)}
+@media(max-width:40rem){.front li{--tall:min(56svh,100svh - var(--ground) - 15rem)}}
+.tiles img{display:block;width:100%;height:100%;object-fit:cover}
+.visit{position:absolute;right:.75rem;bottom:.75rem;padding:.5rem 1.1rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500}
+dialog{width:min(56rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:0;background:var(--bg);color:var(--ink);overscroll-behavior:contain;transition:opacity .25s var(--out),transform .25s var(--out)}
+@starting-style{dialog[open]{opacity:0;transform:scale(.97)}}
+dialog::backdrop{background:rgb(8 10 24/.8)}
+.big{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:min(62dvh,36rem);padding:1rem;text-align:center;font-size:1.5rem;font-weight:500;background:var(--pale)}
+.big img{width:100%;height:100%;object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:1rem}
+.bar p{flex:1 1 10rem}
+.bar .pill{min-height:44px;padding:.4rem 1rem}
+
+/* More to a chapter, after its drawing. Community: a statement, the photos as a gallery like the one above, then how I do it;
+   the texts start level with the photos. Products (.two): two texts side by side. */
+.more-story{display:grid;grid-template-rows:auto auto;grid-template-columns:repeat(3,max-content);align-content:center;justify-content:start;column-gap:clamp(1.5rem,3.5vw,3.5rem);margin-left:12vw;padding-inline:var(--gut)}
+.more-story .works{display:contents}
+.more-story .works h3{grid-area:1/2}
+.more-story .tiles{grid-area:2/2;align-items:flex-start}
+#moments li{--tall:min(50svh,29rem,(100vw - var(--gut)*2)/1.5);width:calc(var(--tall)*var(--ratio))}
+.more-story .text{grid-row:2;width:min(100vw - var(--gut)*2,32rem)}
+.more-story .text:first-child{grid-column:1}
+.more-story .text:last-child{grid-column:3}
+.more-story.two{grid-template-columns:repeat(2,max-content)}
+.more-story.two .text:last-child{grid-column:2}
+.more-story .text h3{font-weight:500;font-size:clamp(1.5rem,min(3.2vw,5.5svh),2.6rem);line-height:1.1;letter-spacing:-.025em;margin-bottom:.6em;text-wrap:balance}
+@media(max-width:40rem),(max-height:30rem){.more-story .text{grid-row:1/3;align-self:center}}
+@media(max-height:30rem){.more-story .text{width:min(100vw - var(--gut)*2,36rem)}}
+
+/* The short sections */
+.plain{width:min(100vw,60rem);margin-left:14vw}
+.label{font-size:1em;letter-spacing:0;color:var(--soft);font-weight:400}
+.rules{margin-top:1.25rem;display:grid;gap:.8rem}
+.rules li{font-size:clamp(1.6rem,min(4.2vw,6svh),3.5rem);line-height:1.12;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
+.about{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(1.5rem,4vw,4rem);width:auto;margin-left:0}
+/* The pictures sit behind the line (it is on layer -1), so the loop is drawn over them, and they stand on the line itself */
+.about img{position:relative;z-index:-2;flex:none;display:block;height:min(52svh,30rem,(100vw - var(--gut)*2)*.912);width:auto;align-self:flex-end;margin-bottom:-1.25rem}
+.cols{flex:none;display:flex;align-items:flex-start;gap:clamp(1.5rem,4vw,4rem)}
+.cols>div{flex:none;width:min(100vw - var(--gut)*2,40rem)}
+.cols>div+div{width:min(100vw - var(--gut)*2,22rem);padding-top:calc(1.5em + 1.25rem)}
+.about .langs{color:var(--soft)}
+.sprout{flex:none;align-self:flex-end;width:clamp(4.5rem,9vw,6.5rem);height:clamp(4rem,12svh,6rem);pointer-events:none}
+@media(max-height:30rem){.cols{align-items:center}.cols>div+div{width:min(100vw - var(--gut)*2,34rem);padding-top:0}}
+.about p+p{margin-top:1rem}
+.about .lead{font-size:clamp(1.35rem,min(2.8vw,4.4svh),2.25rem);line-height:1.3;letter-spacing:-.015em;margin-top:1.25rem}
+.about .more{max-width:40rem}
+.contact{position:relative;box-sizing:content-box;width:100vw;margin-left:var(--gap);justify-content:flex-start;box-sizing:border-box;padding-bottom:var(--ground)}
+.contact .text{width:100%;flex:none}
+.contact .slot{flex:1;width:100%;margin-top:1.5rem}
+.mail{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center}
+/* The email is one button: a click copies the address, and a small note pops up at the pointer */
+#copy{gap:.6rem}
+#copy svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#copy .tick,#copy.done .sheets{display:none}
+#copy.done .tick{display:inline}
+#copied{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tip{position:fixed;left:0;top:0;z-index:6;pointer-events:none;padding:.25rem .7rem;border-radius:999px;background:var(--line);color:var(--bg);font-size:.9rem;font-weight:500;line-height:1.5;white-space:nowrap;opacity:0;transform:translate(-50%,-100%) scale(.94);transform-origin:50% 100%;transition:opacity .15s var(--out),transform .15s var(--out)}
+#tip.on{opacity:1;transform:translate(-50%,-100%)}
+.small{position:absolute;left:var(--gut);bottom:max(.25rem,calc(var(--ground)/2 - 1.6rem));min-height:44px;padding:0;border:0;background:none;color:var(--soft);font-size:.95rem;text-decoration:underline;text-underline-offset:.2em}
+#legal p+p{margin-top:.6rem}
+/* CV sheet: a short CV behind one button, so the page itself stays simple */
+#cv,#cookie,#legal{width:min(46rem,calc(100vw - 2rem));font-size:1rem;line-height:1.5}
+#cookie,#legal{width:min(36rem,calc(100vw - 2rem))}
+.sheet-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem clamp(1.25rem,4vw,2.5rem);background:var(--bg);border-bottom:1px solid var(--pale)}
+#cv h2,#cookie h2,#legal h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
+.sheet-top .pill{min-height:44px;padding:.4rem 1rem}
+.sheet-top .acts{flex:none;gap:.5rem}
+/* Who this is, for people who open the CV from a direct link. The portrait stands on the line, as on the page. */
+.me{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin:1.5rem clamp(1.25rem,4vw,2.5rem) 0}
+.me>div{padding-bottom:1.6rem}
+.me .name{font-size:clamp(1.6rem,6vw,2.25rem);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-bottom:.3rem}
+.me .reach{color:var(--soft);font-size:.95rem;margin-top:.6rem}
+.me img{flex:none;display:block;width:clamp(7.5rem,34vw,12.5rem);height:auto}
+/* the same line as in the PDF, tangle first. It keeps its size, a narrow screen just shows less of the calm part */
+.me svg{position:absolute;left:0;bottom:-16px;width:100%;height:32px;overflow:hidden}
+.me path{fill:none;stroke:var(--line);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:22rem){.me{gap:.5rem}.me img{width:5.25rem}.me .reach{font-size:.875rem}.sheet-top .pill{padding-inline:.75rem;font-size:.95rem}}
+.bar a{font-weight:500}
+.sheet{padding:0 clamp(1.25rem,4vw,2.5rem) 2.5rem}
+.sheet h3{font-size:1rem;font-weight:500;color:var(--line);margin:2rem 0 .9rem}
+.sheet>p+p{margin-top:.4rem}
+.rows{display:grid;gap:1.1rem}
+.rows>li{display:grid;grid-template-columns:10.75rem minmax(0,1fr);gap:.1rem 1.25rem}
+.rows .when{white-space:nowrap}
+.rows .when,.rows p,.did{color:var(--soft)}
+.rows strong{font-weight:500}
+.rows p{font-size:.95rem;margin-top:.15rem}
+.did{display:grid;gap:.3rem;font-size:.95rem;margin-top:.35rem}
+.did li{position:relative;padding-left:.95rem}
+.did li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.3rem;height:.3rem;border-radius:50%;background:var(--line)}
+@media(max-width:34rem){.rows>li{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:1.5rem;color:var(--soft)}
+.needs{columns:2 13rem;column-gap:2rem}
+.needs li{break-inside:avoid;position:relative;padding-left:.95rem;margin-bottom:.35rem}
+.needs li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.3rem;height:.3rem;border-radius:50%;background:var(--line)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:.7rem}
+.steps li{counter-increment:step;display:grid;grid-template-columns:1.5rem minmax(0,1fr)}
+.steps li::before{content:counter(step);color:var(--line);font-weight:500}
+/* After the contact screen the rocket takes off and flies on. Nothing here stands on the line any more:
+   the roles sit low, and the sky above them is kept free for the flight. */
+.open{position:relative;justify-content:flex-end;padding-left:max(18rem,36vw);padding-right:var(--gut)}
+.trip{display:flex;align-items:flex-start;gap:clamp(1.5rem,3.5vw,3.5rem)}
+.trip>div{flex:none;max-width:min(100vw - var(--gut)*2,21rem)}
+.trip h2{font-size:clamp(1.7rem,min(5vw,7.5svh),4.25rem)}
+.roles{display:flex;align-items:flex-start;gap:clamp(1.5rem,3.5vw,3.5rem)}
+.roles li{flex:none;width:min(100vw - var(--gut)*2,19rem)}
+.roles strong{display:block;font-weight:500;font-size:clamp(1.35rem,min(2.8vw,4.4svh),2.25rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:.45em;text-wrap:balance}
+.roles span{display:block;color:var(--soft)}
+.cta{flex:none;width:min(100vw - var(--gut)*2,21rem)}
+.cta strong{display:block;font-weight:500;font-size:clamp(1.35rem,min(2.8vw,4.4svh),2.25rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:.6em;text-wrap:balance}
+.cta .pill{padding-inline:1.1rem}
+.sign{position:absolute;left:auto;right:0;width:100vw;bottom:0;height:var(--ground);padding-top:.6rem;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:space-between;gap:0 1.5rem;color:var(--soft)}
+/* A thank-you for scrolling to the very end: a cookie. Well, the recipe. */
+.egg button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+.egg svg{width:26px;height:26px;fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--out)}
+.egg .chips{stroke-width:2.6}
+.egg button:active svg{transform:scale(.9)}
+.sign .pill{min-height:44px;padding:.4rem 1.1rem;color:var(--ink)}
+/* Placed beside the rocket by the script; without it the button stays in the row */
+#restart.near{position:absolute;margin:0;white-space:nowrap}
+@media(max-width:44rem){.egg{flex-basis:100%}}
+h1:focus-visible{outline:0}
+@media(max-width:26rem){.sign{font-size:.95rem}.foot .pill{padding-inline:.9rem}}
+@media(max-width:22rem){.sign{font-size:.875rem;padding-top:.4rem}.egg svg{width:22px;height:22px}.foot .pill,.cta .pill{font-size:.95rem;padding-inline:.85rem}.hero .slot{height:25svh}.contact .text{padding-top:1rem}.mail{gap:.5rem .75rem}.mail .pill{min-height:44px}}
+@media(hover:hover) and (pointer:fine){nav a:hover,.home:hover{text-decoration:underline}.egg button:hover svg{transform:rotate(24deg)}.tile:hover{transform:translateY(-4px)}.tile:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){*,dialog{transition-property:opacity!important}.tile:hover{transform:none}}
+/* Phones held upright: both headline lines sit together, the line gets the middle to itself, the buttons share the width */
+@media(max-width:40rem) and (min-height:30rem){
+  .hero{padding-top:5.5rem}
+  .hero h1{justify-content:flex-start;font-size:min(calc((100vw - var(--gut)*2)/6.85),4rem);line-height:1.04}
+  .hero .second{order:1}
+  .hero .slot{order:2;flex:1;height:auto;max-height:none;margin-block:1rem}
+  .hero .acts{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .hero .pill{justify-content:center;padding-inline:.5rem}
+}
+/* Language menu beside the name */
+.who{display:flex;align-items:center;gap:.9rem}
+.lang{position:relative}
+.lang summary{display:flex;align-items:center;gap:.35rem;min-height:44px;padding-inline:.35rem;cursor:pointer;list-style:none;color:var(--soft)}
+.lang summary::-webkit-details-marker{display:none}
+.lang svg{width:11px;height:8px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s var(--out)}
+.lang[open] svg{transform:rotate(180deg)}
+.lang[open] summary{color:var(--ink)}
+.lang ul{position:absolute;top:100%;inset-inline-start:-.75rem;min-width:9.5rem;padding:.35rem;background:var(--bg);border:2px solid var(--ink);border-radius:1.25rem}
+.lang li>*{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;padding-inline:.8rem;border-radius:.9rem;text-decoration:none}
+.lang li>a[dir=rtl]{justify-content:flex-end}
+.lang [aria-current]{font-weight:500}
+.lang li>span,.lang small{color:var(--soft)}
+.lang small{font-size:.8rem}
+@media(hover:hover) and (pointer:fine){.lang summary:hover{color:var(--ink)}.lang li>a:hover{background:var(--pale)}}
+@media(max-width:26rem){.who{gap:.5rem}header{font-size:1rem}nav{margin-inline:-.4rem}nav a{padding-inline:.4rem}}
+.lang .short{display:none}
+@media(max-width:26rem){.lang .full{display:none}.lang .short{display:inline}}
+@media(max-width:22rem){.contact .text{padding-top:2.25rem}}
+
+/* German: longer words, so the headlines are set a little smaller and may break at a hyphen */
+h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
+.text h2{font-size:clamp(1.6rem,min(4.5vw,6.6svh),3.8rem)}
+.more-story .text h3{font-size:clamp(1.35rem,min(2.9vw,5svh),2.35rem)}
+.rules li{font-size:clamp(1.5rem,min(3.9vw,5.6svh),3.2rem)}
+@media(max-height:30rem){h1{font-size:min(14svh,7.4vw)}}
+@media(max-height:30rem){.story .text h2{font-size:1.45rem}}
+@media(max-width:40rem) and (min-height:30rem){.hero h1{font-size:min(calc((100vw - var(--gut)*2)/9.2),4rem);line-height:1.08}}
+@media(max-width:26rem){nav a{padding-inline:.3rem}nav{margin-inline:-.3rem}.hero .pill{font-size:1rem;padding-inline:.4rem}}
+@media(max-width:24rem){header{font-size:.94rem}.who{gap:.3rem}nav a{padding-inline:.22rem}nav{margin-inline:-.22rem}}
+@media(max-width:22rem){.story .text h2{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#products">Direkt zur Arbeit</a>
+<div id="road"><div id="stage">
+  <header class="pad">
+    <div class="who"><a class="home" href="#top" aria-label="Asaf Horovitz, zurück zum Anfang">Asaf Horovitz</a>
+      <details class="lang" id="lang"><summary aria-label="Sprache: Deutsch"><span class="full">Deutsch</span><span class="short">DE</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.500 1.800C3 3.400 4.500 4.900 6 6.200C7.500 4.900 9 3.400 10.500 1.800"/></svg></summary>
+        <ul>
+          <li><a href="#top" lang="de" aria-current="true">Deutsch</a></li>
+          <li><a href="../" lang="en" hreflang="en">English</a></li>
+          <li><a href="../he/" lang="he" hreflang="he" dir="rtl">עברית</a></li>
+        </ul>
+      </details></div>
+    <nav aria-label="Bereiche"><a href="#products">Arbeit</a><a href="#about">Über mich</a><a href="#contact">Kontakt</a></nav>
+  </header>
+<div id="track">
+<svg id="ink" aria-hidden="true"></svg>
+<div class="hero" id="top">
+  <h1>
+    <span>Das Leben ist chaotisch.</span>
+    <span class="slot" data-to="line" aria-hidden="true"></span>
+    <span class="second" id="second">Wir kriegen das hin.</span>
+  </h1>
+  <div class="pad foot">
+    <p>Ich leite Delivery, Implementierung und Einführung digitaler Produkte. Sprechen wir darüber.</p>
+    <div class="acts"><a class="pill main" href="#products">Meine Arbeit</a><button type="button" class="pill" id="again">Noch mal Chaos</button></div>
+  </div>
+</div>
+
+<main>
+<section class="story" id="products">
+  <div class="text pad">
+    <p class="where">App Tester, dann Senior Test Manager bei grandcentrix, einem Vodafone-Unternehmen. 2019 bis 2025.</p>
+    <h2>Jedes Teil besteht seine Tests. Warum läuft es trotzdem nicht?</h2>
+    <p>Die schlimmsten Fehler sitzen zwischen den Teilen. In Projekten vom Proof of Concept bis zum Go-live habe ich User Acceptance Tests für Apps, Backend, Firmware und Hardware als ein System durchgeführt und Kunden vor jeder Go- oder No-Go-Entscheidung die offenen Risiken gezeigt.</p>
+    <p class="end">Mehr als zehn IoT-Produkte. Verantwortlich für QA und Release in zwei Scrum-Teams.</p>
+  </div>
+  <span class="slot" data-to="lamp" aria-hidden="true"></span>
+</section>
+<div class="more-story two">
+  <div class="text">
+    <h3>Niemand benutzt ein Produkt in Einzelteilen.</h3>
+    <p>Deshalb habe ich das User Acceptance Testing von Grund auf aufgebaut. Meine Testfälle beginnen bei dem, was Menschen wirklich tun: eine ganze Aufgabe von Anfang bis Ende, auf iOS, Android und im Web, mit der echten Hardware.</p>
+  </div>
+  <div class="text">
+    <h3>Gute Qualität beginnt lange vor dem ersten Testfall.</h3>
+    <p>Ein guter QA-Prozess findet Fehler, und vor allem verhindert er sie. Ich hinterfrage Anforderungen früh und lege mit dem Product Owner Akzeptanzkriterien fest, bis aus „das müsste gehen“ etwas wird, das wir prüfen können.</p>
+    <p class="end">Wenn das ganze Team das Produkt und seine Nutzer gleich versteht, entstehen die meisten Fehler gar nicht erst.</p>
+  </div>
+</div>
+
+<section class="story" id="training">
+  <div class="text pad">
+    <p class="where">Lead E&#8209;Learning Specialist bei HOT, 2014 bis 2016. Projektmanager bei John Bryce Training, 2013 bis 2014.</p>
+    <h2>Wie lernen 3.000 Menschen dasselbe?</h2>
+    <p>Bei HOT habe ich das E&#8209;Learning geleitet und die Lernplattform verantwortet. Davor habe ich E&#8209;Learning-Projekte für Kunden aus Banken, Gesundheitswesen, Verteidigung und Behörden geführt.</p>
+    <p class="end">Online- und Präsenzschulungen für mehr als 3.000 Mitarbeitende.</p>
+  </div>
+  <span class="slot" data-to="book" aria-hidden="true"></span>
+</section>
+
+<section class="story" id="pita-pocket">
+  <div class="text pad">
+    <p class="where">Co-Founder und Managing Partner von Pita Pocket, einem Gastronomiebetrieb in Köln. Seit 2025.</p>
+    <h2>Über 1.100 Gäste, bevor wir eine Tür hatten.</h2>
+    <p>Wir haben das Konzept bei Pop-up-Events bewiesen, bevor wir uns auf einen Standort festgelegt haben. Heute kümmere ich mich um Marke, Social Media, Events und das Team.</p>
+    <p class="end">Eröffnet im Juli 2026, mit einem zehnköpfigen Team.</p>
+  </div>
+  <span class="slot" data-to="pita" aria-hidden="true"></span>
+</section>
+<div class="more-story">
+  <div class="text">
+    <h3>Recherchiert, nicht geraten.</h3>
+    <p>Preise und Standort beruhen auf Recherche: Preise der Konkurrenz, Provisionen der Plattformen und gezählte Laufkundschaft bei mindestens fünf Mitbewerbern.</p>
+    <p class="also">Außerdem bringe ich große und kleine Content Creator mit unseren Produkten zusammen und erledige wiederkehrende Abläufe mit KI-Agenten und n8n.</p>
+  </div>
+  <div class="text">
+    <h3>Mutiges Essen braucht eine passende Stimme.</h3>
+    <p>Gutes Streetfood findet man immer. Wir wollten den Leuten ein Erlebnis geben, das hängen bleibt. Nicht zu verwechseln mit Kebabladen, Dönerbude oder Tiefkühlfalafel.</p>
+    <p class="also">Also musste die Stimme sein wie das Essen: mutig und laut, frech, aber einladend, und mit einem Augenzwinkern.</p>
+    <p class="end">Die scharfe Soße steckt nicht nur in der Pita. Sie steckt in der ganzen Sprache.</p>
+  </div>
+  <div class="text" id="voice">
+    <h3>Stark genug für ein T&#8209;Shirt.</h3>
+    <p>Ich habe diese Stimme entwickelt und betreue sie, mit Deutsch und Englisch in einem Satz. Sie spricht auf unseren Plakaten, auf der Website und in den sozialen Medien: <span lang="en">“Soft on the outside, stuffed on the inside.” “Wine not hummus?” “Stay saucy and proud.”</span></p>
+    <p class="also">Und manche Sprüche gehören auf ein T&#8209;Shirt: <span lang="en">“Stuff me Daddy.” “Hummussexual.”</span></p>
+    <p class="end">Komm, wie du bist. Wir machen gute Pitas.</p>
+  </div>
+</div>
+<div class="works pad">
+  <div class="head"><h3>Design für Pita Pocket</h3><p>Ich habe die Marke geführt und Kampagnen und Drucksachen gestaltet.</p></div>
+  <ul class="tiles front" id="tiles"></ul>
+</div>
+
+<section class="story" id="community">
+  <div class="text pad">
+    <p class="where">Gründer einer israelisch-jüdischen Graswurzel-Initiative. Köln, seit 2023.</p>
+    <h2>Wie findet man seine Leute in dunkleren Zeiten?</h2>
+    <p>Man deckt einen Tisch. Nach dem 7. Oktober 2023 wollte ich, dass jüdisches Leben in Köln sichtbar, sicher und lebendig bleibt. Also habe ich eine moderne Community aufgebaut und geführt: die Planung, die Kommunikation und die Abende.</p>
+    <p class="end">Heute verbindet sie mehr als 170 Menschen: Jüdinnen und Juden, Israelis und Freunde.</p>
+  </div>
+  <span class="slot" data-to="table" aria-hidden="true"></span>
+</section>
+<div class="more-story">
+  <div class="text">
+    <h3>Gute Absichten bringen niemanden zusammen.</h3>
+    <p>Jemand muss anfangen, also habe ich angefangen. Seitdem sind wir bei Dutzenden Veranstaltungen zusammengekommen: Schabbat-Essen zu Hause für 40 Leute, Picknicks der Community und ein Pessach-Fest für mehr als 50. Auch jenseits des Tisches sind wir aktiv und machen auf die Geiseln aufmerksam.</p>
+    <p class="end">Eine offene Community bringt uns zusammen. Und sie macht uns besser.</p>
+  </div>
+  <div class="works">
+    <h3>Momente aus der Community</h3>
+    <ul class="tiles" id="moments"></ul>
+  </div>
+  <div class="text">
+    <h3>Ein voller Raum beginnt mit einer Einladung.</h3>
+    <p>Menschen kommen, wenn sie sich zugehörig fühlen. Das braucht Sorgfalt: einen guten Grund, das Haus zu verlassen, ein passendes Format und jemanden an der Tür, der sich freut. So plane ich ein Treffen, und aus jedem lerne ich etwas für das nächste.</p>
+    <p class="end">Wenn die Zeiten dunkler werden, deckt man einen größeren Tisch.</p>
+  </div>
+</div>
+
+<section class="plain pad" id="how" aria-labelledby="how-h">
+  <h2 id="how-h" class="label">So bringe ich Ordnung rein</h2>
+  <ul class="rules">
+    <li>Klären, was „fertig“ heißt, bevor jemand baut.</li>
+    <li>Das Risiko zeigen, bevor entschieden wird.</li>
+    <li>Wiederkehrende Arbeit an die KI abgeben.</li>
+  </ul>
+</section>
+
+<section class="plain pad about" id="about" aria-labelledby="about-h">
+  <img class="cut" src="../images/asaf.webp" width="500" height="456" alt="Asaf Horovitz lächelt, mit Cap und runder Brille">
+  <div class="cols">
+    <div>
+      <h2 id="about-h" class="label">Über mich</h2>
+      <p class="lead">Ich habe gern Menschen um einen Tisch, und ich bin gern im Wald auf Pilzsuche.</p>
+      <p class="more">Ich denke wie ein Gastgeber. Man räumt nicht nur das Wohnzimmer auf. Man zündet im Bad eine Kerze an und sorgt dafür, dass die Snacks genau richtig sind.</p>
+    </div>
+    <div>
+      <p>Ich finde immer einen Grund, Leute zusammenzubringen: Spieleabende im Studium, gemeinsames Online-Kochen in der Pandemie und heute Schabbat-Essen und Food-Pop-ups.</p>
+      <p>Gamer bin ich auch. Ich habe Instructional Design studiert und bin dann ins Ausland gezogen, um zu lernen, wie Videospiele entstehen. Mich interessiert, wie Menschen sich in einem neuen System zurechtfinden, egal ob ich es teste oder ihnen zeige, wie es geht.</p>
+    </div>
+    <div>
+      <p>Den Rest der Zeit bin ich mit einem Pilzführer im Wald unterwegs oder probiere in der Küche etwas Neues aus.</p>
+      <p class="langs">Hebräisch und Englisch spreche ich als Muttersprachen, Deutsch auf B1-Niveau.</p>
+    </div>
+  </div>
+  <img class="cut stand" src="../images/asaf-mushroom-cut.webp" width="726" height="963" alt="Asaf mit Cap und Regenjacke, lächelt und hält einen großen Pilz hoch">
+  <span class="sprout" aria-hidden="true"></span>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="text pad">
+    <h2 id="contact-h">Chaos auf dem Tisch? Wir kriegen das hin.</h2>
+    <div class="mail">
+      <a class="pill main" href="mailto:ashorovitz@gmail.com?subject=Hallo%20Asaf">E&#8209;Mail schreiben</a>
+      <button type="button" class="pill" id="copy" aria-label="E-Mail-Adresse ashorovitz@gmail.com kopieren" title="E-Mail-Adresse kopieren">
+        <span>ashorovitz@gmail.com</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g class="sheets"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.500V4.500A1.5 1.5 0 0 1 4.500 3h9A1.5 1.5 0 0 1 15 4.500V5"/></g><path class="tick" d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+      </button>
+      <a class="pill" href="https://www.linkedin.com/in/asaf-horovitz-de/" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" class="pill" id="cv-open" aria-haspopup="dialog">Lebenslauf</button>
+      <span id="copied" role="status"></span>
+    </div>
+  </div>
+  <span class="slot" data-to="rocket" aria-hidden="true"></span>
+  <button type="button" class="small" id="legal-open" aria-haspopup="dialog">Datenschutz</button>
+</section>
+
+<section class="open" id="open" aria-labelledby="open-h">
+  <div class="trip">
+    <div><h2 id="open-h">Offen für diese Rollen</h2></div>
+    <ul class="roles">
+      <li><strong>Delivery und Projekt&shy;management</strong><span>Agile Delivery Manager, Technical Project Manager, Scrum Master</span></li>
+      <li><strong>QA-Leitung</strong><span>QA Manager, QA Lead, Test Manager</span></li>
+      <li><strong>Implementierung und Onboarding</strong><span>Implementation Manager, Solutions Delivery Manager, Onboarding Manager</span></li>
+      <li><strong>Customer Success</strong><span>Customer Success Manager, Adoption and Onboarding Lead</span></li>
+      <li><strong>Operations und Gastro-Tech</strong><span>Rollen im operativen Geschäft und Technologie für Restaurants und Gastgewerbe</span></li>
+    </ul>
+    <div class="cta">
+      <strong>Klingt nach Ihrem Team?</strong>
+      <div class="acts"><a class="pill main" href="mailto:ashorovitz@gmail.com?subject=Hallo%20Asaf">E&#8209;Mail schreiben</a><a class="pill" href="../asaf-horovitz-cv-de.pdf" download>Lebenslauf laden</a></div>
+    </div>
+  </div>
+  <div class="sign pad">
+    <p>Asaf Horovitz, 2026</p>
+    <button type="button" class="pill" id="restart">Von vorn</button>
+    <p class="egg">Bis zum Ende gescrollt? <button type="button" id="cookie-open" aria-haspopup="dialog">Hier ist ein Keks<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200c2.700-.3 5.400.9 7 3.100 1.700 2.300 2.200 5.500 1 8.200-1.100 2.700-3.600 4.700-6.500 5.200-3 .5-6.200-.6-8.100-2.900C3.600 14.600 3 11.500 4 8.800 5.100 5.800 8.200 3.500 12 3.200z"/><path class="chips" d="M9 9.300h.01M14.600 8.400h.01M11.700 13.100h.01M16 13.700h.01M8.500 15.300h.01"/></svg></button></p>
+  </div>
+</section>
+</main>
+</div></div></div>
+
+<dialog id="box" aria-labelledby="cap">
+  <div class="big" id="big"></div>
+  <div class="bar"><p id="cap"></p><button type="button" class="pill" id="prev">Zurück</button><button type="button" class="pill" id="next">Weiter</button><button type="button" class="pill" id="close">Schließen</button></div>
+</dialog>
+
+<dialog id="cv" aria-labelledby="cv-h">
+  <div class="sheet-top"><h2 id="cv-h">Lebenslauf</h2><div class="acts"><a class="pill" href="../asaf-horovitz-cv-de.pdf" download>PDF laden</a><button type="button" class="pill" id="cv-close">Schließen</button></div></div>
+  <div class="me">
+    <div><p class="name">Asaf Horovitz</p><p>Agile Delivery and Quality Lead</p><p class="reach"><a href="mailto:ashorovitz@gmail.com?subject=Hallo%20Asaf">ashorovitz@gmail.com</a><br><a href="https://www.linkedin.com/in/asaf-horovitz-de/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+    <img src="../images/asaf.webp" width="500" height="456" alt="Asaf Horovitz lächelt, mit Cap und runder Brille" loading="lazy">
+    <svg viewBox="0 0 673 32" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M0.4 16.3 L1.7 16.3 L3.0 16.3 L4.3 16.3 L5.6 16.3 L6.9 16.3 L8.2 16.3 L9.4 16.3 L10.7 16.2 L12.2 15.6 L13.9 15.2 L15.9 15.1 L18.0 15.4 L20.0 16.1 L22.0 17.0 L23.7 18.2 L25.1 19.4 L26.1 20.5 L26.7 21.4 L27.1 21.8 L27.2 21.8 L27.1 21.4 L27.1 20.6 L27.2 19.5 L27.6 18.3 L28.4 17.0 L29.5 15.9 L30.9 15.0 L32.4 14.2 L34.2 13.7 L36.0 13.3 L38.0 13.0 L40.1 12.8 L42.4 12.8 L44.7 12.9 L47.1 13.2 L49.6 13.7 L52.1 14.4 L54.6 15.2 L56.9 16.3 L58.9 17.5 L60.5 18.9 L61.7 20.3 L62.5 21.7 L62.7 23.0 L62.5 24.1 L62.0 24.9 L61.2 25.4 L60.4 25.4 L59.7 25.1 L59.3 24.3 L59.2 23.1 L59.7 21.6 L60.8 19.8 L62.4 18.0 L64.5 16.1 L67.0 14.4 L69.8 12.8 L72.7 11.6 L75.6 10.7 L78.4 10.2 L81.0 10.0 L83.3 10.2 L85.4 10.7 L87.1 11.4 L88.5 12.2 L89.7 13.1 L90.7 14.1 L91.6 15.1 L92.3 16.1 L92.9 17.0 L93.3 17.9 L93.6 18.7 L93.8 19.3 L93.9 19.7 L93.9 19.7 L93.9 19.4 L94.0 18.6 L94.3 17.4 L94.8 15.7 L95.7 13.7 L97.1 11.6 L99.0 9.6 L101.4 7.9 L104.2 6.7 L107.4 6.2 L110.8 6.4 L114.2 7.3 L117.5 8.9 L120.5 11.0 L123.1 13.3 L125.2 15.7 L126.7 18.0 L127.7 19.9 L128.1 21.2 L128.2 22.1 L128.0 22.3 L127.6 21.8 L127.3 20.8 L127.3 19.6 L127.6 18.5 L128.3 17.4 L129.3 16.5 L130.6 15.9 L132.1 15.4 L133.7 15.1 L135.4 14.9 L137.0 14.9 L138.7 15.0 L140.4 15.2 L142.0 15.4 L143.5 15.7 L144.8 16.0 L146.1 16.0 L147.4 16.0 L148.7 16.0 L150.0 16.0 L151.3 16.1 L152.6 16.1 L153.9 16.1 L155.2 16.1 L156.5 16.1 L157.8 16.1 L159.1 16.1 L160.3 16.1 L162.9 16.0 L170.6 16.0 L178.5 15.9 L186.4 16.0 L194.5 16.1 L202.6 16.3 L210.7 16.6 L218.5 16.9 L226.1 17.1 L233.6 17.2 L240.9 17.1 L248.3 16.8 L255.8 16.4 L263.4 15.9 L271.2 15.5 L279.1 15.2 L287.0 15.1 L294.8 15.1 L302.5 15.3 L310.1 15.5 L317.7 15.6 L325.5 15.7 L333.4 15.7 L341.5 15.6 L349.7 15.5 L357.9 15.4 L366.0 15.5 L373.8 15.6 L381.4 15.9 L388.9 16.3 L396.3 16.7 L403.8 17.0 L411.5 17.2 L419.3 17.3 L427.1 17.1 L434.9 16.9 L442.5 16.5 L450.1 16.1 L457.6 15.8 L465.1 15.6 L472.7 15.5 L480.5 15.6 L488.5 15.7 L496.7 15.8 L504.9 15.8 L513.0 15.7 L521.0 15.5 L528.8 15.3 L536.4 15.1 L544.0 15.0 L551.7 15.1 L559.4 15.3 L567.2 15.7 L575.1 16.1 L582.9 16.6 L590.6 16.9 L598.1 17.1 L605.5 17.1 L612.8 17.0 L620.3 16.8 L627.9 16.5 L635.7 16.2 L643.8 16.1 L651.9 16.0 L660.0 16.1 L668.0 16.1 L673.3 16.2"/></svg>
+  </div>
+  <div class="sheet">
+    <h3>Profil</h3>
+    <p>Mehr als sechs Jahre Verantwortung für Release-Qualität und Delivery komplexer IoT- und SaaS-Produkte und fast zwei Jahre Aufbau eines Unternehmens, von null bis zu einem zehnköpfigen Team.</p>
+    <p>Ich mache aus unübersichtlicher, teamübergreifender Arbeit planbare Releases und schaffe mit datenbasierten Reports klare Sicht für Stakeholder. ISTQB-zertifiziert. Mit KI-Agenten mache ich aus wiederkehrender Arbeit in Reporting, Marketing und Betrieb wiederholbare Abläufe.</p>
+    <h3>Berufserfahrung</h3>
+    <ul class="rows">
+      <li><span class="when">Jan. 2025 bis heute</span><div><strong>Co-Founder und Managing Partner</strong>, Pita Pocket
+        <ul class="did">
+          <li>Einen Gastronomiebetrieb mitgegründet und in weniger als zwei Jahren von null zur Eröffnung gebracht. Eröffnet im Juli 2026.</li>
+          <li>Das Konzept mit über 1.100 Gästen bei Pop-up-Events getestet. Businessplan und Finanzmodell für die Finanzierung erstellt.</li>
+          <li>Ein zehnköpfiges Team eingestellt und eingearbeitet, das ich heute leite.</li>
+          <li>Tagesgeschäft und Lieferanten, mit wöchentlichen Umsatz- und GuV-Auswertungen.</li>
+          <li>Marke, Website und Social Media von Grund auf aufgebaut. 1.400 Follower auf Instagram und bis zu 50.000 Aufrufe im Monat.</li>
+          <li>Marketingkanäle und Zusammenarbeit mit Content Creators. Preisgestaltung von der Karte im Laden bis zu Lieferando, Uber Eats und Wolt.</li>
+        </ul></div></li>
+      <li><span class="when">Juli 2020 bis März 2025</span><div><strong>Senior Test Manager</strong>, grandcentrix, ein Vodafone-Unternehmen
+        <ul class="did">
+          <li>Qualität und Delivery in zwei Scrum-Teams mit mehr als 15 Entwicklerinnen und Entwicklern geleitet.</li>
+          <li>QA-Prozesse für IoT- und SaaS-Produkte mit WLAN, Zigbee und DALI aufgebaut.</li>
+          <li>End-to-End-Tests auf iOS, Android und im Web, von Hardware und Firmware bis Backend und Frontend, damit auf jeder Plattform alles zusammenspielt.</li>
+          <li>Test- und Release-Strategien mit Stakeholdern festgelegt. User Acceptance Tests und Validierung der Anforderungen in Jira und TestRail, für planbare, hochwertige Releases.</li>
+          <li>QA-Meilensteine mit Produktmanagement, Entwicklung und Kunden auf die Lieferzeitpläne abgestimmt. Das Ergebnis: weniger Missverständnisse und zufriedenere Stakeholder.</li>
+          <li>Qualitäts-Dashboards und Reports in Jira aufgebaut, damit Stakeholder schneller und auf Basis von Fakten entscheiden.</li>
+        </ul></div></li>
+      <li><span class="when">Jan. 2019 bis Juli 2020</span><div><strong>App Tester</strong>, grandcentrix<p>End-to-End-Abnahmetests, Regressions-, Smoke-, explorative und Black-Box-Tests auf iOS, Android und im Web, zusammen mit der Hardware.</p></div></li>
+      <li><span class="when">Aug. 2014 bis Aug. 2016</span><div><strong>Lead E&#8209;Learning Technologies Specialist</strong>, HOT Telecommunication Systems
+        <ul class="did">
+          <li>E&#8209;Learning für die Unternehmensgruppe geleitet. Lernplattform und digitales Lernen durchgehend verantwortet, über mehrere Abteilungen hinweg.</li>
+          <li>Online- und Präsenzschulungen für mehr als 3.000 Mitarbeitende entwickelt und eingeführt, zusammen mit Geschäftsleitung, Fachexperten und Entwicklungsteams. Engagement, Produktwissen und Einheitlichkeit haben sich verbessert.</li>
+          <li>Neue Lerntechnologien und Formate eingeführt, die Schulungen zugänglicher, einheitlicher und leichter skalierbar gemacht haben.</li>
+        </ul></div></li>
+      <li><span class="when">Jan. 2013 bis Aug. 2014</span><div><strong>Projektmanager und Instructional Designer</strong>, John Bryce Training (Matrix)
+        <ul class="did">
+          <li>E&#8209;Learning-Projekte für Kunden aus Hightech, Banken, Verteidigung, Gesundheitswesen und Behörden.</li>
+          <li>Den gesamten Projektablauf geleitet, von Umfang und Budget bis zur Übergabe, mit mehreren parallelen Projekten und engen Fristen.</li>
+          <li>Maßgeschneiderte E&#8209;Learning-Inhalte und Lernmaterialien nach Qualitäts- und Barrierefreiheitsstandards erstellt.</li>
+        </ul></div></li>
+    </ul>
+    <h3>Frühere Erfahrung</h3>
+    <ul class="rows">
+      <li><span class="when">Mai 2012 bis Jan. 2013</span><div><strong>IT Help Desk</strong>, Ceragon Networks<p>Hardware- und Softwareprobleme für interne Nutzer gelöst, auf Englisch und Hebräisch. Arbeitsabläufe und technische Anleitungen geschrieben.</p></div></li>
+      <li><span class="when">Juni 2011 bis Mai 2012</span><div><strong>Technischer Support</strong>, 012 Golden Lines<p>Technischer Support für Internet- und VoIP-Dienste.</p></div></li>
+      <li><span class="when">Dez. 2008 bis Jan. 2010</span><div><strong>Trainer</strong>, Schulungs- und Zertifizierungszentrum der Pelephone Academy<p>Schulungen für neue Servicemitarbeitende konzipiert und geleitet, von technischem Service bis Kommunikation und Verhandlung. Einzel- und Gruppencoaching.</p></div></li>
+      <li><span class="when">Dez. 2006 bis Nov. 2008</span><div><strong>Schichtleiter</strong>, Pelephone<p>Schichtleitung für Technik-, Internet- und Content-Services. Servicemitarbeitende gecoacht, neue Kolleginnen und Kollegen eingearbeitet und den Service anhand von Leistungsdaten in Echtzeit verbessert.</p></div></li>
+    </ul>
+    <h3>Community und Engagement</h3>
+    <ul class="rows">
+      <li><span class="when">2023 bis heute</span><div><strong>Gründer einer israelisch-jüdischen Graswurzel-Initiative</strong><p>Den Bedarf an kultureller Verbindung erkannt und innerhalb eines Jahres eine Community von mehr als 170 Menschen aufgebaut. Erst wöchentliche, später monatliche Treffen, mit voller Verantwortung für Logistik und Kommunikation. Dutzende Veranstaltungen, von Schabbat-Essen für 40 bis zu einem Pessach-Fest für mehr als 50. Kontakte aufgebaut und mit Partnern und Institutionen abgestimmt.</p></div></li>
+    </ul>
+    <h3>Ausbildung und Zertifizierung</h3>
+    <ul class="rows">
+      <li><span class="when">Feb. 2020</span><div><strong>ISTQB Certified Tester, Foundation Level</strong><p>BCS, The Chartered Institute for IT</p></div></li>
+      <li><span class="when">2016 bis 2019</span><div><strong>Video Games Development and Research</strong><p>TH Köln</p></div></li>
+      <li><span class="when">2014 bis 2015</span><div><strong>Video Game Design</strong><p>Shenkar</p></div></li>
+      <li><span class="when">2010 bis 2013</span><div><strong>B.A. Instructional Design</strong><p>Holon Institute of Technology</p></div></li>
+    </ul>
+    <h3>Kenntnisse und Tools</h3>
+    <ul class="rows">
+      <li><span class="when">Delivery</span><div>Agile Delivery, Scrum und Kanban, Projekt- und Stakeholdermanagement, Change Management</div></li>
+      <li><span class="when">Qualität</span><div>Testmanagement, User Acceptance Testing, Regressions- und explorative Tests, Validierung von Anforderungen, QA für IoT und mehrere Plattformen, QA-Reporting</div></li>
+      <li><span class="when">Lernen</span><div>Instructional Design (ADDIE), E&#8209;Learning, Schulung und Coaching</div></li>
+      <li><span class="when">Tools</span><div>Jira, Confluence, TestRail, Notion, Miro, Figma, Google Data Studio, n8n, Apify</div></li>
+    </ul>
+    <h3>Sprachen</h3>
+    <p>Hebräisch und Englisch, Muttersprachen. Deutsch, B1.</p>
+    <h3>Referenzen</h3>
+    <p>Auf Anfrage.</p>
+  </div>
+</dialog>
+
+<span id="tip" aria-hidden="true"></span>
+
+<dialog id="legal" aria-labelledby="legal-h">
+  <div class="sheet-top"><h2 id="legal-h">Datenschutz</h2><div class="acts"><button type="button" class="pill" id="legal-close">Schließen</button></div></div>
+  <div class="sheet">
+    <h3>Datenschutz in Kürze</h3>
+    <p>Diese Website hat kein Tracking, keine Werbung und kein Kontaktformular, und sie setzt keine Cookies. Der einzige Keks hier ist aus Haferflocken.</p>
+    <p>Um in der passenden Sprache zu öffnen, liest die Seite die Zeitzone Ihres Geräts. Wenn Sie im Menü eine Sprache wählen, merkt sich Ihr Browser diese Wahl. Beides wird weder an mich noch an andere gesendet.</p>
+    <h3>Wer verantwortlich ist</h3>
+    <p>Asaf Horovitz, <a href="mailto:ashorovitz@gmail.com?subject=Hallo%20Asaf">ashorovitz@gmail.com</a>.</p>
+    <h3>Aufruf dieser Website</h3>
+    <p>Die Website liegt bei GitHub Pages, einem Dienst von GitHub B.V. (Niederlande) und GitHub, Inc. (USA). Beim Aufruf protokolliert GitHub Ihre IP-Adresse und speichert sie aus Sicherheitsgründen. Ich sehe diese Protokolle nicht. Ohne sie könnte die Website nicht sicher ausgeliefert werden, darin liegt mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Ihre Daten können in den USA verarbeitet werden. GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Mehr dazu in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+    <h3>Wenn Sie mir schreiben</h3>
+    <p>Wenn Sie mir eine E&#8209;Mail schicken, nutze ich Ihre Adresse und Ihre Nachricht, um zu antworten (Art. 6 Abs. 1 lit. f DSGVO oder Art. 6 Abs. 1 lit. b, wenn es um einen Vertrag geht). Mein Postfach liegt bei Gmail, einem Dienst von Google. Ich lösche Ihre Nachricht, sobald sie nicht mehr gebraucht wird, außer das Gesetz verpflichtet mich, sie aufzubewahren.</p>
+    <h3>Links</h3>
+    <p>LinkedIn und pitapocket.de sind normale Links. Erst wenn Sie klicken, werden Daten dorthin übertragen.</p>
+    <h3>Ihre Rechte</h3>
+    <p>Sie können Auskunft darüber verlangen, welche Daten ich über Sie habe, und sie berichtigen, löschen, einschränken oder übertragen lassen. <strong>Sie können auch der Nutzung Ihrer Daten widersprechen, die auf einem berechtigten Interesse beruht.</strong> Eine E&#8209;Mail genügt. Außerdem können Sie sich bei einer Datenschutzbehörde beschweren.</p>
+    <p class="note">Dezember 2026</p>
+  </div>
+</dialog>
+
+<dialog id="cookie" aria-labelledby="cookie-h">
+  <div class="sheet-top"><h2 id="cookie-h">Meine Haferkekse</h2><div class="acts"><button type="button" class="pill" id="cookie-close">Schließen</button></div></div>
+  <div class="sheet">
+    <p class="note">Na gut, das Rezept. Wer bis hierher scrollt, hat es verdient. Ergibt 20 Kekse.</p>
+    <h3>Zutaten</h3>
+    <ul class="needs">
+      <li>1 Cup Weizenmehl, locker eingefüllt und glatt gestrichen</li>
+      <li>½ TL Natron</li>
+      <li>½ TL Backpulver</li>
+      <li>½ TL Meersalz</li>
+      <li>½ TL Zimt</li>
+      <li>115 g ungesalzene Butter, geschmolzen</li>
+      <li>¾ Cup brauner Zucker, fest angedrückt</li>
+      <li>1 großes Ei</li>
+      <li>1 großes Eigelb</li>
+      <li>2 TL Vanille</li>
+      <li>1½ Cups kernige Haferflocken</li>
+      <li>¾ Cup Rosinen</li>
+      <li>½ Cup gehackte Walnüsse, wer mag</li>
+    </ul>
+    <h3>Zubereitung</h3>
+    <ol class="steps">
+      <li>Den Ofen auf 180 °C vorheizen und zwei Bleche mit Backpapier auslegen.</li>
+      <li>In einer großen Schüssel Mehl, Natron, Backpulver, Salz und Zimt mischen.</li>
+      <li>In einer zweiten Schüssel die geschmolzene Butter mit Zucker, Ei, Eigelb und Vanille verrühren. Kräftig rühren.</li>
+      <li>Die feuchte Mischung unter die trockene rühren. Haferflocken, Rosinen und nach Wunsch die Walnüsse unterheben. Den Teig 20 Minuten ruhen lassen. Zu feucht zum Portionieren? Ab in den Kühlschrank. Zu krümelig? 2 bis 3 EL Wasser zugeben.</li>
+      <li>20 Portionen von je etwa einem Esslöffel abnehmen und mit leicht feuchten Händen zu Kugeln rollen.</li>
+      <li>10 bis 11 Minuten backen, bis sie aufgegangen und goldgelb, in der Mitte aber noch etwas weich sind. 5 Minuten auf dem Blech lassen, dann auf einem Gitter abkühlen.</li>
+    </ol>
+  </div>
+</dialog>
+
+<script>
+{
+/* GALLERY: add a piece with its image path, pixel size, name and a short note. The first FRONT pieces are shown on the page,
+   the rest open from the "See all" button. A piece with href also gets a link to that page. */
+const FRONT=3;
+const gallery=[
+  {name:"CSD-Straßenfest",note:"“Stuff me Daddy”, der Post zu unserem Stand beim Kölner CSD, Juli 2026",src:"../images/pita-csd.webp",w:961,h:1200},
+  {name:"We’re open",note:"Plakat zur Eröffnung",src:"../images/pita-open.webp",w:850,h:1200},
+  {name:"pitapocket.de",note:"Die Website im Dezember 2026",src:"../images/pita-website.webp",w:1280,h:800,href:"https://www.pitapocket.de/"},
+  {name:"Wine not hummus?",note:"Plakat für die Weinabende am Donnerstag",src:"../images/pita-wine.webp",w:961,h:1200},
+  {name:"Coming soon",note:"Teaser-Plakat vor der Eröffnung",src:"../images/pita-coming-soon.webp",w:850,h:1200},
+  {name:"Eröffnungsparty",note:"Story zur Eröffnung am 11. Juli 2026",src:"../images/pita-opening-party.webp",w:676,h:1200},
+  {name:"Jachnun-Brunch",note:"Plakat für ein Brunch-Event",src:"../images/pita-jachnun.webp",w:849,h:1200},
+  {name:"Lieferflyer",note:"Vorderseite des A5-Flyers",src:"../images/pita-flyer.webp",w:845,h:1200},
+  {name:"Stempelkarte",note:"Vorderseite",src:"../images/pita-card.webp",w:1100,h:713},
+  {name:"Stempelkarte",note:"Rückseite, mit neun Stempeln und der zehnten Pita gratis",src:"../images/pita-card-back.webp",w:1100,h:713}
+];
+const moments=[
+  {name:"Im Park",note:"Eine große Gruppe von Erwachsenen und Kindern. Die Gesichter sind unkenntlich gemacht",src:"../images/community-group.webp",w:820,h:547,alt:"Eine große Gruppe von Erwachsenen und Kindern posiert auf einer Wiese im Park. Die Gesichter sind unkenntlich gemacht."},
+  {name:"Challa",note:"Zwei frische Brote, mit Wein und Tulpen auf dem Tisch",src:"../images/community-challah.jpg",w:764,h:540,alt:"Zwei Challa-Brote auf einem Holzbrett, dahinter Wein, Tulpen und ein Kuchen"},
+  {name:"Pessach",note:"Eine lange Tafel mit Matze, Wein und der Haggada",src:"../images/community-table.jpg",w:470,h:492,alt:"Eine lange, für Pessach gedeckte Tafel mit Matze, Wein und einer offenen Haggada"}
+];
+/* DRAWINGS: each is drawn without lifting the pen, in a 160 x 120 box, entering and leaving on the ground (y = 112). */
+const shapes={
+  lamp:"M0 112 H70 C73 104 72 97 70 92 C66 78 44 73 44 48 C44 26 61 13 81 14 C103 14 118 30 116 50 C114 74 94 78 91 92 C84 95 76 94 70 92 C76 80 72 66 68 56 C66 47 77 47 76 57 C75 65 83 65 83 56 C83 47 94 47 91 57 C87 68 86 80 91 92 C92 100 72 96 71 101 C78 106 90 100 91 104 C92 108 92 112 98 112 H160",
+  pita:"M0 112 H80 C40 112 20 84 22 54 C60 57 100 52 138 54 C146 38 126 28 115 40 C114 20 90 18 83 36 C78 18 52 20 49 41 C40 28 16 36 22 54 C46 51 66 53 82 54 C85 60 84 70 84 78 C84 88 97 88 97 78 C97 70 96 60 100 55 C103 58 102 62 103 65 C105 71 113 70 113 64 C113 60 113 56 117 54 C124 54 131 54 138 54 C138 84 120 112 80 112 H160",
+  eggplant:"M0 112 H46 C88 112 112 102 130 84 C137 79 139 73 136 68 L154 55 C157 50 151 45 147 49 L129 61 C123 56 117 56 112 59 L93 74 L114 76 L105 96 L130 84 L105 96 L114 76 L93 74 L112 59 C96 62 80 47 52 46 C22 45 6 60 6 80 C6 100 24 112 46 112 H160",
+  book:"M0 112 H80 V34 C62 20 40 18 20 24 V96 C40 90 62 94 80 108 C98 94 120 90 140 96 V58 C130 50 126 64 118 56 C110 49 106 63 96 57 C106 64 110 51 118 58 C126 65 130 52 140 57 V24 C120 18 98 20 80 34 V112 H160",
+  table:"M0 112 H32 C36 98 33 80 34 66 H12 H36 C36 56 42 49 50 48 C36 46 36 26 50 26 C65 26 65 47 51 48 C59 49 64 56 64 66 H80 V56 C71 54 71 46 72 38 H88 C89 46 89 54 80 56 V66 H96 C96 56 101 49 109 48 C95 46 95 26 109 26 C124 26 124 47 110 48 C118 49 124 56 124 66 H148 H126 C127 80 124 98 128 112 H160",
+  rocket:"M0 112 H40 C52 112 56 100 48 96 C40 94 36 104 46 108 C58 113 74 110 72 100 C70 90 58 94 62 102 C68 114 85 82 92.5 64.1 C90.9 54.2 91.5 51.1 93.8 48.9 L92.0 48.0 C87.5 47.9 81.2 49.1 76.7 53.4 C79.6 43.7 87.8 36.7 95.9 34.2 C97.9 28.5 100.2 24.1 102.5 19.6 L108.7 22.9 C112.0 16.7 121.7 21.9 118.4 28.1 C115.2 34.3 105.4 29.1 108.7 22.9 L102.5 19.6 C109.1 9.5 117.3 2.6 127.2 -1.2 C129.6 11.4 127.4 28.3 115.3 44.6 C117.8 52.7 116.7 63.4 110.2 71.3 C111.3 65.0 108.7 59.2 106.1 55.5 L92.0 48.0 L104.4 54.6 C102.9 59.5 97.9 62.5 92.0 65.0",
+  mushroom:"M0 112 H64 C56 100 62 80 70 66 C60 69 48 68 40 62 C30 54 34 38 46 30 C62 16 98 16 114 30 C126 38 130 54 120 62 C112 68 100 69 90 66 C98 80 104 100 96 112 H160"
+};
+const $=id=>document.getElementById(id),still=matchMedia("(prefers-reduced-motion:reduce)").matches,ink=$("ink");
+const STEP=3,CHUNK=12,HERO=420;               /* px between points, points per pen segment, points in the opening line */
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* Hand: a slow drift off the true line, different on every pass, and an uneven pen */
+const hand=(p,i)=>{const s=i*STEP;return[p[0]+1.7*Math.sin(s/43)+1.1*Math.sin(s/19+2),p[1]+1.7*Math.sin(s/51+1)+1.1*Math.sin(s/23+4)]};
+const pressure=i=>1+.2*Math.sin(i/31)+.12*Math.sin(i/11+1);
+
+const trace=d=>{
+  const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);
+  const L=p.getTotalLength(),n=600,a=[];
+  for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);a.push([q.x,q.y])}
+  return a;
+};
+/* The pita leans a little, turned around the point where it touches the ground */
+const lean=a=>a.map(([x,y])=>y>111.9&&Math.abs(x-80)>.5?[x,y]:[80+(x-80)*.98+(y-112)*.2,112-(x-80)*.2+(y-112)*.98]);
+const raw=Object.fromEntries(Object.entries(shapes).map(([k,d])=>[k,k==="pita"?lean(trace(d)):trace(d)]));
+/* The rocket: where its body begins (the tail, at 92.5 64.1), and which way it points */
+const TAIL=raw.rocket.slice(0,-30).reduce((b,p,i,r)=>Math.hypot(p[0]-92.5,p[1]-64.1)<Math.hypot(r[b][0]-92.5,r[b][1]-64.1)?i:b,0),AIM=Math.atan2(65.3,34.7);
+const smooth=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+
+/* Even spacing along the line, then soften every corner the way a moving hand does */
+const even=a=>{
+  const out=[a[0]];let left=STEP;
+  for(let i=1;i<a.length;i++){
+    let[x,y,t]=a[i-1];const[x2,y2,t2]=a[i];let d=Math.hypot(x2-x,y2-y),tt=t;
+    while(d>=left&&d>0){const f=left/d;x+=(x2-x)*f;y+=(y2-y)*f;tt+=(t2-tt)*f;out.push([x,y,tt,a[i][3]]);d-=left;left=STEP}
+    left-=d;
+  }
+  return out;
+};
+const soften=a=>a.map((p,i)=>{
+  let x=0,y=0,n=0;for(let j=Math.max(0,i-2);j<=Math.min(a.length-1,i+2);j++){x+=a[j][0];y+=a[j][1];n++}
+  return[x/n,y/n,p[2],p[3]];
+});
+
+let W=0,H=0,pts=[],when=[],chunks=[],size=8,k=1,tip=0,shown=-1,tangle=[],calm=[];
+let ship=null,lift=-1,skip=0,turn=[],zoom=[];      /* the rocket's body, the point where it lets go, and its turn and size along the flight */
+let rest=0,crash=0,away=false,cz=1,tilt=0,hit=0;   /* where the flight ends, and "Start again": the rocket leaving (away), tumbling (1) and falling apart (2) */
+
+const road=$("road"),stage=$("stage"),track=$("track");
+let X=0,far=0;
+/* Lay the one line from left to right. The third number of a point is how far the page has moved when the pen reaches it. */
+const lay=()=>{
+  W=stage.clientWidth;const hi=stage.clientHeight,long=track.offsetWidth,o=track.getBoundingClientRect();
+  far=long-W;road.style.height=`calc(${far}px + 100lvh)`;
+  const box=el=>{const r=el.getBoundingClientRect();return{left:r.left-o.left,right:r.right-o.left,top:r.top-o.top,width:r.width,height:r.height}};
+  const slots=[...document.querySelectorAll(".slot")],h=box(slots[0]),hb=h.top+h.height/2,base=hi-parseFloat(getComputedStyle($("contact")).paddingBottom);
+  size=W<640?5.5:8;
+  /* a point also says what it belongs to: 0 the line, 1 the rocket's body, 2 its flight */
+  const a=[],pen=.84;let part=0,rs=1,rt=0;const to=(x,y,t)=>a.push([x,y,t??x-W*pen,part]);
+
+  /* opening */
+  const R=h.height*.44,turns=W<640?5:7;
+  calm=[];tangle=[];
+  for(let i=0;i<=HERO;i++){
+    const u=i/HERO,x=-20+(W*.97+20)*u,q=Math.max(0,Math.min(1,(u-.16)/.68)),e=Math.min(1,Math.sin(Math.PI*q)*2.2);
+    const g=q*turns*Math.PI*2-Math.PI/2,r=R*(.72+.28*Math.sin(q*17+1));
+    calm.push([x,hb]);tangle.push([x+Math.cos(g)*r*e,hb+Math.sin(g+Math.sin(q*9)*.5)*r*e]);
+  }
+  to(W*.97,hb);
+
+  /* About: the line circles each picture. It runs under it, climbs the far side, comes back over the top and
+     drops down the near side. Like any circle drawn by hand it overshoots: the closing stroke swings just under
+     the ground line and eases back onto it. A picture with class "stand" is cut off by the line instead: straight along
+     the ground and up its left edge, with an arch over the top. Then the line grows a small mushroom. */
+  let last=-1e9;
+  const lasso=(el,round)=>{
+    const b=box(el),stand=el.classList.contains("stand"),m=Math.max(12,Math.min(18,W*.014)),L=stand?b.left+1:b.left-m,R=b.right+m,T=b.top-m,tall=base-T,dip=stand?0:m*.8;
+    const r=Math.max(10,Math.min(round*tall,round<.3?m*2.2:1e9,(R-L)/2-2,tall/2-2)),low=stand?m*.6:r,c=[];
+    const arc=(cx,cy,a0,r)=>{for(let i=0;i<=12;i++){const g=a0-Math.PI/2*i/12;c.push([cx+r*Math.cos(g),cy+r*Math.sin(g),0])}};
+    arc(R-low,base-low,Math.PI/2,low);arc(R-r,T+r,0,r);arc(L+r,T+r,-Math.PI/2,r);arc(L+low,base+dip-low,-Math.PI,low);
+    for(let i=1;i<=20;i++){const u=i/20;c.push([L+low+(R+m-L-low)*u,base+dip*(1-u*u*(3-2*u)),0])}
+    const loop=even(c),n=loop.length,mx=(L+R)/2,my=(T+base)/2,all=n*STEP;
+    /* the pen hurries ahead: it starts once the picture is in view and is done before the picture reaches the left edge */
+    const D=Math.min(W*.2,220),t0=Math.max(L-W*pen+20,last,Math.min(R+8-W,L-8-D));
+    to(L,base);to(R-low,base,t0);
+    loop.forEach((p,i)=>{
+      const f=i/(n-1),q=loop[Math.min(n-1,i+1)],o=loop[Math.max(0,i-1)];
+      let nx=q[1]-o[1],ny=o[0]-q[0];const d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;
+      if(nx*(p[0]-mx)+ny*(p[1]-my)<0){nx=-nx;ny=-ny}
+      const off=Math.min(1,f*7,(1-f)*7)*(stand?Math.max(0,Math.min(1,(base-p[1])/60,(p[0]-L)/40)):1)*m*(.3*Math.sin(f*8+1)+.22*Math.sin(f*19+3));
+      to(p[0]+nx*off,p[1]+ny*off,t0+D*i*STEP/all);
+    });
+    to(R+m,base,last=t0+D);
+  };
+  const sprout=(b,name)=>{
+    const art=raw[name],up=art.filter(p=>p[1]<111),xs=up.map(p=>p[0]),lo=Math.min(...xs),hx=Math.max(...xs),top=Math.min(...up.map(p=>p[1]));
+    const s=Math.min(b.height/(112-top),b.width/(hx-lo)),x0=b.left+b.width/2-(lo+hx)/2*s;
+    let i0=Math.max(0,art.findIndex(p=>p[1]<111.5)-1),i1=art.length-1;while(art[i1][1]>=111.5)i1--;
+    const l=x0+lo*s,t0=Math.max(l-W*pen,last),t1=t0+Math.max(W*.08,30);
+    to(l,base);
+    for(let i=i0;i<=i1;i++)to(x0+art[i][0]*s,base-(112-art[i][1])*s,t0+(t1-t0)*(i-i0)/(i1-i0));
+    to(x0+art[i1+1][0]*s,base,last=t1);
+  };
+
+  /* chapters */
+  slots.slice(1).forEach((slot,n)=>{
+    const sec=slot.closest("section"),b=box(slot),end=box(sec.querySelector(".text")).left,gap=sec.id==="contact"?parseFloat(getComputedStyle(sec).marginLeft):parseFloat(getComputedStyle(sec).paddingLeft);
+    let from=end-gap;
+    if(sec.id==="contact"){
+      document.querySelectorAll(".about img").forEach(el=>lasso(el,el.classList.contains("cut")?.46:.12));
+      const grow=document.querySelector(".sprout");if(grow)sprout(box(grow),"mushroom");
+    }
+    /* a small eggplant in the room between the brand voice text and the ground, if there is any */
+    if(sec.id==="community"){
+      const say=$("voice"),t=box(say),e=box(say.lastElementChild),room=base-e.top-e.height-size*1.5-12;
+      if(room>=36)sprout({left:t.left+t.width*.1,width:Math.min(t.width*.6,190),height:Math.min(room,92)},"eggplant");
+    }
+    if(!n){const x0=W*.97,x1=from+gap*.3;for(let i=1;i<=40;i++){const u=i/40;to(x0+(x1-x0)*u,hb+(base-hb)*(u*u*(3-2*u)))}from=x1}
+    /* messy */
+    const len=end-from,r0=Math.min((hi*.82-70)*.36,len*.3),loops=4+n%2,cx=from+len*.12,cw=len*.8;
+    to(cx,base);
+    for(let i=0;i<=260;i++){
+      const u=i/260,e=Math.min(1,Math.sin(Math.PI*u)*1.9),g=u*loops*Math.PI*2+Math.PI/2,r=r0*(.72+.28*Math.sin(u*15+n*2));
+      const x=cx+cw*(u+(.5-u)*.35*e)+Math.cos(g)*r*e;
+      to(x,base-r0*1.15*e+Math.sin(g+Math.sin(u*8+n)*.5)*r*e,cx+cw*u-W*pen);
+    }
+    /* and into the drawing */
+    const art=raw[slot.dataset.to],up=art.filter(p=>p[1]<111),xs=up.map(p=>p[0]),lo=Math.min(...xs),hx=Math.max(...xs),top=Math.min(...up.map(p=>p[1]));
+    const pad=sec.id==="contact"?parseFloat(getComputedStyle(sec.querySelector(".text")).paddingLeft):0;
+    const s=Math.min((b.height-size*2)/(112-top),(b.width-pad*2)/(hx-lo)),x0=b.left+b.width/2-(lo+hx)/2*s;
+    let i0=art.findIndex(p=>p[1]<111.5)-1,i1=art.length-1;while(art[i1][1]>=111.5)i1--;i0=Math.max(0,i0);
+    const l=x0+lo*s,rr=x0+hx*s;to(Math.min(l,x0+art[i0][0]*s),base);
+    const t0=l-W*pen,t1=Math.max(t0+W*.15,rr-W*.92);
+    const fly=slot.dataset.to==="rocket";
+    for(let i=i0;i<=i1;i++){if(fly&&i>=TAIL)part=1;to(x0+art[i][0]*s,base-(112-art[i][1])*s,t0+(t1-t0)*(i-i0)/(i1-i0))}
+    if(fly){rs=s;rt=t1}else to(x0+art[i1+1][0]*s,base,t1);
+  });
+
+  /* Lift-off. The line does not stop at the rocket, it becomes its trail. The contact text is right above the rocket's
+     nose, so it cannot climb yet: it flies away from us along its own axis, getting smaller, then leans over and leaves
+     the contact screen under the text. Then it climbs, flies on above the roles and stops with its nose up. */
+  const sky=$("open");let fade=[0,1,1],out=null;
+  if(sky&&part){
+    part=2;
+    const[px,py]=a[a.length-1],o2=box(sky),tr=box(sky.querySelector(".trip")),mg=size*1.5;
+    const top=stage.querySelector("header").offsetHeight+mg,bot=tr.top-mg*1.5,band=Math.max(40,bot-top),mid=(top+bot)/2;
+    /* In the air the rocket is smaller, about a third of the sky long, but never too small to read */
+    const L0=74*rs,z=Math.max(.5,Math.min(1,Math.max(70,Math.min(140,band*.3))/L0)),L=L0*z,th=38*rs*z;
+    /* Away: straight on, rising less than the rocket shrinks, so the nose stays under the text.
+       Then lean over in a turn as wide as the room that this has won, and stay low until the contact text is behind */
+    const R0=.6*65*rs*(1-z),xa=px+R0/Math.tan(AIM),ya=py-R0;
+    const R=rs*(14*z+31*(1-z)),Lc=R/Math.tan(AIM),low=ya-R,high=Math.max(0,Math.min(band*.18,(band-th)/2-L*.4));
+    const xs=Math.max(xa+5*Lc,o2.left-30*rs*z),xc=Math.max(tr.left,xs+1.2*(low-mid+high));
+    /* The end: pull up, as steep as the room allows */
+    const rho=1.1*L;let phi=.96;const lifted=g=>rho*(1-Math.cos(g))+L*Math.sin(g);
+    while(phi>.26&&lifted(phi)>band-th-mg)phi-=.087;
+    const xEnd=Math.min(long-W*(W<640?.46:.4),long-parseFloat(getComputedStyle(sky).paddingRight)-L*Math.cos(phi)-th/2-8),xe0=Math.max(xc+L,xEnd-rho*Math.sin(phi));
+    /* In between: cruise in waves from crest to trough; an odd number of them, so the flight ends low before the
+       pull-up. The waves are shallow: a rocket should not point down by much */
+    let n=Math.max(1,Math.round((xe0-xc)/Math.max(W*.5,L*4,300)));if(!(n%2))n++;
+    const wave=Math.min(high,.07*(xe0-xc)/n),crest=mid-wave,yE=Math.max(top+th/2+lifted(phi),Math.min(bot-th/2,mid+wave));
+    const keys=[];for(let i=0;i<=n;i++)keys.push([xc+(xe0-xc)*i/n,i%2?mid+wave:crest]);
+    keys[n][1]=yE;
+    /* Where on the screen the rocket is while it flies: about the middle. Lying flat it is long, so on a narrow
+       screen it waits on the ground until there is room ahead for its nose. */
+    const pc=W<640?.42:.5,p0=Math.max(pc*.5,Math.min((px-rt)/W-.04,(W-Math.max(L,L0*.6)-mg*2)/W)),T0=xc-W*pc;
+    const tx=x=>x-W*(p0+(pc-p0)*(x-px)/(xc-px));
+    const run=(x0,y0,x1,y1,ta,tb)=>{const m=Math.max(2,Math.ceil((x1-x0)/6));for(let i=1;i<=m;i++){const u=i/m;to(x0+(x1-x0)*u,y0+(y1-y0)*smooth(u),ta+(tb-ta)*u)}};
+    for(let x=px+1.5;x<xa;x+=1.5)to(x,py-(x-px)*Math.tan(AIM),tx(x));
+    for(let x=xa;x<xs;x+=x-xa>5*Lc?6:1.5)to(x,ya-R*(1-Math.exp(-(x-xa)/Lc)),tx(x));
+    run(xs,low,xc,crest,tx(xs),T0);
+    let T=T0;const last=far-12;
+    for(let i=1;i<=n;i++){
+      const[x0,y0]=keys[i-1],[x1,y1]=keys[i];
+      const Tb=Math.max(i===n?last-rho*phi*.9:x1-W*pc,T+(x1-x0)*.4);
+      run(x0,y0,x1,y1,T,Tb);T=Tb;
+    }
+    for(let j=1;j<=24;j++){const g=phi*j/24;to(xe0+rho*Math.sin(g),yE-rho*(1-Math.cos(g)),T+Math.max(1,last-T)*j/24)}
+    fade=[px,xa,z];out=[phi,rho,L];
+  }
+
+  const trail=soften(even(a));let m=-1e9;
+  trail.forEach(p=>{m=Math.max(m,p[2]);p[2]=m});
+  /* the last drawing must be finished when the page ends */
+  const s0=far-W*.6;if(m>far-8)trail.forEach(p=>{if(p[2]>s0)p[2]=s0+(p[2]-s0)*(far-8-s0)/(m-s0)});
+  /* The rocket's body is its own group of pen segments, so it can fly. For that the body has to begin and end
+     exactly where a segment does: a few points are repeated in place until it fits. */
+  let b0=trail.findIndex(p=>p[3]===1),b1=trail.findIndex(p=>p[3]===2);lift=-1;
+  if(b0>0&&b1>b0){
+    trail[b1-1][0]=trail[b0][0];trail[b1-1][1]=trail[b0][1];
+    const fill=(at,p)=>{const n=(CHUNK-(HERO+1+at)%CHUNK)%CHUNK;trail.splice(at,0,...Array.from({length:n},()=>[...p]));return n};
+    const n0=fill(b0,[...trail[b0-1].slice(0,3),0]);b0+=n0;b1+=n0;
+    b1+=fill(b1-1,trail[b1-1]);
+    lift=HERO+b1;skip=lift-HERO-1-b0;
+  }
+  const done=tip>HERO?Math.min(1,(tip-HERO)/(rest-HERO||1)):0;
+  rest=HERO+trail.length;cz=fade[2];
+  /* A way out for the rocket, up and off the last page. No scrolling reaches it, only "Start again" does.
+     Back at the opening it is a little smaller on a narrow screen, and it falls apart at the last point of the
+     mess where all of it is still in view. */
+  if(out&&lift>0){
+    let[x,y]=trail[trail.length-1],g=out[0];const up=Math.max(g,1.15),len=Math.min(out[2],Math.max(64,W*.22));
+    for(let i=0;i<900&&y>-out[2]*1.6&&x<long+out[2]*1.6;i++){g=Math.min(up,g+STEP/out[1]);x+=STEP*Math.cos(g);y-=STEP*Math.sin(g);trail.push([x,y,1e9,2])}
+    cz*=len/out[2];
+    for(hit=HERO*.87|0;hit>HERO*.4;hit--){
+      const p=tangle[hit],a=tangle[hit-2],b=tangle[hit+2],nose=p[0]+(b[0]-a[0])/(Math.hypot(b[0]-a[0],b[1]-a[1])||1)*len*1.15;
+      if(Math.max(p[0],nose)<W-40&&Math.min(p[0],nose)>40)break;
+    }
+  }
+  pts=[...calm,...trail];when=pts.map((p,i)=>i<=HERO?-1e9:p[2]);
+  if(tip>HERO)tip=HERO+done*(rest-HERO);
+  ink.replaceChildren();chunks=[];ship=null;
+  for(let i=0;i<pts.length-1;i+=CHUNK){
+    const el=document.createElementNS("http://www.w3.org/2000/svg","path");
+    el.style.strokeWidth=(size*pressure(lift>0&&i>=lift?i-skip:i)).toFixed(2);el.style.display="none";chunks.push(el);
+    if(lift>0&&i>=HERO+1+b0&&i<lift){if(!ship){ship=document.createElementNS("http://www.w3.org/2000/svg","g");ink.append(ship)}ship.append(el)}
+    else ink.append(el);
+  }
+  /* How far the rocket has turned from the way it was drawn, and how small it has become, at every point of the flight */
+  turn=[];zoom=[];
+  if(ship)for(let i=lift,was=-AIM;i<pts.length;i++){
+    const p=pts[Math.max(lift,i-3)],q=pts[Math.min(pts.length-1,i+3)];let g=Math.atan2(q[1]-p[1],q[0]-p[0]);
+    while(g-was>Math.PI)g-=Math.PI*2;while(g-was<-Math.PI)g+=Math.PI*2;
+    was=g;turn.push((g+AIM)*180/Math.PI*Math.min(1,(i-lift)/6));
+    zoom.push(1+(fade[2]-1)*Math.max(0,Math.min(1,(pts[i][0]-fade[0])/(fade[1]-fade[0]||1))));
+  }
+  /* "Start again" waits beside the rocket where it comes to rest: to its right where there is room, or else right
+     under it. The rocket's box there is worked out from its pen points, turned and scaled as place() does it.
+     This has to happen before slide() moves the track, or the boxes measured here would no longer match. */
+  const again=$("restart"),row=sky&&sky.querySelector(".sign");
+  if(again&&row){
+    let near=false;
+    if(ship&&out){
+      const j=Math.min(turn.length-1,rest-lift),g=turn[j]*Math.PI/180,c=Math.cos(g)*zoom[j],s=Math.sin(g)*zoom[j],at=hand(pts[rest],rest-skip),o0=hand(pts[lift],lift);
+      let l=1e9,t=1e9,r=-1e9,b=-1e9;
+      for(let i=HERO+1+b0;i<=lift;i++){const q=hand(pts[i],i),dx=q[0]-o0[0],dy=q[1]-o0[1],u=at[0]+dx*c-dy*s,v=at[1]+dx*s+dy*c;l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);b=Math.max(b,v)}
+      const m=size*1.5,bw=again.offsetWidth,bh=again.offsetHeight,sg=box(row),edge=long-parseFloat(getComputedStyle(sky).paddingRight);
+      let x=r+m*1.5,y=(t+b)/2-bh/2;
+      if(x+bw>edge){x=Math.min(edge-bw,l+(r-l)*.3);y=b+m}
+      near=y+bh<=box(sky.querySelector(".trip")).top-m*.5;
+      if(near){again.style.left=(x-sg.left).toFixed(1)+"px";again.style.top=(y-sg.top).toFixed(1)+"px"}
+    }
+    again.classList.toggle("near",near);
+  }
+  opening();for(let c=Math.ceil(HERO/CHUNK);c<chunks.length;c++)stroke(c,pts.length-1);
+  shown=-1;show();slide();if(crash)bare(true);
+};
+const slide=()=>{X=Math.max(0,Math.min(far,scrollY));track.style.transform=`translate3d(${-X}px,0,0)`};
+/* The trail carries on from the stroke that climbed to the rocket's tail, as if the body had never been drawn in
+   between: same place, same drift of the hand, same pen. So its points are counted without the body's. */
+const spot=at=>{
+  const i=Math.min(pts.length-2,Math.floor(at)),u=Math.min(1,at-i),off=lift>0&&i>=lift?skip:0,p=hand(pts[i],i-off),q=hand(pts[i+1],i+1-off);
+  return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u];
+};
+const stroke=(c,end)=>{
+  let d="";const z=Math.min((c+1)*CHUNK,end),n=Math.floor(z),off=lift>0&&c*CHUNK>=lift?skip:0;
+  for(let i=c*CHUNK;i<=n;i++){const p=hand(pts[i],i-off);d+=(d?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}
+  if(z>n&&d){const p=spot(z);d+="L"+p[0].toFixed(1)+" "+p[1].toFixed(1)}
+  chunks[c].setAttribute("d",d+(z===c*CHUNK?"h.1":""));
+};
+/* Once the pen has finished the rocket, the rocket rides on the tip of the pen */
+const place=()=>{
+  if(!ship)return;
+  if(crash){
+    if(crash>1)return;
+    const at=Math.min(tip,HERO-1),p=spot(at),a=spot(Math.max(0,at-2)),b=spot(Math.min(HERO,at+2)),o=hand(pts[lift],lift);
+    tilt=(Math.atan2(b[1]-a[1],b[0]-a[0])+AIM)*180/Math.PI;
+    ship.setAttribute("transform",`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${tilt.toFixed(2)}) scale(${cz.toFixed(3)}) translate(${(-o[0]).toFixed(1)} ${(-o[1]).toFixed(1)})`);
+    return;
+  }
+  if(tip<=lift){ship.removeAttribute("transform");return}
+  const at=Math.min(tip,pts.length-1),j=Math.min(turn.length-2,Math.floor(at)-lift),u=Math.min(1,at-lift-j),p=spot(at),o=hand(pts[lift],lift);
+  ship.setAttribute("transform",`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${(turn[j]+(turn[j+1]-turn[j])*u).toFixed(2)}) scale(${(zoom[j]+(zoom[j+1]-zoom[j])*u).toFixed(3)}) translate(${(-o[0]).toFixed(1)} ${(-o[1]).toFixed(1)})`);
+};
+/* k = 1 is the messy opening, k = 0 is worked out */
+const opening=()=>{
+  for(let i=0;i<=HERO;i++)pts[i]=[calm[i][0]+(tangle[i][0]-calm[i][0])*k,calm[i][1]+(tangle[i][1]-calm[i][1])*k];
+  for(let c=0;c<=HERO/CHUNK;c++)stroke(c,c===shown?Math.floor(tip):pts.length-1);
+};
+const show=()=>{
+  const now=Math.min(chunks.length-1,Math.floor(tip/CHUNK));
+  if(now!==shown){
+    if(shown>=0&&shown<chunks.length)stroke(shown,pts.length-1);
+    for(let c=Math.min(now,Math.max(0,shown));c<=Math.max(now,shown);c++)chunks[c].style.display=c<=now?"":"none";
+    shown=now;
+  }
+  stroke(now,tip);place();
+};
+
+/* The pen follows the scroll both ways: on the way back the line is pulled in again, to the left. */
+let free=false,busy=false,prev=0;
+const find=y=>{let a=HERO,b=pts.length-1;while(a<b){const m=(a+b+1)>>1;when[m]<=y?a=m:b=m-1}return a};
+const follow=now=>{
+  const dt=Math.min(250,now-prev);prev=now;
+  const goal=find(X);tip=Math.min(Math.max(tip,find(X-W*1.2)),find(X+W*1.2));
+  const gap=goal-tip;
+  if(!free||Math.abs(gap)<.5){busy=false;return}
+  const far=Math.abs(gap);tip+=Math.sign(gap)*Math.min(far,dt*1.8,Math.max(dt*.06,far*(1-Math.exp(-dt/240))));show();
+  requestAnimationFrame(follow);
+};
+const wake=()=>{if(free&&!busy){busy=true;prev=performance.now();requestAnimationFrame(follow)}};
+
+/* Start again. The rocket leaves the last page and comes back in at the first one, out of control: the mess it
+   leaves there is the mess everything starts from. It falls apart into pen strokes, and the line gets worked out
+   again. Further along, the pen will build it anew. */
+const bare=on=>{if(ship)for(const el of ship.children){el.style.display=on?"":"none";if(!on){el.removeAttribute("transform");el.style.opacity=""}}};
+const settle=()=>{track.style.opacity="";if(crash){crash=0;bare(false);place()}};
+const burst=()=>{
+  /* every pen segment of the body keeps some of the rocket's speed, gets a push of its own, and falls */
+  const th=-tilt*Math.PI/180,c=Math.cos(th),s=Math.sin(th),way=tilt*Math.PI/180-AIM,f=Math.min(1,.55+W/1600);
+  const bits=[...ship.children].map((el,i)=>{const b=el.getBBox(),g=i*2.4,v=40+i*37%60;return[el,b.x+b.width/2,b.y+b.height/2,(70*Math.cos(way)+Math.cos(g)*v)*f,(70*Math.sin(way)+Math.sin(g)*v-30)*f,(i%2?1:-1)*(60+i*53%200)]});
+  return p=>{
+    const e=1-(1-p)*(1-p);
+    for(const[el,cx,cy,vx,vy,spin]of bits){
+      const dx=vx*e,dy=vy*e+90*p*p;
+      el.setAttribute("transform",`translate(${((dx*c-dy*s)/cz).toFixed(1)} ${((dx*s+dy*c)/cz).toFixed(1)}) rotate(${(spin*e).toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})`);
+      el.style.opacity=Math.max(0,Math.min(1,(1-p)*2.2)).toFixed(2);
+    }
+  };
+};
+
+/* Opening: draw the mess, work it out, then hand the pen to the scroll */
+const second=$("second");let job=0,mess=false;
+const tween=(ms,fn,done)=>{const id=++job,t0=performance.now(),f=t=>{if(id!==job)return;const p=Math.min(1,Math.max(0,(t-t0)/ms));fn(p);p<1?requestAnimationFrame(f):done?.()};requestAnimationFrame(f)};
+const solve=ms=>{const k0=k;mess=false;tween(ms,p=>{k=k0*(1-ease(p));opening();if(p>.5)second.classList.remove("wait")},()=>{free=true;wake()})};
+/* On a phone the mess stays, and breathes, until the first swipe. Elsewhere it is worked out right away. */
+const phone=matchMedia("(max-width:40rem) and (min-height:30rem)");
+const breathe=()=>{
+  mess=true;const id=++job,t0=performance.now();
+  const f=t=>{if(id!==job)return;k=1+.08*Math.sin(Math.max(0,t-t0)/4200*Math.PI*2);opening();requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+};
+const ready=()=>phone.matches?breathe():solve(1600);
+lay();
+if(still){k=0;tip=rest;opening();show()}
+else if(scrollY>60){k=0;tip=HERO;opening();show();free=true;wake()}
+else{
+  second.style.transition="none";second.classList.add("wait");second.offsetWidth;second.style.transition="";
+  tween(1500,p=>{tip=HERO*ease(p);show()},()=>tween(250,()=>{},ready));
+}
+addEventListener("scroll",()=>{
+  slide();
+  if(!still&&!free&&!away&&scrollY>60){settle();tip=Math.max(tip,HERO);show();free=true;solve(600)}
+  wake();
+},{passive:true});
+/* On a phone the first swipe works the line out, and the page waits for it. The next swipe moves on.
+   Links, buttons and pinch zoom keep working meanwhile. */
+let from=null;
+document.addEventListener("touchstart",e=>{from=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+document.addEventListener("touchmove",e=>{
+  if(still||free||!phone.matches||scrollY>60||e.touches.length!==1||!e.cancelable||document.querySelector("dialog[open]"))return;
+  e.preventDefault();
+  if(mess&&from&&Math.hypot(e.touches[0].clientX-from[0],e.touches[0].clientY-from[1])>10)solve(1200);
+},{passive:false});
+$("again").addEventListener("click",()=>{
+  if(still){k=k?0:1;opening();return}
+  if(away)return;
+  settle();free=false;tip=HERO;show();second.classList.add("wait");
+  const k0=k,puff=mess?.22:0;mess=false;tween(700,p=>{k=k0+(1-k0)*ease(p)+puff*Math.sin(Math.PI*p);opening()},()=>tween(250,()=>{},ready));
+});
+$("restart").addEventListener("click",()=>{
+  if(away||crash)return;
+  const top=()=>{
+    scrollTo({top:0,behavior:"instant"});slide();
+    try{history.replaceState(null,"",location.pathname+location.search)}catch{}
+    const h=document.querySelector("h1");h.tabIndex=-1;h.focus({preventScroll:true});
+  };
+  if(still||!ship){top();return}
+  away=true;free=false;
+  const from=tip;
+  tween(650,p=>{tip=from+(pts.length-1-from)*p*p;show()},()=>tween(200,p=>{track.style.opacity=1-p},()=>{
+    top();
+    second.style.transition="none";second.classList.add("wait");second.offsetWidth;second.style.transition="";
+    k=1;tip=0;opening();show();away=false;crash=1;bare(true);place();
+    tween(1500,p=>{track.style.opacity=Math.min(1,p*6);tip=hit*p*(.55+.45*p);show()},()=>{
+      crash=2;const fly=burst();
+      tween(700,p=>{tip=hit+(HERO-hit)*(1-(1-p)*(1-p));show();fly(p)},()=>{settle();tween(250,()=>{},ready)});
+    });
+  }));
+});
+let wait=0;
+const measure=()=>{
+  const now=stage.clientWidth+"/"+stage.clientHeight+"/"+track.offsetWidth;
+  if(now===H)return;
+  H=now;lay();if(still){tip=rest;show()}wake();
+};
+const fit=new ResizeObserver(()=>{cancelAnimationFrame(wait);wait=requestAnimationFrame(measure)});
+fit.observe(stage);fit.observe(track);
+
+/* Links and the Tab key have to move the page sideways too */
+const go=(el,smooth)=>{
+  const t=el.querySelector(".text")||el,x=t.getBoundingClientRect().left+X;
+  scrollTo({top:Math.max(0,Math.min(far,x)),behavior:smooth&&!still?"smooth":"instant"});
+};
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
+  const el=$(a.hash.slice(1));if(!el)return;
+  e.preventDefault();history.replaceState(null,"",el.id==="top"?location.pathname+location.search:a.hash);go(el,true);
+  if(a.className==="skip"){el.tabIndex=-1;el.focus({preventScroll:true})}
+}));
+track.addEventListener("focusin",e=>{
+  const r=e.target.getBoundingClientRect();
+  if(e.target.matches("a,button")&&(r.left<0||r.right>W))scrollTo({top:Math.max(0,Math.min(far,r.left+X-W*.2)),behavior:"instant"});
+});
+
+/* Galleries: the design work and the community photos share the tiles and the larger view */
+let at=0,set=[];
+const picture=(g,alt)=>{const m=new Image(g.w,g.h);m.decoding="async";m.alt=alt;m.src=g.src;return m};
+const view=i=>{
+  at=(i+set.length)%set.length;const g=set[at],cap=$("cap");
+  $("big").replaceChildren(picture(g,g.alt||g.name));cap.textContent=g.name+(/[?!.”]$/.test(g.name)?" ":". ")+g.note+".";
+  if(g.href){const a=document.createElement("a");a.href=g.href;a.target="_blank";a.rel="noopener";a.textContent="Zur Website";cap.append(" ",a)}
+};
+const hang=(list,ul,front)=>{
+  const pieces=front?list:list.filter(g=>!g.href);
+  (front?list.slice(0,front):list).forEach(g=>{
+    const li=document.createElement("li"),b=document.createElement(g.href?"a":"button");
+    li.style.setProperty("--ratio",g.w/g.h);b.className="tile";
+    if(g.href){
+      b.href=g.href;b.target="_blank";b.rel="noopener";
+      const tag=document.createElement("span");tag.className="visit";tag.textContent="Zu "+g.name;b.append(picture(g,""),tag);
+    }else{
+      b.type="button";b.setAttribute("aria-label",g.name+", "+g.note+". Größer anzeigen");b.append(picture(g,""));
+      b.addEventListener("click",()=>{set=pieces;view(pieces.indexOf(g));$("box").showModal()});
+    }
+    li.append(b);ul.append(li);
+  });
+  if(!front)return;
+  const li=document.createElement("li"),all=document.createElement("button"),site=list.slice(front).find(g=>g.href);   /* its own tile already links to it when it is up front */
+  li.className="rest";all.type="button";all.className="pill";all.textContent="Alle "+list.length+" Arbeiten";
+  all.addEventListener("click",()=>{set=pieces;view(front);$("box").showModal()});li.append(all);
+  if(site){const a=document.createElement("a");a.className="pill";a.href=site.href;a.target="_blank";a.rel="noopener";a.textContent="Zu "+site.name;li.append(a)}
+  ul.append(li);
+};
+hang(gallery,$("tiles"),FRONT);hang(moments,$("moments"));
+$("prev").addEventListener("click",()=>view(at-1));
+$("next").addEventListener("click",()=>view(at+1));
+$("close").addEventListener("click",()=>$("box").close());
+$("box").addEventListener("click",e=>{if(e.target===$("box"))$("box").close()});
+$("box").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")view(at-1);if(e.key==="ArrowRight")view(at+1)});
+
+/* Remember the language picked in the menu */
+document.querySelectorAll("#lang a").forEach(a=>a.addEventListener("click",()=>{try{localStorage.setItem("lang",a.lang)}catch{}}));
+
+/* CV sheet and the cookie recipe */
+["cv","cookie","legal"].forEach(id=>{
+  const d=$(id);
+  $(id+"-open").addEventListener("click",()=>{d.showModal();d.scrollTop=0});
+  $(id+"-close").addEventListener("click",()=>d.close());
+  d.addEventListener("click",e=>{if(e.target===d)d.close()});
+});
+
+/* Language menu: closes on a choice, a click elsewhere or Escape */
+const lang=$("lang");
+document.addEventListener("click",e=>{if(lang.open&&(!lang.contains(e.target)||e.target.closest("a")))lang.open=false});
+lang.addEventListener("keydown",e=>{if(e.key==="Escape"&&lang.open){lang.open=false;lang.querySelector("summary").focus()}});
+
+/* Copy the email address. The note appears at the pointer; for a key press or a finger, above the button.
+   If the browser refuses to copy, the button falls back to opening a new email. */
+let copiedTimer,tipTimer;
+const copyText=async t=>{
+  try{await navigator.clipboard.writeText(t);return true}catch{}
+  const f=document.createElement("textarea");f.value=t;f.setAttribute("readonly","");f.style.cssText="position:fixed;top:0;left:0;opacity:0";
+  document.body.append(f);f.select();let ok=false;try{ok=document.execCommand("copy")}catch{}f.remove();return ok;
+};
+/* y is where the note ends: its bottom edge, or with under its top edge. from is a left edge it may not cross. */
+const note=(text,x,y,ms,under,from)=>{
+  const tip=$("tip");tip.textContent=text;
+  const half=tip.offsetWidth/2+8,tall=tip.offsetHeight;
+  if(from!==undefined)x=Math.max(x,from+half-8);
+  tip.style.left=Math.max(half,Math.min(innerWidth-half,x))+"px";tip.style.top=Math.max(tall+8,Math.min(innerHeight-8,under?y+tall:y))+"px";
+  tip.classList.add("on");clearTimeout(tipTimer);
+  tipTimer=setTimeout(()=>tip.classList.remove("on"),ms);
+};
+$("copy").addEventListener("click",async e=>{
+  const b=$("copy"),box=b.getBoundingClientRect(),mouse=e.detail>0&&e.pointerType!=="touch"&&e.pointerType!=="pen";
+  const x=e.detail>0?e.clientX:box.left+box.width/2,y=mouse?e.clientY-14:box.top-8;
+  const ok=await copyText("ashorovitz@gmail.com");b.focus();
+  clearTimeout(copiedTimer);
+  b.classList.toggle("done",ok);$("copied").textContent=ok?"E-Mail-Adresse kopiert":"Kopieren hat nicht geklappt, eine neue E-Mail wird geöffnet";
+  note(ok?"Kopiert":"Nicht kopiert",x,y,1400);
+  copiedTimer=setTimeout(()=>{b.classList.remove("done");$("copied").textContent=""},2200);
+  if(!ok){const a=document.createElement("a");a.href="mailto:ashorovitz@gmail.com?subject=Hallo%20Asaf";a.hidden=true;document.body.append(a);a.click();a.remove()}
+});
+/* "Email me" opens a new email where the device has a mail app set up. Where it has none, the link would do
+   nothing at all, so the button also copies the address and says so, in a note under its row of buttons
+   (on a phone the buttons stack, and a note right under "Email me" would cover the address). The note never
+   reaches left of the button, where the neighbouring column's text can be. */
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener("click",async e=>{
+  const box=a.getBoundingClientRect(),row=a.parentElement.getBoundingClientRect(),had=document.activeElement===a;
+  const ok=await copyText("ashorovitz@gmail.com");
+  if(had&&document.activeElement!==a)a.focus({preventScroll:true});
+  if(!ok)return;
+  clearTimeout(copiedTimer);$("copied").textContent="E-Mail-Adresse kopiert";
+  note("E-Mail-Adresse kopiert",box.left+box.width/2,row.bottom+8,2600,true,box.left);
+  copiedTimer=setTimeout(()=>{$("copy").classList.remove("done");$("copied").textContent=""},2600);
+}));
+
+/* Measure again now that the gallery exists, then follow a direct link to a chapter */
+measure();
+/* asafhorovitz.com/#cv opens the CV straight away, so the link can go into an application */
+const sheet=location.hash==="#cv"&&$("cv");
+const direct=sheet?$("contact"):location.hash.length>1&&$(location.hash.slice(1));
+if(sheet){sheet.showModal();sheet.scrollTop=0}
+if(direct){history.scrollRestoration="manual";go(direct);addEventListener("load",()=>{measure();go(direct)},{once:true})}
+}
+</script>
+</body>
+</html>

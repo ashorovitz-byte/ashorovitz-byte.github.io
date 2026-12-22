@@ -9,15 +9,18 @@
 <link rel="canonical" href="https://asafhorovitz.com/">
 <link rel="alternate" hreflang="en" href="https://asafhorovitz.com/">
 <link rel="alternate" hreflang="he" href="https://asafhorovitz.com/he/">
+<link rel="alternate" hreflang="de" href="https://asafhorovitz.com/de/">
 <link rel="alternate" hreflang="x-default" href="https://asafhorovitz.com/">
 <script>
 /* First language: a choice from the menu wins, then the device's time zone. Links to a part of the page and clicks from this site stay here. */
 (()=>{
+  const zones={he:["Asia/Jerusalem","Asia/Tel_Aviv","Israel"],de:["Europe/Berlin","Europe/Busingen"]};
   let pick=null;
   try{pick=localStorage.getItem("lang")}catch{}
   if(location.hash||document.referrer.startsWith(location.origin+"/"))return;
   const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
-  if(pick?pick==="he":["Asia/Jerusalem","Asia/Tel_Aviv","Israel"].includes(zone))location.replace("he/"+location.search);
+  const to=Object.keys(zones).find(l=>pick?l===pick:zones[l].includes(zone));
+  if(to)location.replace(to+"/"+location.search);
 })();
 </script>
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
@@ -291,6 +294,7 @@ h1:focus-visible{outline:0}
         <ul>
           <li><a href="#top" lang="en" aria-current="true">English</a></li>
           <li><a href="he/" lang="he" hreflang="he" dir="rtl">עברית</a></li>
+          <li><a href="de/" lang="de" hreflang="de">Deutsch</a></li>
         </ul>
       </details></div>
     <nav aria-label="Sections"><a href="#products">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
