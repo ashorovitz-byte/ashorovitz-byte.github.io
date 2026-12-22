@@ -476,7 +476,7 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
     </ul>
     <div class="cta">
       <strong>Klingt nach Ihrem Team?</strong>
-      <div class="acts"><a class="pill main" href="mailto:ashorovitz@gmail.com?subject=Hallo%20Asaf">E&#8209;Mail schreiben</a><a class="pill" href="../asaf-horovitz-cv-de.pdf" download>Lebenslauf laden</a></div>
+      <div class="acts"><a class="pill main" href="mailto:ashorovitz@gmail.com?subject=Hallo%20Asaf">E&#8209;Mail schreiben</a><a class="pill" href="../asaf-horovitz-cv-de.pdf" download data-goatcounter-click="cv-download-de" data-goatcounter-title="CV download (de)">Lebenslauf laden</a></div>
     </div>
   </div>
   <div class="sign pad">
@@ -494,7 +494,7 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
 </dialog>
 
 <dialog id="cv" aria-labelledby="cv-h">
-  <div class="sheet-top"><h2 id="cv-h">Lebenslauf</h2><div class="acts"><a class="pill" href="../asaf-horovitz-cv-de.pdf" download>PDF laden</a><button type="button" class="pill" id="cv-close">Schließen</button></div></div>
+  <div class="sheet-top"><h2 id="cv-h">Lebenslauf</h2><div class="acts"><a class="pill" href="../asaf-horovitz-cv-de.pdf" download data-goatcounter-click="cv-download-de" data-goatcounter-title="CV download (de)">PDF laden</a><button type="button" class="pill" id="cv-close">Schließen</button></div></div>
   <div class="me">
     <div><p class="name">Asaf Horovitz</p><p>Agile Delivery and Quality Lead</p><p class="reach"><a href="mailto:ashorovitz@gmail.com?subject=Hallo%20Asaf">ashorovitz@gmail.com</a><br><a href="https://www.linkedin.com/in/asaf-horovitz-de/" target="_blank" rel="noopener">LinkedIn</a></p></div>
     <img src="../images/asaf.webp" width="500" height="456" alt="Asaf Horovitz lächelt, mit Cap und runder Brille" loading="lazy">
@@ -578,13 +578,16 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
   <div class="sheet-top"><h2 id="legal-h">Datenschutz</h2><div class="acts"><button type="button" class="pill" id="legal-close">Schließen</button></div></div>
   <div class="sheet">
     <h3>Datenschutz in Kürze</h3>
-    <p>Diese Website hat kein Tracking, keine Werbung und kein Kontaktformular, und sie setzt keine Cookies. Der einzige Keks hier ist aus Haferflocken.</p>
+    <p>Diese Website hat keine Werbung und kein Kontaktformular, und sie setzt keine Cookies. Der einzige Keks hier ist aus Haferflocken. Besuche und Downloads des Lebenslaufs werden gezählt, ohne zu erfassen, wer Sie sind.</p>
     <p>Um in der passenden Sprache zu öffnen, liest die Seite die Zeitzone Ihres Geräts. Wenn Sie im Menü eine Sprache wählen, merkt sich Ihr Browser diese Wahl. Beides wird weder an mich noch an andere gesendet.</p>
     <h3>Wer verantwortlich ist</h3>
     <p>Asaf Horovitz, <a href="mailto:ashorovitz@gmail.com?subject=Hallo%20Asaf">ashorovitz@gmail.com</a>.</p>
     <h3>Aufruf dieser Website</h3>
     <p>Die Website liegt bei GitHub Pages, einem Dienst von GitHub B.V. (Niederlande) und GitHub, Inc. (USA). Beim Aufruf protokolliert GitHub Ihre IP-Adresse und speichert sie aus Sicherheitsgründen. Ich sehe diese Protokolle nicht. Ohne sie könnte die Website nicht sicher ausgeliefert werden, darin liegt mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).</p>
     <p>Ihre Daten können in den USA verarbeitet werden. GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Mehr dazu in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+    <h3>Zählung der Besuche</h3>
+    <p>GoatCounter zeigt mir, wie oft die Website besucht und der Lebenslauf heruntergeladen wird. Gezählt werden die Seite, die Website, von der Sie kommen, sowie Land, Sprache, Browser, Betriebssystem und Bildschirmgröße. Zu wissen, ob die Website gelesen wird, ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Um Sie nicht doppelt zu zählen, hält GoatCounter Ihre IP-Adresse und Angaben zu Ihrem Browser bis zu acht Stunden im Arbeitsspeicher. Sie werden nicht in der Datenbank gespeichert, und ich sehe Ihre IP-Adresse nie. Der Dienst wird von Irland aus betrieben, die Server stehen in Deutschland und Finnland. Mehr dazu in der <a href="https://www.goatcounter.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von GoatCounter</a>.</p>
     <h3>Wenn Sie mir schreiben</h3>
     <p>Wenn Sie mir eine E&#8209;Mail schicken, nutze ich Ihre Adresse und Ihre Nachricht, um zu antworten (Art. 6 Abs. 1 lit. f DSGVO oder Art. 6 Abs. 1 lit. b, wenn es um einen Vertrag geht). Mein Postfach liegt bei Gmail, einem Dienst von Google. Ich lösche Ihre Nachricht, sobald sie nicht mehr gebraucht wird, außer das Gesetz verpflichtet mich, sie aufzubewahren.</p>
     <h3>Links</h3>
@@ -1182,5 +1185,14 @@ if(sheet){sheet.showModal();sheet.scrollTop=0}
 if(direct){history.scrollRestoration="manual";go(direct);addEventListener("load",()=>{measure();go(direct)},{once:true})}
 }
 </script>
+<script>
+/* Visitor counter, see Privacy. The English page passes on where a visitor came from as ?from=, which is tidied away here. */
+(()=>{
+  const u=new URL(location.href),from=u.searchParams.get("from");
+  if(from!==null){u.searchParams.delete("from");history.replaceState(history.state,"",u)}
+  window.goatcounter={referrer:from||(document.referrer.startsWith(location.origin+"/")?"":document.referrer)};
+})();
+</script>
+<script data-goatcounter="https://asafhorovitz.goatcounter.com/count" async src="../count.js"></script>
 </body>
 </html>
