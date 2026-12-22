@@ -283,6 +283,8 @@ h1,h2,.text h2{letter-spacing:-.025em;line-height:1.08}
 @media(max-height:30rem){.say{display:inline-block}}
 @media(max-width:34rem){.rows>li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:40rem) and (min-height:30rem){.hero h1{font-size:min(calc((100vw - var(--gut)*2)/7.1),4rem);line-height:1.08}}
+/* No single word left alone on the last line of a CV paragraph */
+#cv .sheet p,#cv .did li{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -490,22 +492,24 @@ h1,h2,.text h2{letter-spacing:-.025em;line-height:1.08}
   </div>
   <div class="sheet">
     <h3>פרופיל</h3>
-    <p>יותר משש שנים של אחריות על איכות השחרורים ועל <span class="nb">ה-Delivery</span> במוצרי IoT <span class="nb">ו-SaaS</span> מורכבים, וכמעט שנתיים של בניית עסק מאפס ועד צוות של עשרה.</p>
-    <p>אני הופך עבודה מבולגנת בין צוותים לשחרורים צפויים, ונותן לבעלי העניין תמונה ברורה עם דוחות מבוססי נתונים. בעל הסמכת ISTQB. אני משתמש בסוכני AI כדי להפוך עבודה חוזרת בדיווח, בשיווק ובתפעול לתהליכים מסודרים.</p>
+    <p>יותר משש שנים של אחריות על איכות המוצר, העלייה לאוויר <span class="nb">וה-Delivery</span> במוצרי IoT <span class="nb">ו-SaaS</span> מורכבים בצוותי Agile שונים, וכמעט שנתיים של בניית עסק מרעיון ועד הרצה וניהול צוות של עשרה.</p>
+    <p>אני הופך עבודה מבולגנת בין צוותים לשחרורים צפויים, ונותן לבעלי העניין תמונה ברורה עם דוחות מבוססי נתונים. בעל הסמכת ISTQB וניסיון בעבודה מבוססת Scrum. שימוש יומיומי בסוכני AI כדי להפוך עבודה חוזרת בדיווח, בשיווק ובתפעול לתהליכים מסודרים.</p>
     <h3>ניסיון</h3>
     <ul class="rows">
-      <li><span class="when">ינואר 2025 עד היום</span><div><strong>שותף מייסד ושותף מנהל</strong>, Pita Pocket
+      <li><span class="when">ינואר 2025 עד היום</span><div><strong>שותף מייסד <span class="nb">ב-Pita Pocket</span> ומנהל החנות</strong>
         <ul class="did">
-          <li>הקמה משותפת של עסק גסטרונומי, מאפס ועד פתיחה בפחות משנתיים. נפתח ביולי 2026.</li>
-          <li>בדיקת הקונספט עם יותר מ-1,100 אורחים באירועי פופ-אפ. בניית התוכנית העסקית והמודל הפיננסי שעמדו מאחורי המימון.</li>
-          <li>גיוס וקליטה של צוות של עשרה, וניהול הצוות היום.</li>
+          <li>הקמה משותפת של עסק גסטרונומי, מרעיון ועד פתיחת דלתות תוך שנה וחצי. נפתח ביולי 2026.</li>
+          <li>גיוס, קליטה, הדרכה וניהול בפועל של צוות של עשרה עובדים.</li>
           <li>ניהול התפעול היומי והספקים, עם דוחות מכירות ורווח והפסד שבועיים.</li>
+          <li>הטמעת מערכת המשמרות Shiftbase מאפס, כולל העברת נתוני הנוכחות ההיסטוריים.</li>
+          <li>בחינת הקונספט עם יותר מ-1,100 אורחים באירועי פופ-אפ. בניית התוכנית העסקית והמודל הפיננסי שעמדו מאחורי המימון.</li>
+          <li>קביעת אסטרטגיית המחירים, מהתפריט במקום ועד שותפים עסקיים כגון Lieferando, <bdi class="nb">Uber Eats</bdi> <span class="nb">ו-Wolt</span>.</li>
           <li>בניית המותג, האתר והרשתות החברתיות מאפס. 1,400 עוקבים באינסטגרם ועד 50,000 צפיות בחודש.</li>
-          <li>ניהול ערוצי השיווק ועבודה עם יוצרי תוכן. קביעת המחירים, מהתפריט במקום ועד Lieferando, <bdi class="nb">Uber Eats</bdi> <span class="nb">ו-Wolt</span>.</li>
+          <li>ניהול ערוצי השיווק ועבודה עם יוצרי תוכן.</li>
         </ul></div></li>
       <li><span class="when">יולי 2020 עד מרץ 2025</span><div><strong>Senior Test Manager</strong>, <bdi>grandcentrix</bdi>, חברה מקבוצת Vodafone
         <ul class="did">
-          <li>הובלת האיכות <span class="nb">וה-Delivery</span> בשני צוותי Scrum עם יותר מ-15 מפתחים.</li>
+          <li>הובלת האיכות ביותר מעשרה פרויקטים, עם צוותי Scrum רבים. בפרויקט הגדול ביותר, הובלת האיכות <span class="nb">וה-Delivery</span> בשני צוותים עם יותר מ-15 מפתחים.</li>
           <li>הקמת תהליכי <span class="nb">ה-QA</span> למוצרי IoT <span class="nb">ו-SaaS</span> שעובדים עם <bdi><span class="nb">Wi-Fi</span></bdi>, Zigbee <span class="nb">ו-DALI</span>.</li>
           <li>בדיקות קצה לקצה <span class="nb">ב-iOS</span>, <span class="nb">ב-Android</span> ובדפדפן, מהחומרה <span class="nb">וה-firmware</span> ועד <span class="nb">ה-backend</span> <span class="nb">וה-frontend</span>, כדי שהכול יעבוד יחד בכל פלטפורמה.</li>
           <li>הגדרת אסטרטגיות בדיקה ושחרור עם בעלי העניין. ניהול בדיקות קבלה ואימות דרישות <span class="nb">ב-Jira</span> <span class="nb">וב-TestRail</span>, לשחרורים צפויים ואיכותיים.</li>
@@ -528,20 +532,20 @@ h1,h2,.text h2{letter-spacing:-.025em;line-height:1.08}
     </ul>
     <h3>ניסיון קודם</h3>
     <ul class="rows">
-      <li><span class="when">מאי 2012 עד ינואר 2013</span><div><strong>IT Help Desk</strong>, סרגון נטוורקס<p>פתרון תקלות חומרה ותוכנה למשתמשים בחברה, באנגלית ובעברית. כתיבת תהליכי עבודה ונהלים טכניים.</p></div></li>
+      <li><span class="when">מאי 2012 עד ינואר 2013</span><div><strong>IT Help Desk</strong>, סרגון נטוורקס<p>פתרון תקלות חומרה ותוכנה וכתיבת נהלים טכניים, באנגלית ובעברית.</p></div></li>
       <li><span class="when">יוני 2011 עד מאי 2012</span><div><strong>תמיכה טכנית</strong>, 012 קווי זהב<p>תמיכה טכנית בשירותי אינטרנט <span class="nb">ו-VoIP</span>.</p></div></li>
-      <li><span class="when">דצמבר 2008 עד ינואר 2010</span><div><strong>מדריך</strong>, מרכז ההדרכה וההסמכה של פלאפון<p>פיתוח והעברה של הדרכות לנציגי שירות חדשים, משירות טכני ועד תקשורת ומשא ומתן. חניכה אישית וקבוצתית.</p></div></li>
-      <li><span class="when">דצמבר 2006 עד נובמבר 2008</span><div><strong>אחראי משמרת</strong>, פלאפון<p>ניהול המשמרת בשירות הטכני, בגלישה ובשירותי תוכן. חניכת נציגי השירות, קליטת עובדים חדשים ושימוש בנתוני ביצועים כדי לשפר את השירות בזמן אמת.</p></div></li>
+      <li><span class="when">דצמבר 2008 עד ינואר 2010</span><div><strong>מדריך</strong>, מרכז ההדרכה וההסמכה של פלאפון<p>פיתוח והעברה של הדרכות לנציגי שירות חדשים, וחניכה אישית וקבוצתית.</p></div></li>
+      <li><span class="when">דצמבר 2006 עד נובמבר 2008</span><div><strong>אחראי משמרת</strong>, פלאפון<p>ניהול המשמרת בשירות הטכני, חניכת נציגים וקליטת עובדים חדשים.</p></div></li>
     </ul>
     <h3>קהילה ומעורבות חברתית</h3>
     <ul class="rows">
-      <li><span class="when">2023 עד היום</span><div><strong>מייסד קהילה, יוזמה ישראלית ויהודית שצמחה מהשטח</strong><p>זיהיתי צורך בחיבור תרבותי ובניתי תוך שנה קהילה של יותר מ-170 איש. אירועים שבועיים ובהמשך חודשיים, עם אחריות מלאה על הלוגיסטיקה והתקשורת. עשרות אירועים, מארוחות שישי ל-40 איש ועד אירוע פסח ליותר מ-50. יצירת הקשרים ותיאום עם שותפים ומוסדות.</p></div></li>
+      <li><span class="when">2023 עד היום</span><div><strong>מייסד קהילה, יוזמה ישראלית ויהודית שצמחה מהשטח</strong><p>זיהוי צורך בחיבור תרבותי ובניית קהילה של יותר מ-170 איש תוך שנה. אירועים שבועיים ובהמשך חודשיים, עם אחריות מלאה על הלוגיסטיקה והתקשורת. עשרות אירועים, מארוחות שישי ל-40 איש ועד אירוע פסח ליותר מ-50. יצירת הקשרים ותיאום עם שותפים ומוסדות.</p></div></li>
     </ul>
     <h3>השכלה והסמכות</h3>
     <ul class="rows">
       <li><span class="when">פברואר 2020</span><div><strong><bdi>ISTQB Certified Tester, Foundation Level</bdi></strong><p><bdi>BCS, The Chartered Institute for IT</bdi></p></div></li>
-      <li><span class="when">2016 עד 2019</span><div><strong>פיתוח וחקר משחקי וידאו</strong><p><bdi>TH Köln</bdi>, אוניברסיטה למדעים שימושיים</p></div></li>
-      <li><span class="when">2014 עד 2015</span><div><strong>עיצוב משחקי וידאו</strong><p>שנקר</p></div></li>
+      <li><span class="when">2016 עד 2019</span><div><strong>לימודי פיתוח וחקר משחקי וידאו</strong> (ללא תואר)<p><bdi>TH Köln</bdi>, אוניברסיטה למדעים שימושיים</p></div></li>
+      <li><span class="when">2014 עד 2015</span><div><strong>עיצוב משחקי וידאו</strong> (לימודי תעודה)<p>שנקר</p></div></li>
       <li><span class="when">2010 עד 2013</span><div><strong><bdi>B.A.</bdi> בטכנולוגיות למידה</strong><p>HIT, המכון הטכנולוגי חולון</p></div></li>
     </ul>
     <h3>כישורים וכלים</h3>
