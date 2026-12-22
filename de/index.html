@@ -60,6 +60,13 @@ main{display:flex}
 #ink{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
 #ink path{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}
 #ink g path{vector-effect:non-scaling-stroke}
+/* The lamp: dark until the reader gets to the text after it, then it turns on */
+#ink .light{opacity:0;transition:opacity .25s}
+#ink .light.on{opacity:1;transition:opacity .45s var(--out)}
+#ink .light .glow{fill:var(--pale);stroke:none}
+#ink .light .ray{stroke-dasharray:1;stroke-dashoffset:1}
+#ink .light.on .ray{stroke-dashoffset:0;transition:stroke-dashoffset .7s var(--out) .12s}
+@media(prefers-reduced-motion:reduce){#ink .light,#ink .light.on,#ink .light.on .ray{transition:none}}
 .slot{display:block;pointer-events:none}
 header{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:.5rem}
 /* The name leads back to the first screen. The negative margin keeps the header as tall as before while the link stays easy to tap */
@@ -689,6 +696,7 @@ const soften=a=>a.map((p,i)=>{
 });
 
 let W=0,H=0,pts=[],when=[],chunks=[],size=8,k=1,tip=0,shown=-1,tangle=[],calm=[];
+let lamp=null,lampAt=1e9,lampOn=1e9;              /* the light of the lamp, the point where the lamp is drawn, and how far the page has moved when it turns on */
 let ship=null,lift=-1,skip=0,turn=[],zoom=[];      /* the rocket's body, the point where it lets go, and its turn and size along the flight */
 let rest=0,crash=0,away=false,cz=1,tilt=0,hit=0;   /* where the flight ends, and "Start again": the rocket leaving (away), tumbling (1) and falling apart (2) */
 
@@ -778,8 +786,9 @@ const lay=()=>{
     const l=x0+lo*s,rr=x0+hx*s;to(Math.min(l,x0+art[i0][0]*s),base);
     const t0=l-W*pen,t1=Math.max(t0+W*.15,rr-W*.92);
     const fly=slot.dataset.to==="rocket";
+    part=slot.dataset.to==="lamp"?3:0;
     for(let i=i0;i<=i1;i++){if(fly&&i>=TAIL)part=1;to(x0+art[i][0]*s,base-(112-art[i][1])*s,t0+(t1-t0)*(i-i0)/(i1-i0))}
-    if(fly){rs=s;rt=t1}else to(x0+art[i1+1][0]*s,base,t1);
+    if(fly){rs=s;rt=t1}else part=0,to(x0+art[i1+1][0]*s,base,t1);
   });
 
   /* Lift-off. The line does not stop at the rocket, it becomes its trail. The contact text is right above the rocket's
@@ -856,6 +865,28 @@ const lay=()=>{
   pts=[...calm,...trail];when=pts.map((p,i)=>i<=HERO?-1e9:p[2]);
   if(tip>HERO)tip=HERO+done*(rest-HERO);
   ink.replaceChildren();chunks=[];ship=null;
+  /* The lamp's light: a pale fill in the bulb and short rays around it, drawn by the same hand. Both lie behind the line. */
+  const bulb=pts.map((p,i)=>[p,i]).filter(([p])=>p[3]===3);lamp=null;lampAt=1e9;
+  if(bulb.length){
+    lampAt=bulb[bulb.length-1][1];
+    const ys=bulb.map(([p])=>p[1]),t=Math.min(...ys),b=Math.max(...ys),neck=t+(b-t)*.79,s=bulb.findIndex(([p])=>p[1]<neck);
+    let e=s;while(e<bulb.length&&bulb[e][0][1]<neck)e++;
+    const loop=bulb.slice(s,e).map(([p,i])=>hand(p,i)),xs=loop.map(p=>p[0]),l=Math.min(...xs),r=(Math.max(...xs)-l)/2,cx=l+r,cy=Math.min(...loop.map(p=>p[1]))+r;
+    const add=(name,d)=>{const el=document.createElementNS("http://www.w3.org/2000/svg","path");el.setAttribute("class",name);el.setAttribute("d",d);lamp.append(el);return el},f=n=>n.toFixed(1);
+    lamp=document.createElementNS("http://www.w3.org/2000/svg","g");lamp.setAttribute("class","light");
+    add("glow","M"+loop.map(p=>f(p[0])+" "+f(p[1])).join("L")+`Q${f((loop[0][0]+loop[loop.length-1][0])/2)} ${f(neck+(b-t)*.055)} ${f(loop[0][0])} ${f(loop[0][1])}Z`);
+    /* on a phone the text is close on both sides, so the rays stay above the bulb */
+    const many=W<640?7:9,a0=W<640?-143:-196,a1=W<640?-37:16;
+    for(let i=0;i<many;i++){
+      const g=(a0+(a1-a0)*i/(many-1)+2.5*Math.sin(i*2.3))*Math.PI/180,c=Math.cos(g),n=Math.sin(g),r0=r+size*2.6+r*.03*Math.sin(i*1.7),r1=r0+r*(i%2?.15:W<640?.2:.24),w=r*.018*(i%2?1:-1),m=(r0+r1)/2;
+      const ray=add("ray",`M${f(cx+c*r0)} ${f(cy+n*r0)}Q${f(cx+c*m-n*w)} ${f(cy+n*m+c*w)} ${f(cx+c*r1)} ${f(cy+n*r1)}`);
+      ray.setAttribute("pathLength","1");ray.style.strokeWidth=(size*pressure(i*9)*.9).toFixed(2);
+    }
+    ink.append(lamp);
+    /* on when the paragraph after the lamp is in view, but always while the lamp itself still is */
+    const next=document.querySelector(".slot[data-to=lamp]").closest("section").nextElementSibling.querySelector(".text");
+    lampOn=Math.min(box(next).right-W*.97,cx-W*.25);
+  }
   for(let i=0;i<pts.length-1;i+=CHUNK){
     const el=document.createElementNS("http://www.w3.org/2000/svg","path");
     el.style.strokeWidth=(size*pressure(lift>0&&i>=lift?i-skip:i)).toFixed(2);el.style.display="none";chunks.push(el);
@@ -891,7 +922,7 @@ const lay=()=>{
   opening();for(let c=Math.ceil(HERO/CHUNK);c<chunks.length;c++)stroke(c,pts.length-1);
   shown=-1;show();slide();if(crash)bare(true);
 };
-const slide=()=>{X=Math.max(0,Math.min(far,scrollY));track.style.transform=`translate3d(${-X}px,0,0)`};
+const slide=()=>{X=Math.max(0,Math.min(far,scrollY));track.style.transform=`translate3d(${-X}px,0,0)`;light()};
 /* The trail carries on from the stroke that climbed to the rocket's tail, as if the body had never been drawn in
    between: same place, same drift of the hand, same pen. So its points are counted without the body's. */
 const spot=at=>{
@@ -923,6 +954,7 @@ const opening=()=>{
   for(let i=0;i<=HERO;i++)pts[i]=[calm[i][0]+(tangle[i][0]-calm[i][0])*k,calm[i][1]+(tangle[i][1]-calm[i][1])*k];
   for(let c=0;c<=HERO/CHUNK;c++)stroke(c,c===shown?Math.floor(tip):pts.length-1);
 };
+const light=()=>{if(lamp)lamp.classList.toggle("on",tip>=lampAt&&X>=lampOn)};
 const show=()=>{
   const now=Math.min(chunks.length-1,Math.floor(tip/CHUNK));
   if(now!==shown){
@@ -930,7 +962,7 @@ const show=()=>{
     for(let c=Math.min(now,Math.max(0,shown));c<=Math.max(now,shown);c++)chunks[c].style.display=c<=now?"":"none";
     shown=now;
   }
-  stroke(now,tip);place();
+  stroke(now,tip);place();light();
 };
 
 /* The pen follows the scroll both ways: on the way back the line is pulled in again, to the left. */
