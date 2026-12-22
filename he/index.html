@@ -563,6 +563,7 @@ h1,h2,.text h2{letter-spacing:-.025em;line-height:1.08}
   <div class="sheet">
     <h3>פרטיות בקצרה</h3>
     <p>באתר הזה אין מעקב, אין פרסומות ואין טופס יצירת קשר, והוא לא שומר עוגיות. העוגייה היחידה כאן היא משיבולת שועל.</p>
+    <p>כדי להיפתח בשפה המתאימה, האתר בודק את אזור הזמן של המכשיר שלכם. אם בחרתם שפה בתפריט, הדפדפן שלכם זוכר אותה. שום דבר מזה לא נשלח אליי או לאף אחד אחר.</p>
     <h3>מי אחראי</h3>
     <p>אסף הורוביץ, <a href="mailto:ashorovitz@gmail.com?subject=Hello%20Asaf"><bdi>ashorovitz@gmail.com</bdi></a>.</p>
     <h3>כניסה לאתר</h3>
@@ -1073,6 +1074,9 @@ $("next").addEventListener("click",()=>view(at+1));
 $("close").addEventListener("click",()=>$("box").close());
 $("box").addEventListener("click",e=>{if(e.target===$("box"))$("box").close()});
 $("box").addEventListener("keydown",e=>{if(e.key==="ArrowRight")view(at-1);if(e.key==="ArrowLeft")view(at+1)});
+
+/* Remember the language picked in the menu */
+document.querySelectorAll("#lang a").forEach(a=>a.addEventListener("click",()=>{try{localStorage.setItem("lang",a.lang)}catch{}}));
 
 /* CV sheet and the cookie recipe */
 ["cv","cookie","legal"].forEach(id=>{
