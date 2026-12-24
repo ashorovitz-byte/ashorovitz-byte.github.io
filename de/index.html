@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Asaf Horovitz, Agile Delivery and Quality Lead</title>
 <meta name="claude:search" content="German version of the personal portfolio website of Asaf Horovitz, Agile Delivery and Quality Lead. One hand-drawn blue line leads through a plain page that moves sideways, left to right, as you scroll down: it starts as a tangle and forms a light bulb, a book, a pita, people at a table and a rocket.">
-<meta name="description" content="Asaf Horovitz, Agile Delivery and Quality Lead. Das Leben ist chaotisch. Wir kriegen das hin.">
+<meta name="description" content="Asaf Horovitz, Agile Delivery and Quality Lead. Digitale Produkte: aus dem Chaos bis zum Go-live, und von dort zu den Menschen, die sie nutzen. Das Leben ist chaotisch. Wir kriegen das hin.">
 <link rel="canonical" href="https://asafhorovitz.com/de/">
 <link rel="alternate" hreflang="en" href="https://asafhorovitz.com/">
 <link rel="alternate" hreflang="he" href="https://asafhorovitz.com/he/">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://asafhorovitz.com/de/">
 <meta property="og:title" content="Asaf Horovitz, Agile Delivery and Quality Lead">
-<meta property="og:description" content="Das Leben ist chaotisch. Wir kriegen das hin. Delivery, Implementierung und Einführung digitaler Produkte.">
+<meta property="og:description" content="Digitale Produkte: aus dem Chaos bis zum Go-live, und von dort zu den Menschen, die sie nutzen. Das Leben ist chaotisch. Wir kriegen das hin.">
 <meta property="og:image" content="https://asafhorovitz.com/images/link-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,7 +81,8 @@ header{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;ju
 .logo.tight{display:none;height:1.040em;translate:0 0.040em}
 @media(max-width:39rem){.logo.wide{display:none}.logo.tight{display:block}}
 nav{display:flex;margin-inline:-.6rem}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6rem;text-decoration:none}
+nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6rem;text-decoration:none;white-space:nowrap}
+nav button{padding-block:0;border:0;background:none}
 
 /* Opening */
 .hero{width:100vw;height:100%;display:flex;flex-direction:column;padding-top:4rem}
@@ -92,6 +93,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6re
 .hero .second.wait{opacity:0;transform:translateY(18px)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem;padding-block:0 2rem}
 .foot p{max-width:38rem}
+.foot strong{display:block;font-weight:500}
 .pill{min-height:48px;padding:.5rem 1.3rem;border:2px solid currentColor;border-radius:999px;background:none;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;transition:transform .16s var(--out)}
 .pill:active{transform:scale(.97)}
 /* The three main actions (See my work, Email me, Start again) wear the colour of the line */
@@ -168,7 +170,7 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 .label{font-size:1em;letter-spacing:0;color:var(--soft);font-weight:400}
 .rules{margin-top:1.25rem;display:grid;gap:.8rem}
 .rules li{font-size:clamp(1.6rem,min(4.2vw,6svh),3.5rem);line-height:1.12;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
-.about{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(1.5rem,4vw,4rem);width:auto;margin-left:0}
+.about{flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(1.5rem,4vw,4rem);width:auto}
 /* The pictures sit behind the line (it is on layer -1), so the loop is drawn over them, and they stand on the line itself */
 .about img{position:relative;z-index:-2;flex:none;display:block;height:min(52svh,30rem,(100vw - var(--gut)*2)*.912);width:auto;align-self:flex-end;margin-bottom:-1.25rem}
 .cols{flex:none;display:flex;align-items:flex-start;gap:clamp(1.5rem,4vw,4rem)}
@@ -258,7 +260,7 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 h1:focus-visible{outline:0}
 @media(max-width:26rem){.sign{font-size:.95rem}.foot .pill{padding-inline:.9rem}}
 @media(max-width:22rem){.sign{font-size:.875rem;padding-top:.4rem}.egg svg{width:22px;height:22px}.foot .pill,.cta .pill{font-size:.95rem;padding-inline:.85rem}.hero .slot{height:25svh}.contact .text{padding-top:1rem}.mail{gap:.5rem .75rem}.mail .pill{min-height:44px}}
-@media(hover:hover) and (pointer:fine){nav a:hover{text-decoration:underline}.egg button:hover svg{transform:rotate(24deg)}.tile:hover{transform:translateY(-4px)}.tile:active{transform:scale(.98)}}
+@media(hover:hover) and (pointer:fine){nav :is(a,button):hover{text-decoration:underline}.egg button:hover svg{transform:rotate(24deg)}.tile:hover{transform:translateY(-4px)}.tile:active{transform:scale(.98)}}
 @media(prefers-reduced-motion:reduce){*,dialog{transition-property:opacity!important}.tile:hover{transform:none}}
 /* Phones held upright: both headline lines sit together, the line gets the middle to itself, the buttons share the width */
 @media(max-width:40rem) and (min-height:30rem){
@@ -283,7 +285,7 @@ h1:focus-visible{outline:0}
 .lang li>span,.lang small{color:var(--soft)}
 .lang small{font-size:.8rem}
 @media(hover:hover) and (pointer:fine){.lang summary:hover{color:var(--ink)}.lang li>a:hover{background:var(--pale)}}
-@media(max-width:33rem){.who{gap:.3rem}header{font-size:1rem}nav{margin-inline:-.3rem}nav a{padding-inline:.3rem}.lang summary{padding-inline:.25rem}}
+@media(max-width:33rem){.who{gap:.3rem}header{font-size:1rem}nav{margin-inline:-.3rem}nav a,nav button{padding-inline:.3rem}.lang summary{padding-inline:.25rem}}
 @media(max-width:22rem){.contact .text{padding-top:2.25rem}}
 
 /* German: longer words, so the headlines are set a little smaller and may break at a hyphen */
@@ -294,11 +296,16 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
 @media(max-height:30rem){h1{font-size:min(14svh,7.4vw)}}
 @media(max-height:30rem){.story .text h2{font-size:1.45rem}}
 @media(max-width:40rem) and (min-height:30rem){.hero h1{font-size:min(calc((100vw - var(--gut)*2)/9.2),4rem);line-height:1.08}}
-@media(max-width:26rem){nav a{padding-inline:.3rem}nav{margin-inline:-.3rem}.hero .pill{font-size:1rem;padding-inline:.4rem}}
+@media(max-width:26rem){nav a,nav button{padding-inline:.3rem}nav{margin-inline:-.3rem}.hero .pill{font-size:1rem;padding-inline:.4rem}}
 @media(max-width:26rem){header{font-size:.94rem}}
-@media(max-width:24rem){.who{gap:.3rem}nav a{padding-inline:.22rem}nav{margin-inline:-.22rem}}
+@media(max-width:24rem){.who{gap:.3rem}nav a,nav button{padding-inline:.22rem}nav{margin-inline:-.22rem}}
 @media(max-width:23.2rem){header{font-size:.875rem}.who{gap:.15rem}}
 @media(max-width:22rem){.story .text h2{font-size:1.4rem}}
+@media(max-width:26rem){nav a[href="#about"]{display:none}}
+/* Small phones: the first chapter has the most text, so it is set a little tighter to stay clear of the header */
+@media(max-width:26rem) and (min-height:30rem) and (max-height:51rem){#products .text{font-size:.875rem;line-height:1.45}#products .where{font-size:.8125rem}#products .text h2{font-size:1.4rem;margin-block:.3em .4em}#products .end{margin-top:.5rem}}
+@media(max-width:26rem) and (min-height:30rem) and (max-height:42rem){#products .text{font-size:.8125rem;line-height:1.4}#products .text h2{font-size:1.25rem}}
+@media(max-width:22rem) and (min-height:30rem){.story .text,.more-story .text{padding-top:3.5rem}}
 </style>
 </head>
 <body>
@@ -313,7 +320,7 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
           <li><a href="../he/" lang="he" hreflang="he" aria-label="עברית" title="עברית">HE</a></li>
         </ul>
       </details></div>
-    <nav aria-label="Bereiche"><a href="#products">Arbeit</a><a href="#about">Über mich</a><a href="#contact">Kontakt</a></nav>
+    <nav aria-label="Bereiche"><a href="#products">Arbeit</a><a href="#about">Über mich</a><a href="#contact">Kontakt</a><button type="button" id="cv-top" aria-haspopup="dialog">CV</button></nav>
   </header>
 <div id="track">
 <svg id="ink" aria-hidden="true"></svg>
@@ -324,7 +331,7 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
     <span class="second" id="second">Wir kriegen das hin.</span>
   </h1>
   <div class="pad foot">
-    <p>Delivery, Implementierung und Einführung digitaler Produkte. Sprechen wir darüber.</p>
+    <p><strong>Agile Delivery and Quality Lead</strong> Digitale Produkte: aus dem Chaos bis zum Go-live, und von dort zu den Menschen, die sie nutzen.</p>
     <div class="acts"><a class="pill main" href="#products">Meine Arbeit</a></div>
   </div>
 </div>
@@ -332,10 +339,10 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
 <main>
 <section class="story" id="products">
   <div class="text pad">
-    <p class="where">App Tester, dann Senior Test Manager bei grandcentrix, einem Vodafone-Unternehmen. 2019 bis 2025.</p>
+    <p class="where">Senior Test Manager bei grandcentrix, einem Vodafone-Unternehmen. 2020 bis 2025.</p>
     <h2>Jedes Teil besteht seine Tests. Warum läuft es trotzdem nicht?</h2>
-    <p>Die schlimmsten Fehler sitzen zwischen den Teilen. Ein Projekt für smarte Beleuchtung war über zwei Jahre in Entwicklung, jedes Feature für sich getestet. Die Features funktionierten, die kompletten Abläufe nicht. Eine Brücke am Abend etwa: Die Automation verpasst ihren Einsatz, und alles bleibt dunkel. Also wurde die QA komplett neu aufgebaut, rund um volle Regressionstests, und der Kunde sah die offenen Risiken vor jeder Freigabe.</p>
-    <p class="end">Über zehn Projekte in sechs Jahren, vom Proof of Concept bis zum Go-live.</p>
+    <p>Die schlimmsten Fehler sitzen zwischen den Teilen. Ein Projekt für smarte Beleuchtung lief schon über zwei Jahre, jedes Feature für sich getestet. Die Features funktionierten, die kompletten Abläufe nicht. Eine Brücke am Abend etwa: Die Automation verpasst ihren Einsatz, und alles bleibt dunkel. Das hinzukriegen hieß, Qualität und Delivery für zwei Entwicklungsteams mit über 15 Leuten zu leiten: die QA von Grund auf neu, rund um volle Regressionstests, und die offenen Risiken vor jeder Freigabe beim Kunden auf dem Tisch.</p>
+    <p class="end">Über zehn Projekte, vom Proof of Concept bis zum Go-live.</p>
   </div>
   <span class="slot" data-to="lamp" aria-hidden="true"></span>
 </section>
@@ -356,9 +363,18 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
   </div>
 </div>
 
+<section class="plain pad" id="how" aria-labelledby="how-h">
+  <h2 id="how-h" class="label">So bringe ich Ordnung rein</h2>
+  <ul class="rules">
+    <li>Klären, was „fertig“ heißt, bevor jemand baut.</li>
+    <li>Das Risiko zeigen, bevor entschieden wird.</li>
+    <li>Wiederkehrende Arbeit an die KI abgeben.</li>
+  </ul>
+</section>
+
 <section class="story" id="training">
   <div class="text pad">
-    <p class="where">Lead E&#8209;Learning Specialist bei HOT, 2014 bis 2016. Projektmanager bei John Bryce Training, 2013 bis 2014.</p>
+    <p class="where">Lead E&#8209;Learning Technologies Specialist bei HOT, 2014 bis 2016. Projektmanager bei John Bryce Training, 2013 bis 2014.</p>
     <h2>Wie lernen 3.000 Menschen dasselbe?</h2>
     <p>Bei HOT über eine Lernplattform, die sich mehrere Abteilungen teilten. Davor kamen E&#8209;Learning-Projekte für Banken, Gesundheitswesen, Verteidigung und Behörden, oft mehrere gleichzeitig und mit engen Fristen.</p>
     <p class="end">Online- und Präsenzschulungen für mehr als 3.000 Mitarbeitende.</p>
@@ -370,8 +386,8 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
   <div class="text pad">
     <p class="where">UX und User Research, von Schulungen und Spielen bis zu Produktentscheidungen.</p>
     <h2>Gute UX beginnt damit, Menschen zuzuschauen.</h2>
-    <p>Schulungen zeigen, wo sie den Faden verlieren. Spiele zeigen, warum sie es weiter versuchen. Tests zeigen, was ihnen im Weg steht. Daraus entstehen die Entscheidungen: ein Logo, ausgewählt mit mehr als 15 Gästen, eine Speisekarte, die sich danach richtet, wie Menschen auswählen, und diese Website.</p>
-    <p class="end">Was man erklären muss, ist noch nicht fertig.</p>
+    <p>Schulungen zeigen, wo sie den Faden verlieren. Spiele zeigen, warum sie es weiter versuchen. Tests zeigen, was ihnen im Weg steht. Daraus entstehen die Entscheidungen: eine Markenstimme, die zu ihrem Publikum passt, eine Speisekarte, die durch die Auswahl führt, und eine Website, die aus Besuchen Buchungen für Events und privates Catering macht.</p>
+    <p class="end">Gute UX zeigt sich darin, was Menschen als Nächstes tun.</p>
   </div>
   <span class="slot" data-to="head" aria-hidden="true"></span>
 </section>
@@ -380,28 +396,26 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
   <div class="text pad">
     <p class="where">Co-Founder und Store Manager von Pita Pocket, einem Gastronomiebetrieb in Köln. Seit 2025.</p>
     <h2>Über 1.100 Gäste, bevor wir eine Tür hatten.</h2>
-    <p>Das Konzept hat sich bei Pop-up-Events bewährt, bevor wir uns auf einen Standort festgelegt haben. Heute geht es um die Marke, Social Media, die Events und das Team.</p>
+    <p>Das Konzept hat sich bei Pop-up-Events bewährt, bevor wir uns auf einen Standort festgelegt haben. Preise und Standort sind recherchiert, nicht geraten: Preise der Konkurrenz, Provisionen der Plattformen, Laufkundschaft bei mindestens fünf Mitbewerbern.</p>
     <p class="end">Eröffnet im Juli 2026, mit einem zehnköpfigen Team.</p>
   </div>
   <span class="slot" data-to="pita" aria-hidden="true"></span>
 </section>
 <div class="more-story">
   <div class="text">
-    <h3>Recherchiert, nicht geraten.</h3>
-    <p>Preise der Konkurrenz, Provisionen der Plattformen, Laufkundschaft bei mindestens fünf Mitbewerbern: Daraus haben sich Preise und Standort ergeben.</p>
-    <p class="also">Große und kleine Content Creator helfen, uns bekannt zu machen. KI-Agenten und n8n helfen bei wiederkehrenden Abläufen.</p>
+    <h3>Ein neues Team braucht ein System, auf das es sich verlassen kann.</h3>
+    <p>Zehn Menschen eingestellt, eingearbeitet und geschult. Die Schichtplanung von Grund auf eingerichtet und die bisherigen Anwesenheitsdaten übernommen. KI-Agenten und n8n helfen bei wiederkehrenden Abläufen.</p>
+    <p class="end">Wöchentliche Umsatz- und GuV-Berichte, damit Entscheidungen auf Fakten beruhen.</p>
   </div>
   <div class="text">
-    <h3>Mutiges Essen braucht eine passende Stimme.</h3>
-    <p>Gutes Streetfood findet man immer. Wir wollten den Leuten ein Erlebnis geben, das hängen bleibt. Nicht zu verwechseln mit Kebabladen, Dönerbude oder Tiefkühlfalafel.</p>
-    <p class="also">Also musste die Stimme sein wie das Essen: mutig und laut, frech, aber einladend, und mit einem Augenzwinkern.</p>
-    <p class="end">Die scharfe Soße steckt nicht nur in der Pita. Sie steckt in der ganzen Sprache.</p>
+    <h3>Vier Wege zu bestellen, eine Strategie.</h3>
+    <p>Der Laden, Lieferando, Uber Eats und Wolt: Preise und Speisekarten sind für jeden Kanal eigens geplant, gestützt auf Recherchen dazu, wie Gäste auswählen.</p>
+    <p class="end">Auch ein Gericht, das niemand kennt, muss leicht zu bestellen sein.</p>
   </div>
   <div class="text" id="voice">
-    <h3>Stark genug für ein T&#8209;Shirt.</h3>
-    <p>Die Stimme mischt Deutsch und Englisch in einem Satz. Zu finden ist sie auf unseren Plakaten, auf der Website und in den sozialen Medien: <span lang="en">“Soft on the outside, stuffed on the inside.” “Wine not hummus?” “Stay saucy and proud.”</span></p>
-    <p class="also">Und manche Sprüche gehören auf ein T&#8209;Shirt: <span lang="en">“Stuff me Daddy.” “Hummussexual.”</span></p>
-    <p class="end">Komm, wie du bist. Wir machen gute Pitas.</p>
+    <h3>Mutiges Essen braucht eine passende Stimme.</h3>
+    <p>Mutig und laut, frech, aber einladend, und mit einem Augenzwinkern. Mehr als 15 Gäste haben Logo und Markensprache getestet, bevor die Entscheidung fiel. Heute zieht sich die Stimme durch Plakate, Website und soziale Medien. Dazu kommen Content Creator und bis zu 50.000 Aufrufe im Monat auf Instagram.</p>
+    <p class="end">Die scharfe Soße steckt nicht nur in der Pita. Sie steckt in der ganzen Sprache.</p>
   </div>
 </div>
 <div class="works pad">
@@ -418,31 +432,17 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
   </div>
   <span class="slot" data-to="table" aria-hidden="true"></span>
 </section>
-<div class="more-story">
+<div class="more-story two">
   <div class="text">
-    <h3>Gute Absichten bringen niemanden zusammen.</h3>
-    <p>Jemand muss anfangen, also habe ich angefangen. Seitdem sind wir bei Dutzenden Veranstaltungen zusammengekommen: Schabbat-Essen zu Hause für 40 Leute, Picknicks der Community und ein Pessach-Fest für mehr als 50. Auch jenseits des Tisches sind wir aktiv und machen auf die Geiseln aufmerksam.</p>
-    <p class="end">Eine offene Community bringt uns zusammen. Und sie macht uns besser.</p>
+    <h3>Ein voller Raum beginnt mit einer Einladung.</h3>
+    <p>Dann kommt die Sorgfalt: ein guter Grund, das Haus zu verlassen, ein passendes Format und jemand an der Tür, der sich freut. Bisher waren es Dutzende Veranstaltungen, vom Schabbat-Essen zu Hause für 40 Leute bis zum Pessach-Fest für mehr als 50. Und auch jenseits des Tisches machen wir auf die Geiseln aufmerksam.</p>
+    <p class="end">Wenn die Zeiten dunkler werden, deckt man einen größeren Tisch.</p>
   </div>
   <div class="works">
     <h3>Momente aus der Community</h3>
     <ul class="tiles" id="moments"></ul>
   </div>
-  <div class="text">
-    <h3>Ein voller Raum beginnt mit einer Einladung.</h3>
-    <p>Menschen kommen, wenn sie sich zugehörig fühlen. Das braucht Sorgfalt: einen guten Grund, das Haus zu verlassen, ein passendes Format und jemanden an der Tür, der sich freut. So plane ich ein Treffen, und aus jedem lerne ich etwas für das nächste.</p>
-    <p class="end">Wenn die Zeiten dunkler werden, deckt man einen größeren Tisch.</p>
-  </div>
 </div>
-
-<section class="plain pad" id="how" aria-labelledby="how-h">
-  <h2 id="how-h" class="label">So bringe ich Ordnung rein</h2>
-  <ul class="rules">
-    <li>Klären, was „fertig“ heißt, bevor jemand baut.</li>
-    <li>Das Risiko zeigen, bevor entschieden wird.</li>
-    <li>Wiederkehrende Arbeit an die KI abgeben.</li>
-  </ul>
-</section>
 
 <section class="plain pad about" id="about" aria-labelledby="about-h">
   <img class="cut" src="../images/asaf.webp" width="500" height="456" alt="Asaf Horovitz lächelt, mit Cap und runder Brille">
@@ -490,8 +490,7 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
       <li><strong>Delivery und Projekt&shy;management</strong><span>Agile Delivery Manager, Technical Project Manager, Scrum Master</span></li>
       <li><strong>QA-Leitung</strong><span>QA Manager, QA Lead, Test Manager</span></li>
       <li><strong>Implementierung und Onboarding</strong><span>Implementation Manager, Solutions Delivery Manager, Onboarding Manager</span></li>
-      <li><strong>Customer Success</strong><span>Customer Success Manager, Adoption and Onboarding Lead</span></li>
-      <li><strong>Operations und Gastro-Tech</strong><span>Rollen im operativen Geschäft und Technologie für Restaurants und Gastgewerbe</span></li>
+      <li><strong>Passt auch gut</strong><span>Customer Success, Operations und Technologie für Restaurants und Gastgewerbe</span></li>
     </ul>
     <div class="cta">
       <strong>Klingt nach Ihrem Team?</strong>
@@ -656,12 +655,12 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
    the rest open from the "See all" button. A piece with href also gets a link to that page. */
 const FRONT=3;
 const gallery=[
-  {name:"CSD-Straßenfest",note:"“Stuff me Daddy”, der Post zu unserem Stand beim Kölner CSD, Juli 2026",src:"../images/pita-csd.webp",w:961,h:1200},
   {name:"We’re open",note:"Plakat zur Eröffnung",src:"../images/pita-open.webp",w:850,h:1200},
-  {name:"pitapocket.de",note:"Die Website im Dezember 2026",src:"../images/pita-website.webp",w:1280,h:800,href:"https://www.pitapocket.de/"},
   {name:"Wine not hummus?",note:"Plakat für die Weinabende am Donnerstag",src:"../images/pita-wine.webp",w:961,h:1200},
+  {name:"pitapocket.de",note:"Die Website im Dezember 2026",src:"../images/pita-website.webp",w:1280,h:800,href:"https://www.pitapocket.de/"},
   {name:"Coming soon",note:"Teaser-Plakat vor der Eröffnung",src:"../images/pita-coming-soon.webp",w:850,h:1200},
   {name:"Eröffnungsparty",note:"Story zur Eröffnung am 11. Juli 2026",src:"../images/pita-opening-party.webp",w:676,h:1200},
+  {name:"CSD-Straßenfest",note:"“Stuff me Daddy”, der Post zu unserem Stand beim Kölner CSD, Juli 2026. Noch ein Spruch fürs T-Shirt: “Hummussexual”",src:"../images/pita-csd.webp",w:961,h:1200},
   {name:"Jachnun-Brunch",note:"Plakat für ein Brunch-Event",src:"../images/pita-jachnun.webp",w:849,h:1200},
   {name:"Lieferflyer",note:"Vorderseite des A5-Flyers",src:"../images/pita-flyer.webp",w:845,h:1200},
   {name:"Stempelkarte",note:"Vorderseite",src:"../images/pita-card.webp",w:1100,h:713},
@@ -1196,6 +1195,9 @@ document.querySelectorAll("#lang a").forEach(a=>a.addEventListener("click",()=>{
   $(id+"-close").addEventListener("click",()=>d.close());
   d.addEventListener("click",e=>{if(e.target===d)d.close()});
 });
+
+/* The CV is also in the top menu */
+$("cv-top").addEventListener("click",()=>$("cv-open").click());
 
 /* Language menu: closes on a choice, a click elsewhere or Escape */
 const lang=$("lang");
