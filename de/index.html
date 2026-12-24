@@ -73,13 +73,13 @@ header{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;ju
 /* The name leads back to the first screen. The negative margin keeps the header as tall as before while the link stays easy to tap */
 .home{display:inline-flex;align-items:center;min-height:44px;margin:-.5rem;padding-inline:.5rem;font-weight:500;text-decoration:none;outline-offset:-3px}
 /* The logo: the line makes two loops, calms down, and the name stands on it */
-.logo{display:block;width:auto;height:2.4rem}
+/* Heights in em: the name is always as large as the menu text, and stands on the same baseline */
+.logo{display:block;width:auto;height:1.601em;translate:0 -0.214em}
 .logo path{fill:var(--ink)}
 .logo .l{fill:var(--line)}
 /* Phones: smaller loops, so the name stays readable and the header keeps to one row */
-.logo.tight{display:none;height:1.1rem}
+.logo.tight{display:none;height:1.040em;translate:0 0.040em}
 @media(max-width:39rem){.logo.wide{display:none}.logo.tight{display:block}}
-@media(max-width:26rem){.logo.tight{height:.94rem}}
 nav{display:flex;margin-inline:-.6rem}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6rem;text-decoration:none}
 
@@ -295,8 +295,9 @@ h1{font-size:clamp(2.2rem,min(7.4vw,17svh),8rem)}
 @media(max-height:30rem){.story .text h2{font-size:1.45rem}}
 @media(max-width:40rem) and (min-height:30rem){.hero h1{font-size:min(calc((100vw - var(--gut)*2)/9.2),4rem);line-height:1.08}}
 @media(max-width:26rem){nav a{padding-inline:.3rem}nav{margin-inline:-.3rem}.hero .pill{font-size:1rem;padding-inline:.4rem}}
-@media(max-width:24rem){header{font-size:.94rem}.who{gap:.3rem}nav a{padding-inline:.22rem}nav{margin-inline:-.22rem}}
-@media(max-width:23.2rem){header{font-size:.875rem}.who{gap:.15rem}.logo.tight{height:.88rem}}
+@media(max-width:26rem){header{font-size:.94rem}}
+@media(max-width:24rem){.who{gap:.3rem}nav a{padding-inline:.22rem}nav{margin-inline:-.22rem}}
+@media(max-width:23.2rem){header{font-size:.875rem}.who{gap:.15rem}}
 @media(max-width:22rem){.story .text h2{font-size:1.4rem}}
 </style>
 </head>

@@ -74,13 +74,13 @@ header{position:absolute;inset:0 0 auto;z-index:2;display:flex;flex-wrap:wrap;ju
 /* The name leads back to the first screen. The negative margin keeps the header as tall as before while the link stays easy to tap */
 .home{display:inline-flex;align-items:center;min-height:44px;margin:-.5rem;padding-inline:.5rem;font-weight:500;text-decoration:none;outline-offset:-3px}
 /* The logo: the line makes two loops, calms down, and the name stands on it */
-.logo{display:block;width:auto;height:2.4rem}
+/* Heights in em: the name is always as large as the menu text, and stands on the same baseline */
+.logo{display:block;width:auto;height:1.454em;translate:0 -0.041em}
 .logo path{fill:var(--ink)}
 .logo .l{fill:var(--line)}
 /* Phones: smaller loops, so the name stays readable and the header keeps to one row */
-.logo.tight{display:none;height:1rem}
+.logo.tight{display:none;height:0.972em;translate:0 0.179em}
 @media(max-width:36rem){.logo.wide{display:none}.logo.tight{display:block}}
-@media(max-width:24.5rem){.logo.tight{height:.86rem}}
 nav{display:flex;margin-inline:-.6rem}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.6rem;text-decoration:none}
 
@@ -292,6 +292,7 @@ h1,h2,.text h2{letter-spacing:-.025em;line-height:1.08}
 .lang small{font-size:.8rem}
 @media(hover:hover) and (pointer:fine){.lang summary:hover{color:var(--ink)}.lang li>a:hover{background:var(--pale)}}
 @media(max-width:30rem){.who{gap:.3rem}header{font-size:1rem}nav{margin-inline:-.3rem}nav a{padding-inline:.3rem}.lang summary{padding-inline:.25rem}}
+@media(max-width:24.5rem){header{font-size:.94rem}}
 @media(max-width:22rem){.contact .text{padding-top:2.25rem}.hero .pill{text-align:center}}
 @media(max-width:24rem) and (min-height:30rem){.hero .pill{font-size:1rem;padding-inline:.4rem;text-align:center}}
 .say{display:block;direction:ltr;text-align:right}
