@@ -151,10 +151,19 @@ main>*{height:100%;flex:none;font-size:var(--fs);padding-block:4rem calc(var(--g
 .tiles li{--tall:min(50svh,29rem);flex:none;width:min(var(--tall)*var(--ratio),100vw - var(--gut)*2,40rem);aspect-ratio:var(--ratio)}
 .tile{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:var(--pale);overflow:hidden;transition:transform .2s var(--out)}
 .tile:active{transform:scale(.98)}
-/* The first pieces are shown large; the rest wait behind a button */
-.front li{--tall:min(56svh,34rem,100svh - var(--ground) - 9rem)}
-.front .rest{width:auto;aspect-ratio:auto;align-self:center;display:grid;gap:.75rem;justify-items:start;padding-inline:clamp(.5rem,2vw,2rem)}
-@media(max-width:40rem){.front li{--tall:min(56svh,100svh - var(--ground) - 15rem)}}
+/* Selected work: the Pita Pocket pieces as a wall of two rows, then one larger picture per other project.
+   Each row's height is set from its pictures' proportions, so both rows end at the same edge */
+.projects{--tall:min(50svh,30rem,100svh - var(--ground) - 13rem);display:flex;align-items:flex-end;gap:clamp(2.5rem,6vw,6rem)}
+.projects .head{margin-bottom:.75rem}
+.projects h4{margin:0;font-weight:500;font-size:1.125rem}
+.wall{--gap:.75rem;display:grid;gap:var(--gap)}
+.wall ul{display:flex;gap:var(--gap)}
+.wall li{flex:none;height:calc((var(--tall) - var(--gap))*var(--share) + var(--gap)*var(--even));aspect-ratio:var(--ratio)}
+.wall img,.project img{display:block;width:100%;height:100%;object-fit:cover}
+.wall .visit{inset-inline:auto .5rem;bottom:.5rem;padding:.3rem .8rem;font-size:.875rem;white-space:nowrap}
+.project{--w:min(var(--tall)*var(--ratio,1.25),100vw - var(--gut)*2);width:var(--w);height:min(var(--tall),var(--w)/var(--ratio,.01))}
+@media(max-width:40rem){.projects{--tall:min(50svh,100svh - var(--ground) - 17rem)}.project .visit{padding:.3rem .8rem;font-size:.875rem}}
+@media(max-height:30rem){.projects{--tall:calc(100svh - var(--ground) - 9.5rem)}.projects .head{margin-bottom:.4rem}.wall .visit{padding:.2rem .5rem;font-size:.75rem}}
 .tiles img{display:block;width:100%;height:100%;object-fit:cover}
 .visit{position:absolute;right:.75rem;bottom:.75rem;padding:.5rem 1.1rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500}
 dialog{width:min(56rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:0;border:0;background:var(--bg);color:var(--ink);overscroll-behavior:contain;transition:opacity .25s var(--out),transform .25s var(--out)}
@@ -305,7 +314,9 @@ h1:focus-visible{outline:0}
 @media(max-width:30rem){.who{gap:.3rem}header{font-size:1rem}nav{margin-inline:-.3rem}nav a,nav button{padding-inline:.3rem}.lang summary{padding-inline:.25rem}}
 @media(max-width:24.5rem){header{font-size:.94rem}}
 @media(max-width:22rem){.contact .text{padding-top:2.25rem}}
-@media(max-width:26rem){nav a[href="#about"]{display:none}}
+/* The top menu holds five entries. Phones show Portfolio, Contact and CV: the button on the first screen already leads to the work */
+@media(max-width:41rem){nav .to-work{display:none}}
+@media(max-width:34rem){nav .to-about{display:none}}
 /* Small phones: the first chapter has the most text, so it is set a little tighter to stay clear of the header */
 @media(max-width:26rem) and (min-height:30rem) and (max-height:51rem){#products .text{font-size:.875rem;line-height:1.45}#products .where{font-size:.8125rem}#products .text h2{font-size:1.4rem;margin-block:.3em .4em}#products .end{margin-top:.5rem}}
 @media(max-width:26rem) and (min-height:30rem) and (max-height:42rem){#products .text{font-size:.8125rem;line-height:1.4}#products .text h2{font-size:1.25rem}}
@@ -324,7 +335,7 @@ h1:focus-visible{outline:0}
           <li><a href="de/" lang="de" hreflang="de" aria-label="Deutsch" title="Deutsch">DE</a></li>
         </ul>
       </details></div>
-    <nav aria-label="Sections"><a href="#products">Work</a><a href="#about">About</a><a href="#contact">Contact</a><button type="button" id="cv-top" aria-haspopup="dialog">CV</button></nav>
+    <nav aria-label="Sections"><a class="to-work" href="#products">Work</a><a class="to-about" href="#about">About</a><a class="to-portfolio" href="portfolio/">Portfolio</a><a href="#contact">Contact</a><button type="button" id="cv-top" aria-haspopup="dialog">CV</button></nav>
   </header>
 <div id="track">
 <svg id="ink" aria-hidden="true"></svg>
@@ -422,9 +433,22 @@ h1:focus-visible{outline:0}
     <p class="end">The hot sauce isn’t just in the pita. It’s the whole language.</p>
   </div>
 </div>
-<div class="works pad">
-  <div class="head"><h3>Design work for Pita Pocket</h3><p>Brand, campaign and print, made in-house.</p></div>
-  <ul class="tiles front" id="tiles"></ul>
+<div class="works pad" id="selected-work">
+  <div class="head"><h3>Selected work</h3><a href="portfolio/">Open the portfolio</a></div>
+  <div class="projects">
+    <div>
+      <div class="head"><h4>Pita Pocket</h4><p>Brand, campaign and print, made in-house.</p></div>
+      <div class="wall" id="tiles"></div>
+    </div>
+    <div>
+      <div class="head"><h4>Pita Pocket website</h4><p>pitapocket.de, December 2026.</p></div>
+      <a class="tile project" style="--ratio:1.706" href="https://www.pitapocket.de/" target="_blank" rel="noopener"><img src="images/pita-website.webp" width="1720" height="1008" alt="" decoding="async"><span class="visit">Visit pitapocket.de</span></a>
+    </div>
+    <div>
+      <div class="head"><h4>Horovitz family tree</h4><p>Family history, drawn as an anemone.</p></div>
+      <a class="tile project" href="anemone/" target="_blank" rel="noopener"><img src="images/family-anemone.webp" width="1200" height="960" alt="" decoding="async"><span class="visit">Open the family tree</span></a>
+    </div>
+  </div>
 </div>
 
 <section class="story" id="community">
@@ -657,13 +681,11 @@ h1:focus-visible{outline:0}
 
 <script>
 {
-/* GALLERY: add a piece with its image path, pixel size, name and a short note. The first FRONT pieces are shown on the page,
-   the rest open from the "See all" button. A piece with href also gets a link to that page. */
-const FRONT=3;
+/* GALLERY: add a piece with its image path, pixel size, name and a short note. The pieces fill the wall in two rows.
+   A piece with href links to that page instead of opening larger. */
 const gallery=[
   {name:"We’re open",note:"Poster for the opening",src:"images/pita-open.webp",w:850,h:1200},
   {name:"Wine not hummus?",note:"Poster for the Thursday wine evenings",src:"images/pita-wine.webp",w:961,h:1200},
-  {name:"pitapocket.de",note:"The website in December 2026",src:"images/pita-website.webp",w:1280,h:800,href:"https://www.pitapocket.de/"},
   {name:"Coming soon",note:"Teaser poster before the opening",src:"images/pita-coming-soon.webp",w:850,h:1200},
   {name:"Opening party",note:"Story for the opening on 11 July 2026",src:"images/pita-opening-party.webp",w:676,h:1200},
   {name:"CSD street festival",note:"“Stuff me Daddy”, the post for our stand at Cologne Pride, July 2026. Another line made for a T-shirt: “Hummussexual”",src:"images/pita-csd.webp",w:961,h:1200},
@@ -1163,9 +1185,8 @@ const view=i=>{
   $("big").replaceChildren(picture(g,g.alt||g.name));cap.textContent=g.name+(/[?!.”]$/.test(g.name)?" ":". ")+g.note+".";
   if(g.href){const a=document.createElement("a");a.href=g.href;a.target="_blank";a.rel="noopener";a.textContent="Visit the site";cap.append(" ",a)}
 };
-const hang=(list,ul,front)=>{
-  const pieces=front?list:list.filter(g=>!g.href);
-  (front?list.slice(0,front):list).forEach(g=>{
+const hang=(list,ul,pieces=list)=>{
+  list.forEach(g=>{
     const li=document.createElement("li"),b=document.createElement(g.href?"a":"button");
     li.style.setProperty("--ratio",g.w/g.h);b.className="tile";
     if(g.href){
@@ -1177,14 +1198,14 @@ const hang=(list,ul,front)=>{
     }
     li.append(b);ul.append(li);
   });
-  if(!front)return;
-  const li=document.createElement("li"),all=document.createElement("button"),site=list.slice(front).find(g=>g.href);   /* its own tile already links to it when it is up front */
-  li.className="rest";all.type="button";all.className="pill";all.textContent="See all "+list.length+" pieces";
-  all.addEventListener("click",()=>{set=pieces;view(front);$("box").showModal()});li.append(all);
-  if(site){const a=document.createElement("a");a.className="pill";a.href=site.href;a.target="_blank";a.rel="noopener";a.textContent="Visit "+site.name;li.append(a)}
-  ul.append(li);
 };
-hang(gallery,$("tiles"),FRONT);hang(moments,$("moments"));
+const half=Math.ceil(gallery.length/2),rows=[gallery.slice(0,half),gallery.slice(half)],wide=rows.map(r=>r.reduce((a,g)=>a+g.w/g.h,0));
+rows.forEach((r,i)=>{
+  const ul=document.createElement("ul");ul.style.setProperty("--share",wide[1-i]/(wide[0]+wide[1]));
+  ul.style.setProperty("--even",(rows[1-i].length-r.length)/(wide[0]+wide[1]));   /* a row with more pictures has more gaps */
+  hang(r,ul,gallery);$("tiles").append(ul);
+});
+hang(moments,$("moments"));
 $("prev").addEventListener("click",()=>view(at-1));
 $("next").addEventListener("click",()=>view(at+1));
 $("close").addEventListener("click",()=>$("box").close());
