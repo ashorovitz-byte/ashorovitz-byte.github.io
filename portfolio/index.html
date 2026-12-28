@@ -86,6 +86,9 @@ nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-
 .line g{stroke:var(--line)}
 section{padding-block:clamp(2.5rem,6vw,5rem)}
 section>p{color:var(--soft);max-width:40rem;margin-top:.6rem}
+.tools{font-size:.95rem}
+.tools strong{font-weight:500}
+.tools.site-tools{margin-top:clamp(2.5rem,6vw,4rem)}
 .grid{columns:4;column-gap:1.5rem;margin-top:2rem}
 .grid li{break-inside:avoid;padding-bottom:1.75rem}
 @media(max-width:64rem){.grid{columns:3}}
@@ -137,21 +140,28 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 <section class="pad" id="pita-pocket" aria-labelledby="pita-h">
   <h2 id="pita-h">Pita Pocket</h2>
   <p>Brand, campaign and print, made in-house.</p>
+  <p>One brand voice across print and social media: opening campaign, event posters, a story, an A5 delivery flyer and an 85&nbsp;x&nbsp;55&nbsp;mm loyalty card. More than 15 guests who matched our personas tested the logo and the brand language before the final choice.</p>
+  <p class="tools"><strong>Tools:</strong> Canva. Loyalty card and flyer: Canva and Claude, final design by Asaf.</p>
   <ul class="grid" id="tiles"></ul>
 </section>
 <section class="pad" id="website" aria-labelledby="website-h">
   <h2 id="website-h">Pita Pocket website</h2>
   <p>pitapocket.de, December 2026.</p>
+  <p>Planned and built from scratch: a one-page story that leads to the menu, the opening hours and the way to the store, plus separate menu and career pages. Event and catering requests come in by email. Written in German, with the brand’s English lines left in.</p>
+  <p class="tools"><strong>Tools:</strong> Squarespace, custom CSS for the buttons</p>
   <a class="tile feature site" href="https://www.pitapocket.de/" target="_blank" rel="noopener"><img src="../images/pita-website.webp" width="1720" height="1008" alt="" loading="lazy"><span class="visit">Visit pitapocket.de</span></a>
 </section>
 <section class="pad" id="family-tree" aria-labelledby="family-h">
   <h2 id="family-h">Horovitz family tree</h2>
   <p>Family history, drawn as an anemone. The flower opens, bends and follows the mouse, and the names stand along its stem, from the oldest generation to the youngest.</p>
+  <p>Concept and direction by Asaf. Every petal, leaf and stem was drawn separately in Gemini, then put together in code with Claude. The petals bend in real time, without a 3D library, and springs make the stem react to the mouse or a finger. People who turn off animations on their device get a calmer version.</p>
+  <p class="tools"><strong>Tools:</strong> Gemini, Claude, Python, JavaScript, WebGL 2, GLSL, HTML, CSS</p>
   <a class="tile feature" href="../anemone/" target="_blank" rel="noopener"><img src="../images/family-anemone-wide.webp" width="1600" height="800" alt="" loading="lazy"><span class="visit">Open the family tree</span></a>
 </section>
 <section class="pad" aria-labelledby="contact-h">
   <h2 id="contact-h">Got something messy? Let’s work it out.</h2>
   <div class="acts"><a class="pill main" href="mailto:ashorovitz@gmail.com?subject=Hello%20Asaf">Email me</a><a class="pill" href="https://www.linkedin.com/in/asaf-horovitz-de/" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="../#top">Back to the start page</a></div>
+  <p class="tools site-tools"><strong>Tools for this website:</strong> Claude, HTML, CSS, JavaScript, SVG, GitHub Pages, GoatCounter</p>
 </section>
 </main>
 

@@ -85,6 +85,9 @@ nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-
 .line g{stroke:var(--line)}
 section{padding-block:clamp(2.5rem,6vw,5rem)}
 section>p{color:var(--soft);max-width:40rem;margin-top:.6rem}
+.tools{font-size:.95rem}
+.tools strong{font-weight:500}
+.tools.site-tools{margin-top:clamp(2.5rem,6vw,4rem)}
 .grid{columns:4;column-gap:1.5rem;margin-top:2rem}
 .grid li{break-inside:avoid;padding-bottom:1.75rem}
 @media(max-width:64rem){.grid{columns:3}}
@@ -140,21 +143,28 @@ dialog::backdrop{background:rgb(8 10 24/.8)}
 <section class="pad" id="pita-pocket" aria-labelledby="pita-h">
   <h2 id="pita-h">Pita Pocket</h2>
   <p>Marke, Kampagne und Druck, alles aus eigener Hand.</p>
+  <p>Eine Markensprache für Print und Social Media: Eröffnungskampagne, Plakate für Events, eine Story, ein Lieferflyer in A5 und eine Stempelkarte in 85&nbsp;x&nbsp;55&nbsp;mm. Mehr als 15 Gäste, die zu unseren Personas passen, haben Logo und Markensprache vor der endgültigen Wahl getestet.</p>
+  <p class="tools"><strong>Tools:</strong> Canva. Stempelkarte und Flyer: Canva und Claude, finales Design von Asaf.</p>
   <ul class="grid" id="tiles"></ul>
 </section>
 <section class="pad" id="website" aria-labelledby="website-h">
   <h2 id="website-h">Website von Pita Pocket</h2>
   <p>pitapocket.de, Dezember 2026.</p>
+  <p>Von Grund auf geplant und gebaut: eine Geschichte auf einer Seite, die zur Speisekarte, zu den Öffnungszeiten und zum Weg in den Laden führt, dazu eigene Seiten für Speisekarte und Jobs. Anfragen für Events und Catering kommen per E&#8209;Mail. Die Texte sind auf Deutsch, die englischen Sätze der Marke sind geblieben.</p>
+  <p class="tools"><strong>Tools:</strong> Squarespace, eigenes CSS für die Buttons</p>
   <a class="tile feature site" href="https://www.pitapocket.de/" target="_blank" rel="noopener"><img src="../../images/pita-website.webp" width="1720" height="1008" alt="" loading="lazy"><span class="visit">Zu pitapocket.de</span></a>
 </section>
 <section class="pad" id="family-tree" aria-labelledby="family-h">
   <h2 id="family-h">Stammbaum der Familie Horovitz</h2>
   <p>Familiengeschichte, als Anemone gezeichnet. Die Blüte öffnet sich, biegt sich und folgt der Maus. Die Namen stehen am Stiel, von der ältesten Generation bis zur jüngsten. Die Seite ist auf Englisch.</p>
+  <p>Konzept und Leitung: Asaf. Jedes Blütenblatt, jedes Blatt und jeder Stiel wurde einzeln in Gemini gezeichnet und dann mit Claude im Code zusammengesetzt. Die Blütenblätter biegen sich in Echtzeit, ohne 3D-Bibliothek, und der Stiel reagiert federnd auf Maus oder Finger. Wer Animationen auf dem Gerät ausgeschaltet hat, bekommt eine ruhigere Version.</p>
+  <p class="tools"><strong>Tools:</strong> Gemini, Claude, Python, JavaScript, WebGL 2, GLSL, HTML, CSS</p>
   <a class="tile feature" href="../../anemone/" target="_blank" rel="noopener"><img src="../../images/family-anemone-wide.webp" width="1600" height="800" alt="" loading="lazy"><span class="visit">Zum Stammbaum</span></a>
 </section>
 <section class="pad" aria-labelledby="contact-h">
   <h2 id="contact-h">Chaos auf dem Tisch? Wir kriegen das hin.</h2>
   <div class="acts"><a class="pill main" href="mailto:ashorovitz@gmail.com?subject=Hallo%20Asaf">E&#8209;Mail schreiben</a><a class="pill" href="https://www.linkedin.com/in/asaf-horovitz-de/" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="../#top">Zurück zur Startseite</a></div>
+  <p class="tools site-tools"><strong>Tools für diese Website:</strong> Claude, HTML, CSS, JavaScript, SVG, GitHub Pages, GoatCounter</p>
 </section>
 </main>
 
